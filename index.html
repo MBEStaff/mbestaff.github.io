@@ -159,6 +159,26 @@ nav.tabs{background:var(--navy2)}nav.tabs a{color:#AEB8D9;font:700 12px Lato,san
 @media(prefers-reduced-motion:reduce){.hero .c1,.hero .c2,.view.on>*,.grid2>*,.tiles>*{animation:none}.tile{transition:none}}
 @media(min-width:760px){.hero h1{font-size:56px}.hero .wrap{padding-bottom:34px}}
 .brand{background:#fff;padding-top:env(safe-area-inset-top);border-bottom:4px solid var(--amber)}.brand .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}.brand img{display:block;width:auto}.brand img:first-child{height:30px}.brand img:last-child{height:48px}.brand .sep{width:1px;align-self:stretch;background:#DDE4F3}.hero{padding-top:0}.hero .wrap{padding-top:22px}@media(max-width:380px){.brand img:first-child{height:26px}.brand img:last-child{height:42px}}
+
+/* ===== Inner pages ===== */
+body:not([data-v=home]) .hero .hello,body:not([data-v=home]) .hero .c2{display:none}
+body:not([data-v=home]) .hero .wrap{padding-top:14px;padding-bottom:14px}
+body:not([data-v=home]) .hero h1{font-size:28px;margin:0}
+.view>h2{font-size:34px}.view>.sub{margin:2px 0 18px;color:var(--mute);font-size:16px}
+.card ol{list-style:none;counter-reset:st;padding-left:0}
+.card ol li{counter-increment:st;position:relative;padding-left:40px;margin:10px 0;min-height:28px}
+.card ol li::before{content:counter(st);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:700 14px/28px Lato,sans-serif;text-align:center}
+.card ul:not(.docs){padding-left:20px}.card ul:not(.docs) li::marker{color:var(--amber)}
+.sos-card{border-left:6px solid var(--red)}.sos-card h3,.sos-card .big{color:var(--red)}.sos-card ol li::before{background:var(--red)}
+.btn.red{background:var(--red);border-color:var(--red)}
+#tbt tr.now td{background:#FFF1E2;color:var(--navy);font-weight:700}#tbt tr.now td:first-child{border-radius:10px 0 0 10px;box-shadow:inset 4px 0 0 var(--amber)}#tbt tr.now td:last-child{border-radius:0 10px 10px 0}
+#tbt td:first-child{color:var(--navy);font-weight:700}
+#formlist li{justify-content:flex-start;gap:12px;align-items:center}
+#formlist li::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:#E8ECF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E2761' stroke-width='2'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M9 12h7M9 16h7'/%3E%3C/svg%3E") center/16px no-repeat}
+#clist .contact{display:grid;grid-template-columns:40px 1fr;column-gap:12px;row-gap:8px;align-items:center}#clist .ci{grid-row:span 2;align-self:start}#clist .contact .row{justify-content:space-between;flex-wrap:nowrap;margin:0}
+.ci{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}.ci svg{width:20px;height:20px}.ci.r{background:var(--red)}
+.contact .num{font-size:14px;color:var(--navy)}
+
 </style>
 </head>
 <body>
@@ -195,9 +215,9 @@ nav.tabs{background:var(--navy2)}nav.tabs a{color:#AEB8D9;font:700 12px Lato,san
 </section>
 
 <section class="view" id="v-safety">
-  <p class="kicker">Look after each other</p><h2>Safety</h2>
+  <p class="kicker">Look after each other</p><h2>Safety</h2><p class="sub">Everyone goes home safe. What to do, and who to tell.</p>
   <div class="grid2">
-    <div class="card" id="emergency"><h3>Emergency</h3><p class="big">000</p>
+    <div class="card sos-card" id="emergency"><h3>Emergency</h3><div class="row" style="margin:4px 0 8px"><p class="big">000</p><a class="btn red" href="tel:000">Call 000</a></div>
       <ol><li>Make the area safe if you can do it safely.</li><li>Get your supervisor and a first aider.</li><li>Stay with the injured person. Don't move them unless they're in danger.</li><li>Leave the scene as it is.</li></ol></div>
     <div class="card" id="report"><h3>Report it</h3>
       <ul><li><strong>Hazard:</strong> make it safe if you can, tell your supervisor straight away and fill in a Hazard Report Form.</li><li><strong>Incident or near miss:</strong> tell your supervisor and fill in an Incident Report Form within 24 hours.</li></ul>
@@ -213,7 +233,7 @@ nav.tabs{background:var(--navy2)}nav.tabs a{color:#AEB8D9;font:700 12px Lato,san
 </section>
 
 <section class="view" id="v-hr">
-  <p class="kicker">Your work, your time</p><h2>HR and leave</h2>
+  <p class="kicker">Your work, your time</p><h2>HR and leave</h2><p class="sub">Leave, sick days and support, all in one place.</p>
   <div class="grid2">
     <div class="card" id="sick"><h3>Sick or carer's leave</h3>
       <p>SMS before your start time. Don't call individual managers.</p>
@@ -236,7 +256,7 @@ nav.tabs{background:var(--navy2)}nav.tabs a{color:#AEB8D9;font:700 12px Lato,san
 </section>
 
 <section class="view" id="v-forms">
-  <p class="kicker">Get it done</p><h2>Forms</h2>
+  <p class="kicker">Get it done</p><h2>Forms</h2><p class="sub">Request leave and report safety issues.</p>
   <div class="card" style="margin-bottom:14px"><h3>Request leave</h3>
       <div class="row"><a class="btn" data-leave="mbe" target="_blank" rel="noopener" href="#">Request leave: MBElectrical</a><a class="btn" data-leave="sf" target="_blank" rel="noopener" href="#">Request leave: Security &amp; Fire</a></div>
       <p class="note">After you sign, check your email and confirm. Otherwise it won't reach your supervisor.</p></div>
@@ -246,7 +266,7 @@ nav.tabs{background:var(--navy2)}nav.tabs a{color:#AEB8D9;font:700 12px Lato,san
 </section>
 
 <section class="view" id="v-contacts">
-  <p class="kicker">Who to call</p><h2>Contacts</h2>
+  <p class="kicker">Who to call</p><h2>Contacts</h2><p class="sub">Tap to call or email.</p>
   <div class="card" id="clist"></div>
 </section>
 </main>
@@ -306,11 +326,11 @@ function render(){
   $('tbt').innerHTML=TALKS.filter(t=>pd(t[0])>=today).map((t,i)=>`<tr class="${i===0?'now':''}"><td>${esc(fmt(pd(t[0]),{weekday:'short',day:'numeric',month:'short'}))}</td><td>${esc(t[1])}</td></tr>`).join('');
   $('pols').innerHTML=POLS.map(p=>`<li><span>${esc(p[0])}${p[1]?` <span class="note">(${esc(p[1])})</span>`:''}</span><span class="tag ${p[2]==='Approved'?'ok':'pv'}">${esc(p[2])}</span></li>`).join('');
   $('formlist').innerHTML=FORMS.map(f=>`<li><span>${esc(f)}</span></li>`).join('');
-  $('clist').innerHTML=CONTACTS.map(c=>`<div class="contact"><div><strong>${esc(c[0])}</strong><small>${esc(c[3])}</small></div><div class="row" style="margin:0"><span class="num">${esc(c[1])}</span>${c[2]==='mailto'?`<a class="btn ghost" href="mailto:${esc(c[1])}">Email</a>`:`<a class="btn ghost" href="tel:${esc(c[2])}">Call</a>`}</div></div>`).join('');
+  $('clist').innerHTML=CONTACTS.map(c=>`<div class="contact"><span class="ci ${c[2]==='000'?'r':''}">${c[2]==='mailto'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>'}</span><div class="cx"><strong>${esc(c[0])}</strong><small>${esc(c[3])}</small></div><div class="row" style="margin:0"><span class="num">${esc(c[1])}</span>${c[2]==='mailto'?`<a class="btn" href="mailto:${esc(c[1])}">Email</a>`:/^Sick/.test(c[0])?`<a class="btn" href="sms:${esc(c[2])}">Text</a>`:`<a class="btn" href="tel:${esc(c[2])}">Call</a>`}</div></div>`).join('');
 }
 function show(){
   const v=(location.hash||'#home').slice(1),view=VIEWS.includes(v)?v:'home';
-  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
+  document.body.dataset.v=view;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);
 }
