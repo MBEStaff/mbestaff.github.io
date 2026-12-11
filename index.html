@@ -243,9 +243,9 @@ body:not([data-v=home]) .hero h1{font-size:28px;margin:0}
       <p>Then email a <strong>medical certificate</strong> (or stat dec) for every absence to <span class="num">hr@mbelectrical.net.au</span>.</p>
       <div class="row"><a class="btn ghost" href="mailto:hr@mbelectrical.net.au">Email HR</a></div></div>
     <div class="card" id="leave"><h3>Annual and other leave</h3>
-      <ul><li>Give at least <strong>2 weeks' notice</strong>.</li><li>MBElectrical: approved by the Electrical Supervisor. Security &amp; Fire: approved by the Manager.</li><li>You get a signed copy by email.</li></ul>
+      <ul><li>Give at least <strong>2 weeks' notice</strong>.</li><li>MBElectrical: approved by the Electrical Supervisor. Security &amp; Fire: approved by the Manager.</li><li>You get the outcome by email.</li></ul>
       <div class="row"><a class="btn" data-leave="mbe" target="_blank" rel="noopener" href="#">Request leave: MBElectrical</a><a class="btn" data-leave="sf" target="_blank" rel="noopener" href="#">Request leave: Security &amp; Fire</a></div>
-      <p class="note">After you sign, check your email and confirm. Otherwise it won't reach your supervisor.</p>
+      <p class="note">It takes about 2 minutes on your phone. It goes straight to your supervisor, and you'll be told the outcome by email.</p>
       <p class="note">Family and domestic violence leave: speak to Shan (HR) directly, in confidence.</p></div>
     <div class="card"><h3>Christmas shutdown</h3><p>Last day: <strong>Wed 23 December</strong><br>Back: <strong>Mon 4 January</strong></p></div>
     <div class="card"><h3>Bullying or harassment</h3><p>Not tolerated. Report it to your manager. If you can't, use the grievance procedure in your handbook. It's handled confidentially.</p></div>
@@ -259,7 +259,7 @@ body:not([data-v=home]) .hero h1{font-size:28px;margin:0}
   <p class="kicker">Get it done</p><h2>Forms</h2><p class="sub">Request leave and report safety issues.</p>
   <div class="card" style="margin-bottom:14px"><h3>Request leave</h3>
       <div class="row"><a class="btn" data-leave="mbe" target="_blank" rel="noopener" href="#">Request leave: MBElectrical</a><a class="btn" data-leave="sf" target="_blank" rel="noopener" href="#">Request leave: Security &amp; Fire</a></div>
-      <p class="note">After you sign, check your email and confirm. Otherwise it won't reach your supervisor.</p></div>
+      <p class="note">It takes about 2 minutes on your phone. It goes straight to your supervisor, and you'll be told the outcome by email.</p></div>
   <div class="card" style="margin-bottom:14px"><h3>Report an incident or hazard</h3><div class="row"><span class="btn" aria-disabled="true">Report online</span><span class="tag pv">Coming soon</span></div><p class="note">For now, tell your supervisor and fill in a paper Incident or Hazard Report Form.</p></div>
   <div class="card"><h3>Paper forms</h3><ul class="docs" id="formlist"></ul><p class="note">Ask your supervisor or the office for a paper copy.</p>
     <div class="row"><button class="btn sp" data-soon><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Open forms online</button></div></div>
@@ -292,8 +292,8 @@ const NEWS=[
  ['2026-12-09','Toolbox talks are going online','From Tuesday 12 January, toolbox talks move to short safety modules you can do on your phone. More details when we are back.']];
 // Need to talk (24/7 support lines)
 const WELL=[['MATES in Construction','1300 642 111','1300642111','24/7 support for construction workers'],['Lifeline','13 11 14','131114','24/7 crisis support'],['Beyond Blue','1300 22 4636','1300224636','24/7 support and advice']];
-// Leave web forms (Adobe). Empty = shows "coming soon". mbe = TEST form (8-10/12/2026), swap for the live link.
-const LEAVE={mbe:'https://au1.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhB5IqyzGj8bq0KMLrSw4DBGpfZyG6lEOT9Lf5fISdnXWrrWE2bZ6vx5eg3sECr5hhA*',sf:''};
+// Leave forms (Microsoft Forms). Empty = shows "coming soon". mbe = TEST form (8-10/12/2026), swap for the live link.
+const LEAVE={mbe:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQzhERlQ5Mlo1VVY3RkNLWUQzQVhRTkkwMy4u',sf:''};
 // Main banner: one key message at a time. countdown = date to count down to (optional).
 const BANNER={countdown:'2026-12-23',text:'to the Christmas shutdown. Last day Wed 23 December, back Mon 4 January.',today:'Last day before the Christmas shutdown. Back Mon 4 January.'};
 const TALKS=[['2026-11-03','Working safely in the heat'],['2026-11-17','Isolation, lock out and test before touch'],['2026-12-01','Roof and ceiling spaces: falls, heat, snakes and spiders'],['2026-12-15','Vehicles and driver fatigue before the Christmas break'],['2026-12-29','No talk: Christmas shutdown'],['2027-01-12','Back to work: heat, fatigue and easing back in'],['2027-01-27','Ladders and working at heights, harness checks'],['2027-02-09','Reporting hazards and near misses'],['2027-02-23','PPE: arc flash, eye protection and gloves'],['2027-03-09','Remote and lone work, first aid and emergencies'],['2027-03-23','Mental health and fatigue: looking after your mates']];
