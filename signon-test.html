@@ -36,6 +36,10 @@ tr.you td{background:#FFF4E6;font-weight:700}
 .scroll{overflow-x:auto}
 .ghost{display:inline-block;margin-top:10px;font:700 15px Lato;color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:9px 16px;background:#fff;cursor:pointer}
 [hidden]{display:none!important}
+a.lnk{display:block;text-decoration:none;color:var(--ink);border-left:6px solid var(--or)}a.lnk b{display:block;font:700 19px Lora,serif;color:var(--navy)}a.lnk span{color:var(--mute);font-size:15px}
+.pt{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.pt i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:900 16px/34px Lato;text-align:center;font-style:normal}
+.kick{font:900 12px Lato;letter-spacing:1.4px;text-transform:uppercase;color:#C05A0A;margin:0 0 4px}
+.back{display:inline-block;margin:0 0 12px;color:var(--navy);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -43,6 +47,14 @@ tr.you td{background:#FFF4E6;font-weight:700}
 <header class="hero"><h1>Sign on</h1><p>Takes 30 seconds. No sign-in needed.</p></header>
 <div class="test">TEST ONLY. Nothing you enter is saved or sent.</div>
 <main>
+<section id="menu" hidden>
+  <div class="card"><h3>Examples (no QR code)</h3><p class="note">How staff would get to each one from the Staff Hub. Tap to try. Nothing is saved.</p></div>
+  <a class="card lnk" href="?demo=module"><b>Weekly 2-minute module</b><span>Read 3 quick points, then tap "I've done this"</span></a>
+  <a class="card lnk" href="?demo=policy"><b>Policy or safety alert</b><span>Read it, then tap "I've read and understood"</span></a>
+  <a class="card lnk" href="?demo=swms"><b>SWMS that must be signed</b><span>Comes as an Adobe Sign request to your phone</span></a>
+  <a class="card lnk" href="?item=TEST%20%E2%80%93%20Toolbox%2015%20Dec%202026"><b>Toolbox talk (QR code at the talk)</b><span>Scan, name, tick, done</span></a>
+</section>
+<section id="intro" hidden></section>
 <form id="f" novalidate>
   <div class="card"><label class="q" for="item">What are you signing on for? <span class="req">*</span></label>
     <select id="item" required>
@@ -51,13 +63,13 @@ tr.you td{background:#FFF4E6;font-weight:700}
       <option>TEST – Policy: Alcohol and Other Drugs</option>
       <option>TEST – Safety module: Locks and tags</option>
     </select>
-    <p class="note" id="prenote" hidden>Filled in for you from the QR code.</p></div>
+    <p class="note" id="prenote" hidden>Filled in for you.</p></div>
   <div class="card"><label class="q" for="name">Your full name <span class="req">*</span></label>
     <input type="text" id="name" autocomplete="name" placeholder="First and last name" required><div class="err" id="e-name">Please enter your name.</div></div>
   <div class="card"><span class="q" style="display:block;font-weight:900;color:var(--navy);margin-bottom:8px">Which business? <span class="req">*</span></span>
     <label class="opt"><input type="radio" name="biz" value="MBElectrical">MBElectrical</label>
     <label class="opt"><input type="radio" name="biz" value="MBE Security & Fire">MBE Security &amp; Fire</label><div class="err" id="e-biz">Please choose one.</div></div>
-  <div class="card"><span class="q" style="display:block;font-weight:900;color:var(--navy);margin-bottom:8px">I attended and understood this <span class="req">*</span></span>
+  <div class="card"><span class="q" style="display:block;font-weight:900;color:var(--navy);margin-bottom:8px"><span id="oklbl">I attended and understood this</span> <span class="req">*</span></span>
     <label class="opt"><input type="checkbox" id="ok">Yes, I confirm</label><div class="err" id="e-ok">Please tick to confirm.</div></div>
   <button class="go" type="submit">Sign on</button>
   <p class="note" style="text-align:center">The real version would be a Microsoft Form. This page only shows how it would look.</p>
@@ -65,7 +77,7 @@ tr.you td{background:#FFF4E6;font-weight:700}
 
 <section id="thanks" hidden>
   <div class="card done"><div class="tick">✓</div><h2>You're signed on</h2><p id="tmsg"></p><p class="note">In the real version, your sign-on goes straight into the register in Shan's OneDrive. No paper sheet needed.</p>
-    <button class="ghost" id="again">Try again</button></div>
+    <button class="ghost" id="again">Try again</button> <a class="ghost" href="?demo=menu" style="text-decoration:none">All examples</a></div>
   <div class="card"><h3>What Shan would see</h3><p class="note">A sample of the sign-on register (Excel in OneDrive). The names are SAMPLES, not real staff.</p>
     <div class="scroll"><table><thead><tr><th>Time</th><th>Signed on for</th><th>Name</th><th>Business</th><th>Confirmed</th></tr></thead><tbody id="reg"></tbody></table></div>
     <p class="note">One row per person, time-stamped. Filter by talk to see who's signed and who hasn't.</p></div>
@@ -73,7 +85,16 @@ tr.you td{background:#FFF4E6;font-weight:700}
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const p=new URLSearchParams(location.search).get('item');
+const Q=new URLSearchParams(location.search),demo=Q.get('demo');let p=Q.get('item');
+const back='<a class="back" href="?demo=menu">‹ All examples</a>';
+const DEMO={
+ module:{item:'TEST – Safety module: Locks and tags',ok:'I did this module',html:`${back}<div class="card"><p class="kick">This week's 2-minute module</p><h3>Locks and tags</h3><div class="pt"><i>1</i><div>A danger tag means someone could get hurt. <b>Never remove someone else's lock or tag.</b></div></div><div class="pt"><i>2</i><div>Isolate, lock, tag, then <b>test before you touch</b>. Every time.</div></div><div class="pt"><i>3</i><div>Not sure? Stop and ask your supervisor.</div></div><p class="note">Anything to raise about this? Tell Shan or your supervisor.</p><button class="go" id="doneBtn">I've done this</button></div>`},
+ policy:{item:'TEST – Policy: Alcohol and Other Drugs',ok:'I have read and understood this',html:`${back}<div class="card"><p class="kick">Policy update</p><h3>Alcohol and Other Drugs</h3><p>Sample text. Come to work fit for work. Testing can happen at any time under the policy. If you're taking medication that could affect your work, tell Shan in confidence.</p><p class="note">The full policy would open here from the Staff Library.</p><button class="go" id="doneBtn">I've read and understood</button></div>`},
+ swms:{html:`${back}<div class="card"><p class="kick">Must be signed</p><h3>SWMS: signing on your phone</h3><p>For a SWMS, contract or anything that needs a real signature, a tick isn't enough. You'd get an <b>Adobe Sign email or text</b> on your phone:</p><div class="pt"><i>1</i><div>Open the Adobe Sign email from MBE.</div></div><div class="pt"><i>2</i><div>Read the SWMS. Your supervisor goes through it with you on site.</div></div><div class="pt"><i>3</i><div>Tap <b>Click to sign</b>, sign with your finger, tap <b>Done</b>.</div></div><p class="note">The signed copy files itself. No paper. On sites where the builder uses their own system, like HammerTech, you sign there instead.</p></div>`}};
+const menuOn=demo==='menu'||(!demo&&!p);
+if(menuOn){$('menu').hidden=false;$('f').hidden=true}
+else if(DEMO[demo]){const d=DEMO[demo];$('intro').innerHTML=d.html;$('intro').hidden=false;$('f').hidden=true;
+  if(d.item){p=d.item;$('oklbl').textContent=d.ok;$('doneBtn').addEventListener('click',()=>{$('intro').hidden=true;$('f').hidden=false;scrollTo(0,0)})}}
 if(p){[...$('item').options].forEach(o=>{if(o.text===p)o.selected=true});if($('item').value){$('item').classList.add('pre');$('prenote').hidden=false}}
 const SAMPLE=[['15/12/2026 7.02am','TEST – Toolbox 15 Dec 2026','Sample Worker A','MBElectrical'],['15/12/2026 7.03am','TEST – Toolbox 15 Dec 2026','Sample Worker B','MBElectrical'],['15/12/2026 7.03am','TEST – Toolbox 15 Dec 2026','Sample Worker C','MBE Security & Fire'],['15/12/2026 7.05am','TEST – Toolbox 15 Dec 2026','Sample Apprentice D','MBElectrical']];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -84,7 +105,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
   if(!name||!biz||!ok)return;
   const now=new Date(),t=now.toLocaleDateString('en-AU')+' '+now.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
   $('tmsg').textContent=`Thanks ${name.split(' ')[0]}. You're signed on for "${item}".`;
-  $('reg').innerHTML=SAMPLE.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>Yes</td></tr>`).join('')+`<tr class="you"><td>${esc(t)}</td><td>${esc(item)}</td><td>${esc(name)} (you, not saved)</td><td>${esc(biz)}</td><td>Yes</td></tr>`;
+  $('reg').innerHTML=SAMPLE.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(item)}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>Yes</td></tr>`).join('')+`<tr class="you"><td>${esc(t)}</td><td>${esc(item)}</td><td>${esc(name)} (you, not saved)</td><td>${esc(biz)}</td><td>Yes</td></tr>`;
   $('f').hidden=true;$('thanks').hidden=false;scrollTo(0,0)});
 $('again').addEventListener('click',()=>{$('f').reset();if(p){[...$('item').options].forEach(o=>{if(o.text===p)o.selected=true})}$('thanks').hidden=true;$('f').hidden=false;scrollTo(0,0)});
 </script>
