@@ -6,6 +6,7 @@
 <title>MBE Staff Hub</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#26282c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MBE Hub">
@@ -96,6 +97,12 @@ nav.tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 4px 0 var(--or)}
 .btn.sp{background:#0f6cbd;border-color:#0f6cbd;gap:8px}.btn.sp .lk{width:18px;height:18px}
 .spnote{font-size:13px;color:var(--mute);margin-top:6px}
 .key{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:18px}
+.hello{margin:0 0 12px;font:600 17px Barlow,sans-serif;color:var(--mute)}.hello b{color:var(--ink);font:700 26px/1.1 "Barlow Condensed",sans-serif;display:block}
+.a2hs{position:relative;background:var(--card);border:2px dashed var(--or);border-radius:14px;padding:14px 44px 14px 16px;margin-bottom:14px}
+.a2hs p{margin:4px 0;font-size:15px}.a2hs .x{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer}
+.news article p{margin:2px 0 0;font-size:15px}.news h4{margin:2px 0 0;font:700 19px/1.15 "Barlow Condensed",sans-serif}
+.well{border-left:6px solid #2e7d5b}.well .contact:last-child{border-bottom:0}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px 18px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--char);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
@@ -112,11 +119,14 @@ nav.tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 4px 0 var(--or)}
   </div>
   <div class="stripe"></div>
 </header>
-<div class="draft">Draft for review. Not shared with staff yet. Blue buttons with a lock open the SharePoint intranet (not built yet).</div>
+<div class="draft">Draft for review. Not shared with staff yet.</div>
 
 <main class="wrap">
 
 <section class="view" id="v-home">
+  <p class="hello" id="hello"></p>
+  <div class="a2hs" id="a2hs" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong>
+    <p id="a2hsHow"></p></div>
   <div class="alert" id="countdown"></div>
   <div class="tiles">
     <a class="tile sick" href="#hr" data-go="sick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Calling in sick</b><span>SMS before your start time</span></a>
@@ -125,9 +135,11 @@ nav.tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 4px 0 var(--or)}
     <a class="tile sos" href="#safety" data-go="emergency"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg><b>Emergency: 000</b><span>Then tell your supervisor</span></a>
   </div>
   <div class="grid2">
+    <div class="card news span2"><h3>What's new</h3><div id="news"></div></div>
     <div class="card"><h3>Next toolbox talk</h3><div class="next" id="nextTalk"></div></div>
-    <div class="card span2"><h3>MBE Staff intranet</h3><p>Your documents, the safety library and online forms. Sign in with your work login.</p>
+    <div class="card span2"><h3>MBE Staff intranet</h3><p>Coming in January: your documents, the safety library and online forms, all in one place.</p>
       <div class="row"><button class="btn sp" data-soon><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>My documents</button><button class="btn sp" data-soon><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Safety library</button><button class="btn sp" data-soon><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Online forms</button></div></div>
+    <div class="card"><h3>Have your say</h3><p>Got an idea for the hub, a question, or something we could do better? Tell us.</p><div class="row"><a class="btn ghost" href="mailto:hr@mbelectrical.net.au?subject=Staff%20hub%3A%20my%20idea">Send an idea</a></div></div>
     <div class="card"><h3>Apps</h3><div class="row"><a class="btn" href="https://mbelectrical.3cx.com.au">Open 3CX</a><a class="btn ghost" href="#safety" data-go="hammertech">HammerTech</a></div></div>
   </div>
 </section>
@@ -167,6 +179,7 @@ nav.tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 4px 0 var(--or)}
       <p class="note">Family and domestic violence leave: speak to Shan (HR) directly, in confidence.</p></div>
     <div class="card"><h3>Christmas shutdown</h3><p>Last day: <strong>Wed 23 December</strong><br>Back: <strong>Mon 4 January</strong></p></div>
     <div class="card"><h3>Bullying or harassment</h3><p>Not tolerated. Report it to your manager. If you can't, use the grievance procedure in your handbook. It's handled confidentially.</p></div>
+    <div class="card well span2" id="talk"><h3>Need to talk?</h3><p>Free, confidential support, any time. You don't need to tell anyone at work.</p><div id="wlist"></div></div>
     <div class="card span2"><h3>Handbook and policies</h3><ul class="docs" id="pols"></ul>
       <div class="row"><button class="btn sp" data-soon><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Open the library</button></div></div>
   </div>
@@ -187,6 +200,7 @@ nav.tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 4px 0 var(--or)}
   <div class="card" id="clist"></div>
 </section>
 </main>
+<footer>MBElectrical and MBE Security &amp; Fire Services &middot; Staff information only &middot; Updated <span id="upd"></span></footer>
 
 <nav class="tabs" aria-label="Sections">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</a>
@@ -200,6 +214,14 @@ nav.tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 4px 0 var(--or)}
 <script>
 {
 // ---- Content updated by HR ----
+const UPDATED='2026-12-11';
+// What's new: newest first, top 3 show. [date, heading, one or two lines]
+const NEWS=[
+ ['2026-12-11','Welcome to the Staff Hub','Sick leave, leave requests, safety and contacts in one place. Save it to your home screen and tell us what else you want on it.'],
+ ['2026-12-10','Updated staff handbook','The new Staff Induction Handbook (Electrical V5.2, Security & Fire V1.2) is approved. You will get your copy to sign with your review paperwork.'],
+ ['2026-12-09','Toolbox talks are going online','From Tuesday 12 January, toolbox talks move to short safety modules you can do on your phone. More details when we are back.']];
+// Need to talk (24/7 support lines)
+const WELL=[['MATES in Construction','1300 642 111','1300642111','24/7 support for construction workers'],['Lifeline','13 11 14','131114','24/7 crisis support'],['Beyond Blue','1300 22 4636','1300224636','24/7 support and advice']];
 // Leave web forms (Adobe). Empty = shows "coming soon". mbe = TEST form (8-10/12/2026), swap for the live link.
 const LEAVE={mbe:'https://au1.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhB5IqyzGj8bq0KMLrSw4DBGpfZyG6lEOT9Lf5fISdnXWrrWE2bZ6vx5eg3sECr5hhA*',sf:''};
 // Main banner: one key message at a time. countdown = date to count down to (optional).
@@ -207,7 +229,7 @@ const BANNER={countdown:'2026-12-23',text:'to the Christmas shutdown. Last day W
 const TALKS=[['2026-11-03','Working safely in the heat'],['2026-11-17','Isolation, lock out and test before touch'],['2026-12-01','Roof and ceiling spaces: falls, heat, snakes and spiders'],['2026-12-15','Vehicles and driver fatigue before the Christmas break'],['2026-12-29','No talk: Christmas shutdown'],['2027-01-12','Back to work: heat, fatigue and easing back in'],['2027-01-27','Ladders and working at heights, harness checks'],['2027-02-09','Reporting hazards and near misses'],['2027-02-23','PPE: arc flash, eye protection and gloves'],['2027-03-09','Remote and lone work, first aid and emergencies'],['2027-03-23','Mental health and fatigue: looking after your mates']];
 const POLS=[['Staff Induction Handbook','Electrical V5.2 and Security & Fire V1.2','Approved'],['Code of Conduct','','In the library'],['WHS Policy','','In the library'],['Alcohol and Other Drugs Policy','','In the library'],['Travel Policy','','In the library'],['Mobile Phone Policy','','In the library']];
 const FORMS=['Incident Report Form','Hazard Report Form','Vehicle Accident Report Form','Pre-Start Site Checklist','Pre-Start Plant Checklist','Ladder Inspection Form','Harness Inspection Checklist','Hot Works Permit','Confined Space Entry Permit'];
-const CONTACTS=[['Sick or carer’s leave','0458 551 116','+61458551116','SMS before your start time'],['HR','hr@mbelectrical.net.au','mailto','Certificates and HR questions'],['MBElectrical office','08 8088 7933','+61880887933','1 South Road, Broken Hill'],['MBE Security & Fire office','0480 322 801','+61480322801','1 South Road, Broken Hill'],['Emergency','000','000','Police, fire, ambulance'],['Fair Work Ombudsman','13 13 94','131394','Your workplace rights']];
+const CONTACTS=[['Sick or carer’s leave','0458 551 116','+61458551116','SMS before your start time'],['HR','hr@mbelectrical.net.au','mailto','Certificates and HR questions'],['MBElectrical office','08 8088 7933','+61880887933','1 South Road, Broken Hill'],['MBE Security & Fire office','0480 322 801','+61480322801','1 South Road, Broken Hill'],['Emergency','000','000','Police, fire, ambulance'],['MATES in Construction','1300 642 111','1300642111','24/7 support, free and confidential'],['Fair Work Ombudsman','13 13 94','131394','Your workplace rights']];
 // ---- End of content ----
 const VIEWS=['home','safety','hr','forms','contacts'];
 const $=id=>document.getElementById(id);
@@ -216,6 +238,12 @@ const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const today=new Date();today.setHours(0,0,0,0);
 const fmt=(d,o)=>d.toLocaleDateString('en-AU',o);
 function render(){
+  const h=new Date().getHours();$('hello').innerHTML=`<b>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}</b>${esc(fmt(new Date(),{weekday:'long',day:'numeric',month:'long'}))}`;
+  $('news').innerHTML=NEWS.slice(0,3).map(n=>`<article><time>${esc(fmt(pd(n[0]),{day:'numeric',month:'short'}))}</time><h4>${esc(n[1])}</h4><p>${esc(n[2])}</p></article>`).join('');
+  $('wlist').innerHTML=WELL.map(c=>`<div class="contact"><div><strong>${esc(c[0])}</strong><small>${esc(c[3])}</small></div><div class="row" style="margin:0"><span class="num">${esc(c[1])}</span><a class="btn ghost" href="tel:${esc(c[2])}">Call</a></div></div>`).join('');
+  $('upd').textContent=fmt(pd(UPDATED),{day:'numeric',month:'short',year:'numeric'});
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let hid=false;try{hid=localStorage.getItem('a2hs')==='1'}catch(e){}
+  if(!standalone&&!hid){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('a2hsHow').innerHTML=ios?'In Safari, tap <b>Share</b> then <b>Add to Home Screen</b>. It opens like an app.':'Tap the <b>&#8942;</b> menu then <b>Add to Home screen</b>. It opens like an app.';$('a2hs').hidden=false}
   document.querySelectorAll('[data-leave]').forEach(a=>{const u=LEAVE[a.dataset.leave];if(u){a.href=u}else{a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('aria-disabled','true');a.textContent+=' (coming soon)'}});
   const cd=$('countdown');
   if(BANNER.countdown){const days=Math.round((pd(BANNER.countdown)-today)/864e5);
@@ -238,6 +266,7 @@ function show(){
 }
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)};
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-a2hs]')){$('a2hs').hidden=true;try{localStorage.setItem('a2hs','1')}catch(e){}return}
   if(e.target.closest('[data-soon]')){toast('Coming in January: opens the MBE Staff intranet');return}
   const c=e.target.closest('[data-copy]');
   if(c){navigator.clipboard.writeText(c.dataset.copy).then(()=>toast('Copied'),()=>toast(c.dataset.copy));return}
