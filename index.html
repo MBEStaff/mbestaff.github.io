@@ -51,7 +51,7 @@ main{padding:20px 0 30px}
 .bday p{margin:4px 0 0;color:#fff2ea}
 .bday small{position:absolute;right:12px;top:8px;font-size:13px;color:#ffe1cf}
 .alert{display:flex;gap:12px;align-items:center;background:var(--char);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px}
-.alert b{font:700 34px/1 "Barlow Condensed",sans-serif;color:#ffb98f;white-space:nowrap}
+.alert b{flex:none;font:700 34px/1 "Barlow Condensed",sans-serif;color:#ffb98f;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:128px;font:inherit;cursor:pointer;text-decoration:none}
 .tile b{font:700 23px/1.05 "Barlow Condensed",sans-serif}
@@ -97,7 +97,7 @@ nav.tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 4px 0 var(--or)}
 .btn.sp{background:#0f6cbd;border-color:#0f6cbd;gap:8px}.btn.sp .lk{width:18px;height:18px}
 .spnote{font-size:13px;color:var(--mute);margin-top:6px}
 .key{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:18px}
-.hello{margin:0 0 12px;font:600 17px Barlow,sans-serif;color:var(--mute)}.hello b{color:var(--ink);font:700 26px/1.1 "Barlow Condensed",sans-serif;display:block}
+.hello{margin:0 0 12px;font:600 15px Barlow,sans-serif;color:var(--mute)}.hello b{color:var(--ink);font:700 24px/1.1 "Barlow Condensed",sans-serif;display:block}
 .a2hs{position:relative;background:var(--card);border:2px dashed var(--or);border-radius:14px;padding:14px 44px 14px 16px;margin-bottom:14px}
 .a2hs p{margin:4px 0;font-size:15px}.a2hs .x{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer}
 .news article p{margin:2px 0 0;font-size:15px}.news h4{margin:2px 0 0;font:700 19px/1.15 "Barlow Condensed",sans-serif}
@@ -125,8 +125,6 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px 18px}
 
 <section class="view" id="v-home">
   <p class="hello" id="hello"></p>
-  <div class="a2hs" id="a2hs" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong>
-    <p id="a2hsHow"></p></div>
   <div class="alert" id="countdown"></div>
   <div class="tiles">
     <a class="tile sick" href="#hr" data-go="sick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Calling in sick</b><span>SMS before your start time</span></a>
@@ -134,6 +132,8 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px 18px}
     <a class="tile" href="#safety" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Report it</b><span>Incident, hazard, near miss</span></a>
     <a class="tile sos" href="#safety" data-go="emergency"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg><b>Emergency: 000</b><span>Then tell your supervisor</span></a>
   </div>
+  <div class="a2hs" id="a2hs" style="margin:14px 0 0" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong>
+    <p id="a2hsHow"></p></div>
   <div class="grid2">
     <div class="card news span2"><h3>What's new</h3><div id="news"></div></div>
     <div class="card"><h3>Next toolbox talk</h3><div class="next" id="nextTalk"></div></div>
