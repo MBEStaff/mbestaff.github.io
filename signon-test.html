@@ -78,7 +78,7 @@ a.lnk{display:block;text-decoration:none;color:var(--ink);border-left:6px solid 
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search),pre=Q.get('item'),ack=Q.get('ack');
 if(pre){const o=document.createElement('option');o.text=pre;$('item').add(o);$('item').value=pre;$('item').disabled=true;$('item').classList.add('pre');$('itemq').innerHTML='You are signing off';$('itemnote').textContent='Filled in from the button you tapped.';
-  $('oklbl').textContent=ack==='read'?"I've read and understood this":"I've done this and understood it";document.querySelector('.hero h1').textContent=ack==='read'?'Read and understood':'Done';}
+  $('oklbl').textContent=ack==='read'?"I've read and understood this":ack==='talk'?"I attended and understood this talk":"I've done this and understood it";document.querySelector('.hero h1').textContent=ack==='read'?'Read and understood':ack==='talk'?'Sign on':'Done';}
 const SAMPLE=[['15/12/2026 7.02am','TEST – Toolbox 15 Dec 2026','Sample Worker A','MBElectrical'],['15/12/2026 7.03am','TEST – Toolbox 15 Dec 2026','Sample Worker B','MBElectrical'],['15/12/2026 7.03am','TEST – Toolbox 15 Dec 2026','Sample Worker C','MBE Security & Fire'],['15/12/2026 7.05am','TEST – Toolbox 15 Dec 2026','Sample Apprentice D','MBElectrical']];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('f').addEventListener('submit',e=>{e.preventDefault();
