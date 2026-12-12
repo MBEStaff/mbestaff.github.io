@@ -29,7 +29,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:calc(100vh - 150px)
 const LEAVE={mbe:{name:'MBElectrical',url:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQzhERlQ5Mlo1VVY3RkNLWUQzQVhRTkkwMy4u'},sf:{name:'Security & Fire',url:''}};
 const b=new URLSearchParams(location.search).get('b')||'mbe',L=LEAVE[b]||LEAVE.mbe;
 document.getElementById('h').textContent='Request leave: '+L.name;
-if(!L.url){document.getElementById('frame').innerHTML='<p class="none">This form is coming soon.</p>'}
+if(!L.url){document.getElementById('frame').innerHTML='<p class="none">Security &amp; Fire: ask your manager or the office for a leave form.</p>'}
 else{const f=document.createElement('iframe');f.src=L.url+'&embed=true';f.title='Leave request form';f.setAttribute('allowfullscreen','');document.getElementById('frame').appendChild(f);
  const o=document.getElementById('open');o.href=L.url;document.getElementById('alt').hidden=false}
 </script>

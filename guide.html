@@ -23,7 +23,7 @@ body{background:var(--bg);color:#fff;font-family:Lato,system-ui,sans-serif;displ
 .face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column}
 /* FRONT */
 .front{background:linear-gradient(135deg,var(--navy),var(--navy2));padding:5% 6%;justify-content:center;gap:.25em}
-.front.amber{background:linear-gradient(135deg,#F7901E,#E07A0C);color:var(--navy)}
+.front.amber{background:linear-gradient(135deg,#F7901E,#F7901E);color:var(--navy)}
 .front .c1{display:none}
 .front:not(.amber){background:radial-gradient(circle at 92% 0,rgba(255,255,255,.07) 0 30%,transparent 30.2%),linear-gradient(135deg,var(--navy),var(--navy2))}
 .front>*{position:relative}
@@ -80,7 +80,7 @@ body{background:var(--bg);color:#fff;font-family:Lato,system-ui,sans-serif;displ
 </style>
 </head>
 <body>
-<div class="top"><a href="index.html#safety">‹ Staff Hub</a><span class="pr" id="pr"></span></div>
+<div class="top"><a href="index.html#library">‹ Staff Hub</a><span class="pr" id="pr"></span></div>
 <div class="hint" id="hint">Turn your phone sideways for bigger cards. Tap a card to flip it, swipe for the next.</div>
 <div class="stage" id="stage"></div>
 <div class="bottom"><button class="nb" id="prev" aria-label="Previous card">‹</button><div class="mid"><div class="dots" id="dots"></div><div class="sw">Swipe for the next step</div></div><button class="nb nx" id="next" aria-label="Next step">Next <span>›</span></button></div>
@@ -102,7 +102,7 @@ function fit(){
 addEventListener('resize',()=>fit());if(document.fonts)document.fonts.ready.then(()=>fit());
 function render(){
  const c=CARDS[i];
- if(c.end){$('stage').innerHTML=`<div class="card endc"><div class="inner"><div class="face front"><span class="c1"></span><div class="lab">All ${G.n} steps</div><h2>${G.endT}</h2><p class="sub">${G.endS}</p><div><a class="p" href="${G.pdf}" target="_blank" rel="noopener">Print the cards</a><a class="g" href="index.html#safety">Back to the hub</a></div></div></div></div>`}
+ if(c.end){$('stage').innerHTML=`<div class="card endc"><div class="inner"><div class="face front"><span class="c1"></span><div class="lab">All ${G.n} steps</div><h2>${G.endT}</h2><p class="sub">${G.endS}</p><div><a class="p" href="${G.pdf}" target="_blank" rel="noopener">Print the cards</a><a class="g" href="index.html#library">Back to the hub</a></div></div></div></div>`}
  else $('stage').innerHTML=`<div class="card" id="card" role="button" tabindex="0" aria-label="${c.title}. Tap to flip."><div class="inner"><div class="face front ${c.tone==='amber'?'amber':''} ${c.img?'hasimg':''}"><span class="c1"></span><div class="lab">${c.label}</div>${c.n&&c.n!=='?'?`<div class="num">${c.n}</div>`:''}<h2>${c.title}</h2>${c.tag?`<span class="badge ${c.tc}">${c.tag}</span>`:(c.sub?`<div class="sub">${c.sub}</div>`:'')}${c.img?`<div class="pic"><img src="${c.img}" alt=""></div>`:''}<span class="tap"><b>↻</b>Tap to flip</span></div><div class="face back"><div class="bh">${c.n&&c.n!=='?'?`<span class="bn">${c.n}</span>`:''}<h3>${c.title}</h3><span class="tb">↻ Flip back</span></div><div class="bb ${c.img&&/^\d+$/.test(c.n)?'':'nopic'}">${c.img&&/^\d+$/.test(c.n)?`<div class="pic"><img src="${c.img}" alt=""></div>`:''}<div class="bt">${c.back}</div></div></div></div></div>`;
  fit();
  const k=$('card');if(k){k.onclick=()=>k.classList.toggle('flip');k.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();k.classList.toggle('flip')}}}

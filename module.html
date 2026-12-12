@@ -41,10 +41,11 @@ img.slide,video{width:100%;height:auto;border-radius:10px;border:1px solid var(-
 </head>
 <body>
 <header class="top"><a href="index.html#safety">‹ Staff Hub</a><p class="kick" id="kind"></p><h1 id="title"></h1><div class="meta" id="meta"></div></header>
-<div class="prev">Preview – not saving yet</div>
 <div class="bar"><i id="prog"></i></div>
 <main id="main"></main>
 <script>
+// Sign-on is parked until the real sign-on form exists. Set to true to show the Sign on / acknowledge buttons again.
+const SIGNON=false;
 // Content: screens = [heading, html]; quiz = [question, [options], correct index, why]
 const ITEMS={
  tags:{kind:"This week's 2-minute module",title:'Locks and tags',meta:'About 2 minutes · Everyone on site · From the Staff Induction Handbook 13.2 and 13.6',ack:"I've done this",ackKey:'done',item:'TEST – Weekly module: Locks and tags',
@@ -93,7 +94,7 @@ const ITEMS={
    ['Damaged ladder?','<p><strong>Don\'t use it.</strong> Tag it Out of Service and tell your supervisor straight away.</p><p class="note">Sample alert for the preview only.</p>']],
   quiz:[]}
 };
-const id=new URLSearchParams(location.search).get('m')||'tags', M=ITEMS[id]||ITEMS.tags;
+const PARKED=['tags','ladders'];let id=new URLSearchParams(location.search).get('m')||'heat';if(!ITEMS[id]||(!SIGNON&&PARKED.includes(id)))id='heat';const M=ITEMS[id];
 const $=x=>document.getElementById(x);
 $('kind').textContent=M.kind;$('title').textContent=M.title;$('meta').textContent=M.meta;document.title='Staff Hub: '+M.title;
 const steps=[...M.screens.map(s=>({t:'s',s})),...M.quiz.map(q=>({t:'q',q})),{t:'end'}];
@@ -103,7 +104,7 @@ function render(){
  if(st.t==='s'){$('main').innerHTML=`<div class="card"><p class="step">${i+1} of ${n}</p><h2>${st.s[0]}</h2>${st.s[1]}<div class="nav">${i?'<button class="btn ghost" id="b">Back</button>':''}<button class="btn" id="n">Next</button></div></div>`}
  else if(st.t==='q'){const q=st.q;$('main').innerHTML=`<div class="card"><p class="step">Quick check · ${i+1} of ${n}</p><h2>${q[0]}</h2>${q[1].map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}<div id="fb"></div><div class="nav"><button class="btn ghost" id="b">Back</button><button class="btn" id="n" disabled>Next</button></div></div>`;
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===q[2];document.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');$('fb').innerHTML=`<div class="fb">${ok?'<strong>Correct.</strong> ':'<strong>Not quite.</strong> Try again. '}${q[3]}</div>`;$('n').disabled=!ok})}
- else if(M.noack){$('prog').style.width='100%';$('main').innerHTML=`<div class="card done"><div class="tick">✓</div><h2>That's the lot</h2><p>Keep this guide handy. It's always on the Safety page under Quick guides.</p><div class="nav">${M.pdf?`<a class="btn ghost" href="${M.pdf}" target="_blank" rel="noopener">Print cards (PDF)</a>`:''}<a class="btn" href="index.html#safety">Back to the hub</a></div></div>`}
+ else if(M.noack||!SIGNON){$('prog').style.width='100%';$('main').innerHTML=`<div class="card done"><div class="tick">✓</div><h2>That's the lot</h2><p>${M.noack?'Keep this guide handy. It\'s in the Staff Library under Quick guides.':'Questions about this? Ask your supervisor or Shan.'}</p><div class="nav">${M.pdf?`<a class="btn ghost" href="${M.pdf}" target="_blank" rel="noopener">Print cards (PDF)</a>`:''}<a class="btn" href="index.html#safety">Back to the hub</a></div></div>`}
  else{const url=`signon-test.html?item=${encodeURIComponent(M.item)}&ack=${M.ackKey}`;$('prog').style.width='100%';
   $('main').innerHTML=`<div class="card done"><div class="tick">✓</div><h2>You're through</h2><p>Anything to raise about this? Tell Shan or your supervisor.</p><div class="nav"><a class="btn" href="${url}">${M.ack}</a></div><p class="note">Tap to record that you've done it. Preview: nothing is saved.</p></div>`}
  const b=$('b'),nx=$('n');if(b)b.onclick=()=>{i--;render();scrollTo(0,0)};if(nx)nx.onclick=()=>{i++;render();scrollTo(0,0)};
