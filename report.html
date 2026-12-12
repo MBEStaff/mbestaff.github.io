@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E2761">
+<title>Staff Hub: Report it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5FC;--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--pale:#FFF4E6;--red:#B3261E;--mute:#5A6472;--line:#DDE4F3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:17px/1.5 Lato,system-ui,sans-serif;color:#1B2033}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 18px 16px;border-bottom:4px solid var(--or)}
+.top a{color:#CADCFC;text-decoration:none;font-weight:700;font-size:15px}
+.top h1{font:700 28px/1.15 Lora,Georgia,serif;margin:8px 0 2px}.top p{margin:0;color:#CADCFC;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 2px 8px rgba(20,26,71,.06)}
+.hot{background:#FDECEA;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#5A1410}
+.hot b{display:block;font-size:18px;color:var(--red)}
+.tip{background:var(--pale);border-left:6px solid var(--or);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.q{margin:0 0 18px}.q:last-child{margin-bottom:0}
+.q>label,.q>.lb{display:block;font:700 18px/1.3 Lora,Georgia,serif;color:var(--navy);margin:0 0 8px}
+.q .hint{display:block;font:400 14px Lato,sans-serif;color:var(--mute);margin-top:2px}
+.req::after{content:" *";color:var(--red)}
+input[type=text],input[type=tel],input[type=date],input[type=time],textarea{width:100%;font:17px Lato,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:700 16px Lato,sans-serif;padding:11px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;min-height:46px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button[aria-pressed=true]::before{content:"✓ ";color:var(--or)}
+.bad input,.bad textarea,.bad .chips button{border-color:var(--red)}
+.bad>label,.bad>.lb{color:var(--red)}
+.q>label.tick{display:flex;gap:12px;align-items:flex-start;font:700 17px Lato,sans-serif;color:#1B2033}.tick input{width:26px;height:26px;flex:none;accent-color:var(--navy);margin-top:1px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;min-height:58px}
+.btn.or{background:var(--or);color:var(--navy2)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn+.btn{margin-top:10px}
+.err{color:var(--red);font-weight:700;margin:10px 0 0;display:none}
+.shock{display:none;margin-top:10px}
+.done{display:none;text-align:center}.done h2{font:700 26px Lora,serif;color:var(--navy);margin:6px 0}
+.done ol{text-align:left;margin:12px 0 16px;padding-left:22px}.done li{margin:0 0 6px}
+.big{font-size:44px;line-height:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html#safety">‹ Staff Hub</a><h1 id="h">Report it</h1><p id="sub">About 2 minutes. No sign-in.</p></header>
+<main>
+<form id="f" novalidate></form>
+<div class="card done" id="done">
+  <div class="big">📧</div>
+  <h2>Nearly done</h2>
+  <p>Your report is now in an email to Shan.</p>
+  <ol><li><b>Add photos</b> if you have them (tap the paperclip).</li><li>Press <b>Send</b>.</li></ol>
+  <p id="doneNote" class="hint"></p>
+  <a class="btn ghost" id="again" href="#">Email didn't open? Try again</a>
+  <a class="btn" href="tel:+61480322801">Or call Shan · 0480 322 801</a>
+  <a class="btn ghost" href="index.html#safety">Back to the Staff Hub</a>
+</div>
+</main>
+<script>
+const TO='hr@mbelectrical.net.au';
+const BIZ=['MBElectrical','Security & Fire'];
+// Hazard: goes to Shan only (Shan 12/12). Incident: Shan forwards to supervisor + Mat (decided 11/12).
+const FORMS={
+ hazard:{title:'Report a hazard',sub:'About a minute. No sign-in. Goes to Shan.',
+  top:'<div class="tip"><b>Danger right now?</b> Keep people away, make it safe if you can do it safely, and tell your supervisor first. Then fill this in.</div>',
+  qs:[
+   {id:'biz',t:'Which business?',type:'chips',o:BIZ,req:1},
+   {id:'where',t:'Where is it?',hint:'Site or job, and the exact spot',type:'text',req:1},
+   {id:'kind',t:'What sort of hazard?',hint:'Tap all that fit',type:'multi',o:['Electrical','Trip or slip','Fall or height','Ladder or scaffold','Tool or lead','Vehicle or plant','Dust or chemical','Heat','Something else'],req:1},
+   {id:'what',t:'Tell us about it',hint:'What could happen?',type:'area',req:1},
+   {id:'did',t:'What did you do?',hint:'Tap all that fit',type:'multi',o:['Made it safe','Taped off or tagged','Warned people nearby','Could not make it safe']},
+   {id:'sup',t:'Have you told your supervisor?',type:'chips',o:['Yes','No'],req:1},
+   {id:'name',t:'Your name',type:'text',req:1},
+   {id:'phone',t:'Your mobile',type:'tel',req:1}]},
+ incident:{title:'Report an incident',sub:'About 2 minutes. No sign-in. Goes to Shan.',
+  top:'<div class="hot"><b>Serious injury, electric shock or something dangerous?</b>Call 000 if needed, ring your supervisor, then ring Shan now. Leave the scene as it is unless moving something stops more harm. This form comes after the call.<br><br><a class="btn red" href="tel:+61480322801">Call Shan now · 0480 322 801</a></div>',
+  qs:[
+   {id:'biz',t:'Which business?',type:'chips',o:BIZ,req:1},
+   {id:'kind',t:'What happened?',hint:'Tap all that fit',type:'multi',o:['Someone hurt or unwell','Near miss: no one hurt, but could have been','Electric shock (any, even a tingle)','Damage to vehicle, equipment or property','Something else'],req:1},
+   {id:'when',t:'When?',type:'when',req:1},
+   {id:'where',t:'Where?',hint:'Site address or job name, and the spot',type:'text',req:1},
+   {id:'doing',t:'What were you doing at the time?',type:'text',req:1},
+   {id:'story',t:'What happened, in your own words',hint:'What happened, in what order, and the result',type:'area',req:1},
+   {id:'hurt',t:'Was anyone hurt?',type:'chips',o:['No','Yes'],req:1},
+   {id:'who',t:'Who was hurt?',type:'text',show:['hurt','Yes']},
+   {id:'body',t:'What part of the body, and what sort of injury?',hint:'For example: left hand, cut',type:'text',show:['hurt','Yes']},
+   {id:'treat',t:'Treatment so far',type:'chips',o:['None','First aid on site','Doctor or medical centre','Hospital or ambulance'],show:['hurt','Yes']},
+   {id:'safe',t:'What was done to make it safe?',type:'area',req:1},
+   {id:'still',t:'Is anything still unsafe?',type:'chips',o:['No','Yes: I have told my supervisor','Yes: I need help'],req:1},
+   {id:'saw',t:'Who else was there or saw it?',hint:'Names and phone numbers, if you have them',type:'text'},
+   {id:'told',t:'Who have you told, and when?',type:'text',req:1},
+   {id:'name',t:'Your name',type:'text',req:1},
+   {id:'role',t:'Your position',hint:'For example: electrician, 2nd year apprentice',type:'text',req:1},
+   {id:'phone',t:'Your mobile',type:'tel',req:1},
+   {id:'true',t:'This is true to the best of my knowledge',type:'tick',req:1}],
+  after:'Shan will call you and complete the full incident report with you. Photos of the area, damage or equipment help, but please don\'t photograph injuries. Medical certificates go to hr@ separately.'}
+};
+const t=(new URLSearchParams(location.search).get('t')==='incident')?'incident':'hazard',F=FORMS[t],V={};
+document.title='Staff Hub: '+F.title;document.getElementById('h').textContent=F.title;document.getElementById('sub').textContent=F.sub;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),now=new Date(),today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+let h=F.top+'<div class="card">';
+for(const q of F.qs){
+ const T=`<span${q.req?' class="req"':''}>${esc(q.t)}</span>${q.hint?`<span class="hint">${esc(q.hint)}</span>`:''}`,L=`<span class="lb">${T}</span>`;
+ let inner='';
+ if(q.type==='text'||q.type==='tel')inner=`<input id="i-${q.id}" type="${q.type}" ${q.type==='tel'?'inputmode="tel" autocomplete="tel"':''} ${q.id==='name'?'autocomplete="name"':''}>`;
+ else if(q.type==='area')inner=`<textarea id="i-${q.id}"></textarea>`;
+ else if(q.type==='when')inner=`<div class="two"><input id="i-date" type="date" value="${today}" max="${today}" aria-label="Date"><input id="i-time" type="time" aria-label="Time (roughly)"></div><span class="hint">Time can be rough</span>`;
+ else if(q.type==='chips'||q.type==='multi')inner=`<div class="chips" data-q="${q.id}" data-m="${q.type==='multi'?1:0}">${q.o.map(o=>`<button type="button" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`;
+ if(q.type==='tick')h+=`<div class="q" id="q-${q.id}"><label class="tick"><input id="i-${q.id}" type="checkbox"><span class="req">${esc(q.t)}</span></label></div>`;
+ else h+=`<div class="q" id="q-${q.id}"${q.show?' hidden':''}>${q.type==='text'||q.type==='tel'||q.type==='area'?`<label for="i-${q.id}">${T}</label>`:L}${inner}</div>`;
+ if(q.id==='kind'&&t==='incident')h+='<div class="hot shock" id="shock"><b>Any electric shock: ring Shan now</b>Even a tingle. Don\'t wait for the form.<br><br><a class="btn red" href="tel:+61480322801">Call Shan · 0480 322 801</a></div>';
+}
+h+=`</div><div class="card"><button class="btn or" type="submit">Send to Shan</button><p class="err" id="err">Please fill in the boxes marked in red.</p><p class="hint" style="margin:10px 0 0;color:var(--mute);font-size:14px">This opens an email to Shan with your answers, ready to send. You can add photos before you send it.</p></div>`;
+const f=document.getElementById('f');f.innerHTML=h;
+f.addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b)return;const g=b.parentNode,m=g.dataset.m==='1';
+ if(!m)g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+ const sel=[...g.querySelectorAll('[aria-pressed=true]')].map(x=>x.textContent);V[g.dataset.q]=sel;g.parentNode.classList.remove('bad');
+ for(const q of F.qs)if(q.show){const on=(V[q.show[0]]||[]).includes(q.show[1]);document.getElementById('q-'+q.id).hidden=!on}
+ const sh=document.getElementById('shock');if(sh&&g.dataset.q==='kind')sh.style.display=sel.some(s=>s.startsWith('Electric shock'))?'block':'none';
+});
+f.addEventListener('input',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('bad')});
+function val(q){if(q.type==='chips'||q.type==='multi')return (V[q.id]||[]).join(', ');if(q.type==='when'){const d=document.getElementById('i-date').value,tm=document.getElementById('i-time').value;if(!d)return '';const [y,mo,da]=d.split('-');return da+'/'+mo+'/'+y+(tm?' at '+tm:'')}
+ if(q.type==='tick')return document.getElementById('i-'+q.id).checked?'Yes':'';return document.getElementById('i-'+q.id).value.trim()}
+let mail='';
+f.addEventListener('submit',e=>{e.preventDefault();let first=null;
+ for(const q of F.qs){const el=document.getElementById('q-'+q.id);if(el.hidden||!q.req)continue;if(!val(q)){el.classList.add('bad');first=first||el}}
+ document.getElementById('err').style.display=first?'block':'none';if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const biz=(V.biz||[''])[0],where=val(F.qs.find(q=>q.id==='where'));
+ const subj=(t==='hazard'?'Hazard report':'Incident report')+' - '+biz+' - '+where.slice(0,40);
+ let body=(t==='hazard'?'HAZARD REPORT':'INCIDENT REPORT')+' (sent from the Staff Hub)\n\n';
+ for(const q of F.qs){if(document.getElementById('q-'+q.id).hidden)continue;const v=val(q);if(t==='incident'&&q.id==='true'){body+='\nI confirm this is true to the best of my knowledge: '+(v||'No')+'\n';continue}body+=q.t.replace(/\?$/,'')+':\n'+(v||'-')+'\n\n'}
+ body+='\n[Add photos here if you have them]\n';
+ mail='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+ location.href=mail;f.hidden=true;document.querySelectorAll('main>.tip,main>.hot').forEach(x=>x.hidden=true);
+ document.getElementById('doneNote').textContent=F.after||'Shan will follow it up. Thanks for speaking up: it keeps everyone safe.';
+ const d=document.getElementById('done');d.style.display='block';window.scrollTo(0,0)});
+document.getElementById('again').addEventListener('click',e=>{e.preventDefault();if(mail)location.href=mail});
+</script>
+</body>
+</html>
