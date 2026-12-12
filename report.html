@@ -37,6 +37,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;min-height:58px}
 .btn.or{background:var(--or);color:var(--navy2)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .btn+.btn{margin-top:10px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
 .err{color:var(--red);font-weight:700;margin:10px 0 0;display:none}
 .shock,.inj{display:none;margin-top:10px}
 .done{display:none;text-align:center}.done h2{font:700 26px Lora,serif;color:var(--navy);margin:6px 0}
@@ -79,8 +80,8 @@ const FORMS={
    {id:'what',t:'Tell us about it',hint:'What could happen?',type:'area',req:1},
    {id:'did',t:'What did you do?',hint:'Tap all that fit',type:'multi',o:['Made it safe','Taped off or tagged','Warned people nearby','Could not make it safe']},
    {id:'sup',t:'Have you told your supervisor?',type:'chips',o:['Yes','No'],req:1},
-   {id:'name',t:'Your name',type:'text',req:1},
-   {id:'phone',t:'Your mobile',type:'tel',req:1}]},
+   {id:'name',t:'Your name',hint:'Only needed if you send by email',type:'text',mail:1},
+   {id:'phone',t:'Your mobile',hint:'Only needed if you send by email',type:'tel',mail:1}]},
  incident:{title:'Report an incident',sub:'Jot it down while it\'s fresh. The full report is done with Shan within 24 hours.',
   top:'<div class="hot"><b>Someone hurt or in danger?</b>Follow the <a href="index.html#safety">Emergency or Someone hurt steps</a> first. Then come back to this.<br><br><a class="btn red" href="tel:000">Call 000</a></div>',
   qs:[
@@ -98,9 +99,9 @@ const FORMS={
    {id:'still',t:'Is anything still unsafe?',type:'chips',o:['No','Yes: I have told my supervisor','Yes: I need help'],req:1},
    {id:'saw',t:'Who else was there or saw it?',hint:'Names and phone numbers, if you have them',type:'text'},
    {id:'told',t:'Who have you told, and when?',type:'text',req:1},
-   {id:'name',t:'Your name',type:'text',req:1},
+   {id:'name',t:'Your name',hint:'Only needed if you send by email',type:'text',mail:1},
    {id:'role',t:'Your position',hint:'For example: electrician, 2nd year apprentice',type:'text',req:1},
-   {id:'phone',t:'Your mobile',type:'tel',req:1},
+   {id:'phone',t:'Your mobile',hint:'Only needed if you send by email',type:'tel',mail:1},
    {id:'true',t:'This is true to the best of my knowledge',type:'tick',req:1}],
   after:'This is your first notice. The full Incident Report Form must still be filled out within 24 hours: Shan will contact you to do it together. Photos of the area, damage or equipment help, but please don\'t photograph injuries. Medical certificates go to hr@ separately.'}
 };
@@ -118,6 +119,7 @@ for(const q of F.qs){
  else if(q.type==='chips'||q.type==='multi')inner=`<div class="chips" data-q="${q.id}" data-m="${q.type==='multi'?1:0}">${q.o.map(o=>`<button type="button" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`;
  if(q.type==='tick')h+=`<div class="q" id="q-${q.id}"><label class="tick"><input id="i-${q.id}" type="checkbox"><span class="req">${esc(q.t)}</span></label></div>`;
  else h+=`<div class="q" id="q-${q.id}"${q.show?' hidden':''}>${q.type==='text'||q.type==='tel'||q.type==='area'?`<label for="i-${q.id}">${T}</label>`:L}${inner}</div>`;
+ if(q.id==='where')h=h.replace(/<\/div>$/,'<button type="button" class="btn ghost loc" id="locb">📍 Use my location</button><p class="locok" id="loct"></p></div>');
  if(q.id==='kind'&&t==='incident')h+='<div class="tip inj" id="inj"><b>Someone hurt?</b>Make sure your supervisor knows and follow the <a href="index.html#safety">Someone hurt steps</a>, including the Certificate of Capacity.</div><div class="hot shock" id="shock"><b>Any electric shock, even a tingle</b>Tell your supervisor now. Don\'t wait for this form.</div>';
 }
 h+=`</div><div class="card"><button class="btn or" type="submit" data-via="sms">Send as a text</button><button class="btn ghost" type="submit" data-via="mail">Or send by email</button><p class="err" id="err">Please fill in the boxes marked in red.</p><p class="hint" style="margin:10px 0 0;color:var(--mute);font-size:14px">This opens a text to the Sick and safety line (0458 551 116) with your answers written out. Add photos, then press Send. Shan and the managers see it straight away.</p></div>`;
@@ -129,18 +131,24 @@ f.addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b)r
  const sh=document.getElementById('shock');if(sh&&g.dataset.q==='kind')sh.style.display=sel.some(s=>s.startsWith('Electric shock'))?'block':'none';
  const ij=document.getElementById('inj');if(ij&&(g.dataset.q==='kind'||g.dataset.q==='hurt')){const k=V.kind||[],hu=V.hurt||[];ij.style.display=(k.includes('Someone hurt or unwell')||hu.includes('Yes'))?'block':'none'}
 });
+let MAP='';
+f.addEventListener('click',e=>{if(e.target.id!=='locb')return;const b=e.target,o=document.getElementById('loct');
+ if(!navigator.geolocation){o.textContent='Location isn\'t available on this phone. Just type where you are.';o.style.display='block';return}
+ b.textContent='Finding you…';navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude.toFixed(5),lo=p.coords.longitude.toFixed(5);MAP='https://maps.google.com/?q='+la+','+lo;b.textContent='📍 Location added. Tap to update';o.textContent='✓ A map link will go with your report.';o.style.display='block'},
+ err=>{b.textContent='📍 Use my location';o.textContent='Couldn\'t get your location'+(err.code===1?' (location is turned off for this site)':'')+'. Just type where you are.';o.style.display='block'},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})});
 f.addEventListener('input',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('bad')});
 function val(q){if(q.type==='chips'||q.type==='multi')return (V[q.id]||[]).join(', ');if(q.type==='when'){const d=document.getElementById('i-date').value,tm=document.getElementById('i-time').value;if(!d)return '';const [y,mo,da]=d.split('-');return da+'/'+mo+'/'+y+(tm?' at '+tm:'')}
  if(q.type==='tick')return document.getElementById('i-'+q.id).checked?'Yes':'';return document.getElementById('i-'+q.id).value.trim()}
 let mail='',link='',photoMail='';
 f.addEventListener('submit',e=>{e.preventDefault();const via=(e.submitter&&e.submitter.dataset.via)||'sms';let first=null;
- for(const q of F.qs){const el=document.getElementById('q-'+q.id);if(el.hidden||!q.req)continue;if(!val(q)){el.classList.add('bad');first=first||el}}
+ for(const q of F.qs){const el=document.getElementById('q-'+q.id);if(el.hidden||!(q.req||(q.mail&&via==='mail')))continue;if(!val(q)){el.classList.add('bad');first=first||el}}
  document.getElementById('err').style.display=first?'block':'none';if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
  const biz=(V.biz||[''])[0],where=val(F.qs.find(q=>q.id==='where'));
  const subj=(t==='hazard'?'Hazard report':'Incident - quick notice')+' - '+biz+' - '+where.slice(0,40);
  let body=(t==='hazard'?'HAZARD REPORT':'INCIDENT - QUICK NOTICE (full Incident Report Form to be completed within 24 hours)')+'\nSent from the Staff Hub\n\n';
  let txt=(t==='hazard'?'HAZARD REPORT':'INCIDENT - QUICK NOTICE')+' (Staff Hub)\n';
  for(const q of F.qs){if(document.getElementById('q-'+q.id).hidden)continue;const v=val(q);if(t==='incident'&&q.id==='true'){body+='\nI confirm this is true to the best of my knowledge: '+(v||'No')+'\n';txt+='True to the best of my knowledge: '+(v||'No')+'\n';continue}body+=q.t.replace(/\?$/,'')+':\n'+(v||'-')+'\n\n';if(v)txt+=q.t.replace(/\?$/,'')+': '+v+'\n'}
+ if(MAP){body+='Map: '+MAP+'\n';txt+='Map: '+MAP+'\n'}
  body+='\n[Add photos here if you have them]\n';
  mail='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
  const nm=val(F.qs.find(q=>q.id==='name'));
