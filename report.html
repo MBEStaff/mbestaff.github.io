@@ -76,8 +76,8 @@ const FORMS={
    {id:'sup',t:'Have you told your supervisor?',type:'chips',o:['Yes','No'],req:1},
    {id:'name',t:'Your name',type:'text',req:1},
    {id:'phone',t:'Your mobile',type:'tel',req:1}]},
- incident:{title:'Report an incident',sub:'About 2 minutes. No sign-in. Goes to Shan.',
-  top:'<div class="hot"><b>Serious injury, electric shock or something dangerous?</b>Call 000 if needed, ring your supervisor, then ring Shan now. Leave the scene as it is unless moving something stops more harm. This form comes after the call.<br><br><a class="btn red" href="tel:+61480322801">Call Shan now · 0480 322 801</a></div>',
+ incident:{title:'Report an incident',sub:'Jot the details down now, while they\'re fresh. About 2 minutes.',
+  top:'<div class="hot"><b>Serious injury, electric shock or something dangerous?</b>Call 000 if needed, ring your supervisor, then ring Shan now. Leave the scene as it is unless moving something stops more harm. This comes after the call.<br><br><a class="btn red" href="tel:+61480322801">Call Shan now · 0480 322 801</a></div>'+'<div class="tip"><b>This is the quick version.</b> Jot down what happened now, while it\'s fresh. The full Incident Report Form must still be filled out within 24 hours. Shan will contact you to do it together.</div>',
   qs:[
    {id:'biz',t:'Which business?',type:'chips',o:BIZ,req:1},
    {id:'kind',t:'What happened?',hint:'Tap all that fit',type:'multi',o:['Someone hurt or unwell','Near miss: no one hurt, but could have been','Electric shock (any, even a tingle)','Damage to vehicle, equipment or property','Something else'],req:1},
@@ -97,7 +97,7 @@ const FORMS={
    {id:'role',t:'Your position',hint:'For example: electrician, 2nd year apprentice',type:'text',req:1},
    {id:'phone',t:'Your mobile',type:'tel',req:1},
    {id:'true',t:'This is true to the best of my knowledge',type:'tick',req:1}],
-  after:'Shan will call you and complete the full incident report with you. Photos of the area, damage or equipment help, but please don\'t photograph injuries. Medical certificates go to hr@ separately.'}
+  after:'This is your first notice. The full Incident Report Form must still be filled out within 24 hours: Shan will contact you to do it together. Photos of the area, damage or equipment help, but please don\'t photograph injuries. Medical certificates go to hr@ separately.'}
 };
 const t=(new URLSearchParams(location.search).get('t')==='incident')?'incident':'hazard',F=FORMS[t],V={};
 document.title='Staff Hub: '+F.title;document.getElementById('h').textContent=F.title;document.getElementById('sub').textContent=F.sub;
@@ -132,8 +132,8 @@ f.addEventListener('submit',e=>{e.preventDefault();let first=null;
  for(const q of F.qs){const el=document.getElementById('q-'+q.id);if(el.hidden||!q.req)continue;if(!val(q)){el.classList.add('bad');first=first||el}}
  document.getElementById('err').style.display=first?'block':'none';if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
  const biz=(V.biz||[''])[0],where=val(F.qs.find(q=>q.id==='where'));
- const subj=(t==='hazard'?'Hazard report':'Incident report')+' - '+biz+' - '+where.slice(0,40);
- let body=(t==='hazard'?'HAZARD REPORT':'INCIDENT REPORT')+' (sent from the Staff Hub)\n\n';
+ const subj=(t==='hazard'?'Hazard report':'Incident - quick notice')+' - '+biz+' - '+where.slice(0,40);
+ let body=(t==='hazard'?'HAZARD REPORT':'INCIDENT - QUICK NOTICE (full Incident Report Form to be completed within 24 hours)')+'\nSent from the Staff Hub\n\n';
  for(const q of F.qs){if(document.getElementById('q-'+q.id).hidden)continue;const v=val(q);if(t==='incident'&&q.id==='true'){body+='\nI confirm this is true to the best of my knowledge: '+(v||'No')+'\n';continue}body+=q.t.replace(/\?$/,'')+':\n'+(v||'-')+'\n\n'}
  body+='\n[Add photos here if you have them]\n';
  mail='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
