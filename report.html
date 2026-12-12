@@ -42,7 +42,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .done{display:none;text-align:center}.done h2{font:700 26px Lora,serif;color:var(--navy);margin:6px 0}
 .done ol{text-align:left;margin:12px 0 16px;padding-left:22px}.done li{margin:0 0 6px}
 .big{font-size:44px;line-height:1}
-.sup a{color:var(--navy);font-weight:700}
+.sup a,.hot a:not(.btn),.tip a{color:var(--navy);font-weight:700}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -78,7 +78,7 @@ const FORMS={
    {id:'name',t:'Your name',type:'text',req:1},
    {id:'phone',t:'Your mobile',type:'tel',req:1}]},
  incident:{title:'Report an incident',sub:'Jot it down while it\'s fresh. The full report is done with Shan within 24 hours.',
-  top:'<div class="hot"><b>Anyone hurt or in danger?</b>Make it safe, give first aid, call 000 if needed and tell your supervisor first. Then come back to this.<br><br><a class="btn red" href="tel:000">Call 000</a></div>',
+  top:'<div class="hot"><b>Someone hurt or in danger?</b>Follow the <a href="index.html#safety">Emergency or Someone hurt steps</a> first. Then come back to this.<br><br><a class="btn red" href="tel:000">Call 000</a></div>',
   qs:[
    {id:'biz',t:'Which business?',type:'chips',o:BIZ,req:1},
    {id:'kind',t:'What happened?',hint:'Tap all that fit',type:'multi',o:['Someone hurt or unwell','Near miss: no one hurt, but could have been','Electric shock (any, even a tingle)','Damage to vehicle, equipment or property','Something else'],req:1},
@@ -114,7 +114,7 @@ for(const q of F.qs){
  else if(q.type==='chips'||q.type==='multi')inner=`<div class="chips" data-q="${q.id}" data-m="${q.type==='multi'?1:0}">${q.o.map(o=>`<button type="button" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`;
  if(q.type==='tick')h+=`<div class="q" id="q-${q.id}"><label class="tick"><input id="i-${q.id}" type="checkbox"><span class="req">${esc(q.t)}</span></label></div>`;
  else h+=`<div class="q" id="q-${q.id}"${q.show?' hidden':''}>${q.type==='text'||q.type==='tel'||q.type==='area'?`<label for="i-${q.id}">${T}</label>`:L}${inner}</div>`;
- if(q.id==='kind'&&t==='incident')h+='<div class="tip inj" id="inj"><b>Someone hurt?</b>Make sure your supervisor knows, so they can ring Shan. If they see a doctor, ask for a <b>Certificate of Capacity</b>.</div><div class="hot shock" id="shock"><b>Any electric shock, even a tingle</b>Tell your supervisor now. Don\'t wait for this form.</div>';
+ if(q.id==='kind'&&t==='incident')h+='<div class="tip inj" id="inj"><b>Someone hurt?</b>Make sure your supervisor knows and follow the <a href="index.html#safety">Someone hurt steps</a>, including the Certificate of Capacity.</div><div class="hot shock" id="shock"><b>Any electric shock, even a tingle</b>Tell your supervisor now. Don\'t wait for this form.</div>';
 }
 h+=`</div><div class="card"><button class="btn or" type="submit">Send to Shan</button><p class="err" id="err">Please fill in the boxes marked in red.</p><p class="hint" style="margin:10px 0 0;color:var(--mute);font-size:14px">This opens an email to Shan with your answers, ready to send. You can add photos before you send it.</p></div>`;
 const f=document.getElementById('f');f.innerHTML=h;
