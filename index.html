@@ -197,29 +197,16 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 .i-idea::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z%22/%3E%3C/svg%3E")}
 .i-chat::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M3 5h13v9H8l-5 4zM16 9h5v9l-4-3h-6v-1%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M3 5h13v9H8l-5 4zM16 9h5v9l-4-3h-6v-1%22/%3E%3C/svg%3E")}
 .i-news::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2%22/%3E%3Cpath d=%22M7 9h7M7 13h7%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2%22/%3E%3Cpath d=%22M7 9h7M7 13h7%22/%3E%3C/svg%3E")}
-/* ===== Banner with logos built in (12/12): navy left, orange lightning bolt, white logo panel right ===== */
-.hero{padding-top:env(safe-area-inset-top);border-bottom:4px solid var(--or)}
-.hero .c1,.hero .c2{display:none}
-.hero{--pw:min(50%,540px)}
-.hero .wrap{padding-right:calc(var(--pw) + 6px)!important;min-height:156px;display:flex;flex-direction:column;justify-content:center}
-.lgs{position:absolute;right:0;top:0;bottom:0;width:var(--pw);z-index:2;background:#fff;clip-path:polygon(calc(20% - 0px) 0,100% 0,100% 100%,calc(0% - 0px) 100%,calc(16.5% - 0px) 47%,calc(7.5% - 0px) 53%);
- display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:env(safe-area-inset-top) 10px 0 calc(var(--pw) * .19 + 6px)}
-.hero::after{content:"";position:absolute;right:0;top:0;bottom:0;width:var(--pw);background:var(--or);clip-path:polygon(calc(20% - 9px) 0,100% 0,100% 100%,calc(0% - 9px) 100%,calc(16.5% - 9px) 47%,calc(7.5% - 9px) 53%);z-index:1;pointer-events:none}
-.lgs img{display:block;height:auto;flex:none;object-fit:contain}
-.lgs img:first-child{width:100%;max-width:200px}
-.lgs img:last-child{width:58%;max-width:112px}
-.lgs::before{content:"";order:1;width:64%;max-width:110px;height:1px;background:#D5DAE6}
-.lgs img:last-child{order:2}
-.hero h1{font-size:clamp(28px,9.2vw,40px)}
-body:not([data-v=home]) .hero .wrap{min-height:128px}
-body:not([data-v=home]) .hero h1{font-size:clamp(26px,7.6vw,32px)}
-body:not([data-v=home]) .lgs{gap:8px}
-body:not([data-v=home]) .lgs img:first-child{max-width:180px}body:not([data-v=home]) .lgs img:last-child{width:52%;max-width:92px}
-@media(min-width:1000px){.lgs{flex-direction:row;gap:26px;padding-left:calc(var(--pw) * .22 + 10px)}.lgs::before{width:1px;height:56px;max-width:none}
- .lgs img:first-child{width:auto;height:44px;max-width:none}.lgs img:last-child{width:auto;height:54px;max-width:none}
- body:not([data-v=home]) .lgs img:first-child{height:38px;max-width:none;width:auto}body:not([data-v=home]) .lgs img:last-child{height:46px;max-width:none;width:auto}
- .lgs::before{order:1}}
-@media(min-width:760px){.hero h1{font-size:48px}}
+/* ===== Logo bar (12/12 v2, Shan: logos back at the top): white bar, true-colour logos, MBElectrical leads, orange line, navy banner below ===== */
+.lgs{background:#fff;padding-top:env(safe-area-inset-top);border-bottom:4px solid var(--or)}
+.lgs .wrap{display:flex;align-items:center;justify-content:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.lgs img{display:block;width:auto;flex:none}
+.lgs .m{height:40px}.lgs .s{height:40px}
+.lgs .sep{width:1px;height:34px;background:#D5DAE6;flex:none}
+@media(max-width:374px){.lgs .wrap{gap:12px}.lgs .m{height:36px}.lgs .s{height:36px}}
+@media(min-width:760px){.lgs .wrap{justify-content:flex-start;gap:22px}.lgs .m{height:46px}.lgs .s{height:46px}.lgs .sep{height:40px}}
+.hero h1{font-size:clamp(30px,10vw,44px)}
+@media(min-width:760px){.hero h1{font-size:52px}}
 .rp{display:grid;gap:12px;margin-top:12px}
 .rpb{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
 .rpb h4{font:700 19px Lora,serif;color:var(--navy);margin:0 0 4px}
@@ -228,7 +215,8 @@ body:not([data-v=home]) .lgs img:first-child{max-width:180px}body:not([data-v=ho
 </style>
 </head>
 <body>
-<header class="hero"><div class="lgs"><img alt="MBElectrical" src="mbe-logo.png" width="674" height="135"><img alt="MBE Security &amp; Fire" src="sf-logo.png" width="417" height="200"></div>
+<div class="lgs"><div class="wrap"><img class="m" alt="MBElectrical" src="mbe-logo.png" width="674" height="135"><i class="sep"></i><img class="s" alt="MBE Security &amp; Fire" src="sf-logo.png" width="417" height="200"></div></div>
+<header class="hero">
   <i class="c1" aria-hidden="true"></i><i class="c2" aria-hidden="true"></i>
   <div class="wrap"><p class="pk" id="pk"></p><h1 id="ph">Staff Hub</h1><p class="hello" id="hello"></p><p class="ps" id="ps"></p></div>
 </header>
