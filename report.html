@@ -79,8 +79,8 @@ const FORMS={
    {id:'what',t:'Tell us about it',hint:'What could happen?',type:'area',req:1},
    {id:'did',t:'What did you do?',hint:'Tap all that fit',type:'multi',o:['Made it safe','Taped off or tagged','Warned people nearby','Could not make it safe']},
    {id:'sup',t:'Have you told your supervisor?',type:'chips',o:['Yes','No'],req:1},
-   {id:'name',t:'Your name',type:'text',req:1},
-   {id:'phone',t:'Your mobile',type:'tel',req:1}]},
+   {id:'name',t:'Your name',hint:'Only needed if you send by email',type:'text',mail:1},
+   {id:'phone',t:'Your mobile',hint:'Only needed if you send by email',type:'tel',mail:1}]},
  incident:{title:'Report an incident',sub:'Jot it down while it\'s fresh. The full report is done with Shan within 24 hours.',
   top:'<div class="hot"><b>Someone hurt or in danger?</b>Follow the <a href="index.html#safety">Emergency or Someone hurt steps</a> first. Then come back to this.<br><br><a class="btn red" href="tel:000">Call 000</a></div>',
   qs:[
@@ -98,9 +98,9 @@ const FORMS={
    {id:'still',t:'Is anything still unsafe?',type:'chips',o:['No','Yes: I have told my supervisor','Yes: I need help'],req:1},
    {id:'saw',t:'Who else was there or saw it?',hint:'Names and phone numbers, if you have them',type:'text'},
    {id:'told',t:'Who have you told, and when?',type:'text',req:1},
-   {id:'name',t:'Your name',type:'text',req:1},
+   {id:'name',t:'Your name',hint:'Only needed if you send by email',type:'text',mail:1},
    {id:'role',t:'Your position',hint:'For example: electrician, 2nd year apprentice',type:'text',req:1},
-   {id:'phone',t:'Your mobile',type:'tel',req:1},
+   {id:'phone',t:'Your mobile',hint:'Only needed if you send by email',type:'tel',mail:1},
    {id:'true',t:'This is true to the best of my knowledge',type:'tick',req:1}],
   after:'This is your first notice. The full Incident Report Form must still be filled out within 24 hours: Shan will contact you to do it together. Photos of the area, damage or equipment help, but please don\'t photograph injuries. Medical certificates go to hr@ separately.'}
 };
@@ -134,7 +134,7 @@ function val(q){if(q.type==='chips'||q.type==='multi')return (V[q.id]||[]).join(
  if(q.type==='tick')return document.getElementById('i-'+q.id).checked?'Yes':'';return document.getElementById('i-'+q.id).value.trim()}
 let mail='',link='',photoMail='';
 f.addEventListener('submit',e=>{e.preventDefault();const via=(e.submitter&&e.submitter.dataset.via)||'sms';let first=null;
- for(const q of F.qs){const el=document.getElementById('q-'+q.id);if(el.hidden||!q.req)continue;if(!val(q)){el.classList.add('bad');first=first||el}}
+ for(const q of F.qs){const el=document.getElementById('q-'+q.id);if(el.hidden||!(q.req||(q.mail&&via==='mail')))continue;if(!val(q)){el.classList.add('bad');first=first||el}}
  document.getElementById('err').style.display=first?'block':'none';if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
  const biz=(V.biz||[''])[0],where=val(F.qs.find(q=>q.id==='where'));
  const subj=(t==='hazard'?'Hazard report':'Incident - quick notice')+' - '+biz+' - '+where.slice(0,40);
