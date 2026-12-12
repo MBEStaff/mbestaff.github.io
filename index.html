@@ -203,21 +203,21 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 .hero{--pw:min(50%,540px)}
 .hero .wrap{padding-right:calc(var(--pw) + 6px)!important;min-height:156px;display:flex;flex-direction:column;justify-content:center}
 .lgs{position:absolute;right:0;top:0;bottom:0;width:var(--pw);z-index:2;background:#fff;clip-path:polygon(calc(20% - 0px) 0,100% 0,100% 100%,calc(0% - 0px) 100%,calc(16.5% - 0px) 47%,calc(7.5% - 0px) 53%);
- display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:env(safe-area-inset-top) 12px 0 calc(var(--pw) * .2 + 8px)}
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:env(safe-area-inset-top) 10px 0 calc(var(--pw) * .19 + 6px)}
 .hero::after{content:"";position:absolute;right:0;top:0;bottom:0;width:var(--pw);background:var(--or);clip-path:polygon(calc(20% - 9px) 0,100% 0,100% 100%,calc(0% - 9px) 100%,calc(16.5% - 9px) 47%,calc(7.5% - 9px) 53%);z-index:1;pointer-events:none}
 .lgs img{display:block;height:auto;flex:none;object-fit:contain}
-.lgs img:first-child{width:100%;max-width:170px}
-.lgs img:last-child{width:78%;max-width:132px}
+.lgs img:first-child{width:100%;max-width:200px}
+.lgs img:last-child{width:58%;max-width:112px}
 .lgs::before{content:"";order:1;width:64%;max-width:110px;height:1px;background:#D5DAE6}
 .lgs img:last-child{order:2}
 .hero h1{font-size:clamp(28px,9.2vw,40px)}
 body:not([data-v=home]) .hero .wrap{min-height:128px}
 body:not([data-v=home]) .hero h1{font-size:clamp(26px,7.6vw,32px)}
 body:not([data-v=home]) .lgs{gap:8px}
-body:not([data-v=home]) .lgs img:first-child{max-width:140px}body:not([data-v=home]) .lgs img:last-child{max-width:108px}
+body:not([data-v=home]) .lgs img:first-child{max-width:180px}body:not([data-v=home]) .lgs img:last-child{width:52%;max-width:92px}
 @media(min-width:1000px){.lgs{flex-direction:row;gap:26px;padding-left:calc(var(--pw) * .22 + 10px)}.lgs::before{width:1px;height:56px;max-width:none}
- .lgs img:first-child{width:auto;height:34px;max-width:none}.lgs img:last-child{width:auto;height:64px;max-width:none}
- body:not([data-v=home]) .lgs img:first-child{height:32px;max-width:none;width:auto}body:not([data-v=home]) .lgs img:last-child{height:60px;max-width:none;width:auto}
+ .lgs img:first-child{width:auto;height:44px;max-width:none}.lgs img:last-child{width:auto;height:54px;max-width:none}
+ body:not([data-v=home]) .lgs img:first-child{height:38px;max-width:none;width:auto}body:not([data-v=home]) .lgs img:last-child{height:46px;max-width:none;width:auto}
  .lgs::before{order:1}}
 @media(min-width:760px){.hero h1{font-size:48px}}
 </style>
