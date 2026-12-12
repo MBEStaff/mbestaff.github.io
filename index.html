@@ -202,6 +202,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 .rpb h4{font:700 19px Lora,serif;color:var(--navy);margin:0 0 4px}
 .hot{background:#FDECEA;border-left:5px solid var(--red);border-radius:10px;padding:10px 12px;margin:10px 0 0;color:#5A1410}
 @media(min-width:760px){.rp{grid-template-columns:1fr 1fr}}
+.ackb{flex-basis:100%;display:block;margin:8px 0 2px;padding:10px 12px;border-radius:12px;background:#FFF4E6;border:2px solid #F7901E;color:#141A47;font-weight:900;text-align:center;text-decoration:none}.acka{flex-basis:100%;display:block;margin:6px 0 2px;color:#5A6472}
 </style>
 </head>
 <body>
@@ -255,6 +256,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <div class="card span2" id="tbx"><h3 class="i-people">Toolbox talks</h3><div id="nextTalk"></div>
       <p>From January, three ways we keep safety front of mind:</p>
       <ol><li><strong>Monthly all-staff toolbox talk.</strong> Face to face, and your chance to raise anything.</li><li><strong>Site toolbox talks.</strong> Run by your supervisor or the principal contractor, about your site.</li><li><strong>Weekly 2-minute safety module</strong> on your phone.</li></ol>
+      <div class="row" style="margin:12px 0 0"><a class="btn" href="signon.html?ack=talk&item=Toolbox%20talk%20(face%20to%20face)">Sign on to today's toolbox talk</a></div>
       <h4 style="margin:16px 0 4px">Talks on your phone</h4>
       <div class="tgrid" id="talklist"></div>
       <p class="note">Quick guides and safety forms are in the Staff Library.</p>
@@ -357,7 +359,7 @@ const LEAVE={mbe:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzj
 // Need to talk
 const WELL=[['Shan, HR Manager','0480 322 801','+61480322801','Call or text, in confidence. Work or personal, nothing goes further without your OK'],['TIACS','0488 846 988','0488846988','Free counselling for tradies. Call or text, Mon to Fri 8am to 10pm (Sydney time)'],['MATES in Construction','1300 642 111','1300642111','24/7 support for construction workers'],['Lifeline','13 11 14','131114','24/7 crisis support'],['Beyond Blue','1300 22 4636','1300224636','24/7 support and advice']];
 // Library: [name, note, [[button label, file in docs/]]]
-const POLS=[['Staff Induction Handbook','Approved December 2026',[['Electrical V5.2','MBE-Staff-Handbook-Electrical-V5.2.pdf'],['Security & Fire V1.2','MBE-Staff-Handbook-Security-and-Fire-V1.2.pdf']]],['Code of Conduct','',[['Open','Code-of-Conduct.pdf']]],['WHS Policy','',[['Open','WHS-Policy.pdf']]],['Mobile Phone Policy','',[['Electrical','Mobile-Phone-Policy-Electrical.pdf'],['Security & Fire','Mobile-Phone-Policy-Security-and-Fire.pdf']]]];
+const POLS=[['Staff Induction Handbook','Approved December 2026',[['Electrical V5.2','MBE-Staff-Handbook-Electrical-V5.2.pdf'],['Security & Fire V1.2','MBE-Staff-Handbook-Security-and-Fire-V1.2.pdf']],'adobe'],['Code of Conduct','',[['Open','Code-of-Conduct.pdf']],'adobe'],['WHS Policy','',[['Open','WHS-Policy.pdf']],'tick'],['Mobile Phone Policy','',[['Electrical','Mobile-Phone-Policy-Electrical.pdf'],['Security & Fire','Mobile-Phone-Policy-Security-and-Fire.pdf']],'adobe']];
 // Safety forms. 4th item 's' = supervisors' list.
 const FORMS=[['Hazard Report Form','',[['Open','Hazard-Report-Form.pdf']]],['Incident Report Form','You fill it out with Shan',[['Electrical','Incident-Report-Form-Electrical.pdf'],['Security & Fire','Incident-Report-Form-Security-and-Fire.pdf']]],['Vehicle Accident Report Form','',[['Open','Vehicle-Accident-Report-Form.pdf']]],['Vehicle Inspection Checklist','',[['Open','Vehicle-Inspection-Checklist.pdf']]],['Pre-Start Site Checklist','',[['Open','Pre-Start-Site-Checklist.pdf']]],['Ladder Inspection Form','',[['Open','Ladder-Inspection-Form.pdf']]],['Harness Inspection Checklist','',[['Open','Harness-Inspection-Checklist.pdf']]],['Pre-Start Plant Checklist','',[['Open','Pre-Start-Plant-Checklist.pdf']],'s'],['Hot Works Permit','',[['Open','Hot-Works-Permit.pdf']],'s'],['Confined Space Entry Permit','',[['Open','Confined-Space-Entry-Permit.pdf']],'s']];
 // Quick guides: [set id in guide.html, title, steps, tagline]
@@ -395,7 +397,7 @@ function render(){
   else if(BANNER.text)cd.innerHTML=`<span>${esc(BANNER.text)}</span>`;else cd.remove();
   const nx=TALKS.find(t=>pd(t[0])>=today);
   $('nextTalk').innerHTML=nx?`<p><strong>Next all-staff talk: ${esc(fmt(pd(nx[0]),{weekday:'long',day:'numeric',month:'long'}))}</strong> · ${esc(nx[1])}</p>`:'';
-  const docRow=d=>`<li><span class="dn">${DOC}<span>${esc(d[0])}${d[1]?`<small>${esc(d[1])}</small>`:''}</span></span><span class="dl">${d[2].map(f=>`<a class="pdf" href="docs/${f[1]}" target="_blank" rel="noopener"><i>PDF</i>${esc(f[0])}</a>`).join('')}</span></li>`;
+  const docRow=d=>`<li><span class="dn">${DOC}<span>${esc(d[0])}${d[1]?`<small>${esc(d[1])}</small>`:''}</span></span><span class="dl">${d[2].map(f=>`<a class="pdf" href="docs/${f[1]}" target="_blank" rel="noopener"><i>PDF</i>${esc(f[0])}</a>`).join('')}</span>${d[3]==='tick'?`<a class="ackb" href="signon.html?ack=read&item=${encodeURIComponent(d[0])}">✓ I've read and understood</a>`:d[3]==='adobe'?`<small class="acka">✍ You sign this through Adobe Sign (link by email)</small>`:''}</li>`;
   $('pols').innerHTML=POLS.map(docRow).join('');
   $('formlist').innerHTML=FORMS.filter(f=>!f[3]).map(docRow).join('');$('suplist').innerHTML=FORMS.filter(f=>f[3]).map(docRow).join('');
   $('guidelist').innerHTML=GUIDES.map(g=>`<div class="tt"><a class="im" href="guide.html?g=${g[0]}" aria-label="Open ${esc(g[1])}"><img src="guides/${g[0]}/cover.svg" alt="" loading="lazy"><span class="badge">${g[2]} steps</span></a><a class="tx" href="guide.html?g=${g[0]}" style="text-decoration:none;color:inherit"><b>${esc(g[1])}</b><small>${esc(g[3])}</small></a><div class="ac"><a href="guide.html?g=${g[0]}">Open</a><a class="g" href="docs/Quick-guide-${g[0]}.pdf" target="_blank" rel="noopener"><i>PDF</i>Print</a></div></div>`).join('');
