@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E2761">
+<title>Staff Hub: Report an incident</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5FC;--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--pale:#FFF4E6;--red:#B3261E;--mute:#5A6472;--line:#DDE4F3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:17px/1.5 Lato,system-ui,sans-serif;color:#1B2033}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 18px 16px;border-bottom:4px solid var(--or)}
+.top a{color:#CADCFC;text-decoration:none;font-weight:700;font-size:15px}
+.top h1{font:700 28px/1.15 Lora,Georgia,serif;margin:8px 0 2px}.top p{margin:0;color:#CADCFC;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 2px 8px rgba(20,26,71,.06)}
+.hot{background:#FDECEA;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#5A1410}
+.hot>b{display:block;font-size:18px;color:var(--red)}.hot li{margin:0 0 4px}
+.tip{background:var(--pale);border-left:6px solid var(--or);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.q{margin:0 0 18px}.q:last-child{margin-bottom:0}
+.q>label,.q>.lb{display:block;font:700 18px/1.3 Lora,Georgia,serif;color:var(--navy);margin:0 0 8px}
+.q .hint{display:block;font:400 14px Lato,sans-serif;color:var(--mute);margin-top:2px}
+.req::after{content:" *";color:var(--red)}
+input[type=text],input[type=tel],input[type=date],input[type=time],textarea{width:100%;font:17px Lato,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:700 16px Lato,sans-serif;padding:11px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;min-height:46px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button[aria-pressed=true]::before{content:"✓ ";color:var(--or)}
+.bad input,.bad textarea,.bad .chips button{border-color:var(--red)}
+.bad>label,.bad>.lb{color:var(--red)}
+.q>label.tick{display:flex;gap:12px;align-items:flex-start;font:700 17px Lato,sans-serif;color:#1B2033}.tick input{width:26px;height:26px;flex:none;accent-color:var(--navy);margin-top:1px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;min-height:58px}
+.btn.or{background:var(--or);color:var(--navy2)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn+.btn{margin-top:10px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.err{color:var(--red);font-weight:700;margin:10px 0 0;display:none}
+.shock,.inj{display:none;margin-top:10px}
+.done{display:none;text-align:center}.done h2{font:700 26px Lora,serif;color:var(--navy);margin:6px 0}
+.done ol{text-align:left;margin:12px 0 16px;padding-left:22px}.done li{margin:0 0 6px}
+.big{font-size:44px;line-height:1}
+.sup a,.hot a:not(.btn),.tip a{color:var(--navy);font-weight:700}
+[hidden]{display:none!important}
+.fh{font:700 21px/1.25 Lora,Georgia,serif;color:var(--navy);margin:26px 0 4px;padding-top:14px;border-top:3px solid var(--or)}.fh:first-child{margin-top:0;padding-top:0;border:0}
+.fnote{margin:0 0 14px;color:var(--mute);font-size:15px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.scr{display:none}.scr.on{display:block}
+.saved{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0}
+</style>
+
+</head>
+<body>
+<header class="top"><a href="index.html#safety">‹ Staff Hub</a><h1 id="h">Report an incident</h1><p id="sub">Step 1: a quick alert. About 30 seconds. No sign-in.</p></header>
+<main>
+
+<section class="scr on" id="sA">
+ <div class="tip" id="resume" hidden><b>You have an incident to finish.</b><br><a class="btn or" href="#" id="goResume" style="margin-top:10px">Add the details</a></div>
+ <div class="hot"><b>Someone hurt or in danger?</b>Follow the <a href="index.html#safety">Emergency or Someone hurt steps</a> first. Then come back to this.<br><br><a class="btn red" href="tel:000">Call 000</a></div>
+ <div class="card"><div id="fA"></div></div>
+ <div class="card">
+  <div class="tip" style="margin:0 0 14px"><b style="display:block;font-size:18px;color:var(--navy)">📷 Got photos? Add them next</b>When you tap Send, your text opens with the alert already written in.<br>1. Tap the <b>camera</b> or <b>+</b> and add your photos.<br>2. Then press <b>Send</b>.</div>
+  <button class="btn or" data-send="sms" data-for="A">Send the alert as a text</button>
+  <button class="btn ghost" data-send="mail" data-for="A">Or send it by email</button>
+  <p class="err" id="errA">Please answer the questions marked in red.</p>
+  <p class="hint" style="margin:10px 0 0;color:var(--mute);font-size:14px">Shan and the managers see it straight away. Next you'll add the details.</p>
+ </div>
+</section>
+
+<section class="scr" id="sB">
+ <div class="card done" style="display:block">
+  <div class="big">✅</div><h2>Alert ready to send</h2>
+  <p>Pressed <b>Send</b> in your texts? Good. Now the details, while it's fresh.</p>
+  <a class="btn or" href="#" id="goC">Add the details now (about 5 minutes)</a>
+  <a class="btn ghost" href="#" id="later">I'll finish it later today</a>
+  <a class="btn ghost" href="#" id="againA">Text didn't open? Try again</a>
+  <p class="saved">What you've answered is saved on this phone only.</p>
+ </div>
+</section>
+
+<section class="scr" id="sC">
+ <div class="tip">Answer what you can. This fills in most of the Incident Report Form, so your talk with Shan is quick. It saves on this phone as you go.</div>
+ <div class="card"><div id="fC"></div></div>
+ <div class="card">
+  <div class="tip" style="margin:0 0 14px"><b style="display:block;font-size:18px;color:var(--navy)">📷 More photos? Add them next</b>When you tap Send, your text opens with the details written in. Tap the <b>camera</b> or <b>+</b> to add photos, then press <b>Send</b>.</div>
+  <button class="btn or" data-send="sms" data-for="C">Send the details as a text</button>
+  <button class="btn ghost" data-send="mail" data-for="C">Or send them by email</button>
+  <p class="err" id="errC">Please answer the questions marked in red.</p>
+  <p class="saved" id="savedC">Saved on this phone.</p>
+ </div>
+</section>
+
+<section class="scr" id="sD">
+ <div class="card done" style="display:block">
+  <div class="big">🙌</div><h2>Nearly done</h2>
+  <ol><li>Add any photos (tap the <b>+</b> or camera).</li><li>Press <b>Send</b>.</li></ol>
+  <p>Shan will contact you to finish the Incident Report Form together and sign it. Thanks for reporting it: it keeps everyone safe.</p>
+  <a class="btn ghost" href="#" id="againC">Text didn't open? Try again</a>
+  <a class="btn or" href="#" id="photosC">Photos won't attach? Email them</a>
+  <a class="btn ghost" href="index.html#safety">Back to the Staff Hub</a>
+ </div>
+</section>
+</main>
+<script src="flow.js"></script>
+<script>
+const KIND=['Someone hurt or unwell','Near miss: no one hurt, but could have been','Electric shock (any, even a tingle)','Vehicle accident','Damage to equipment or property','Something else'];
+const BIZ=['MBElectrical','Security & Fire'];
+const QA=[
+ {id:'kind',t:'What happened?',hint:'Tap all that fit',type:'multi',o:KIND,req:1,k:'What happened',
+  after:'<div class="hot shock" id="shockA"><b>Any electric shock, even a tingle</b>Tell your supervisor now. Don\'t wait for this.</div>'},
+ {id:'where',t:'Where?',hint:'Site or job, and the spot',type:'text',req:1,loc:1,k:'Where'},
+ {id:'hurt',t:'Is anyone hurt?',type:'chips',o:['No','Yes'],req:1,k:'Anyone hurt'}
+];
+const veh=V=>(V.type||[]).includes('Vehicle accident'),oth=V=>veh(V)&&(V.other||[]).includes('Yes'),hurt=V=>(V.hurt||[]).includes('Yes');
+const QC=[
+ {id:'h2',type:'head',t:'The incident',k:'Incident'},
+ {id:'biz',t:'Which business?',type:'chips',o:BIZ,req:1,k:'Business'},
+ {id:'type',t:'What happened?',hint:'Tap all that fit',type:'multi',o:KIND,req:1,k:'Type'},
+ {id:'date',t:'Date',type:'date',today:1,req:1,k:'Date'},
+ {id:'time',t:'Time (roughly)',type:'time',req:1,k:'Time'},
+ {id:'where',t:'Where?',hint:'Site address or job name, and the spot',type:'text',req:1,loc:1,k:'Location'},
+ {id:'state',t:'Which state?',type:'chips',o:['NSW','SA','Other'],req:1,k:'State'},
+ {id:'job',t:'Job, client or principal contractor',hint:'If you know it',type:'text',k:'Job/client'},
+ {id:'doing',t:'What were you doing at the time?',type:'text',req:1,k:'Activity'},
+ {id:'story',t:'What happened, in your own words',hint:'What happened, in what order, and the result',type:'area',req:1,k:'What happened'},
+ {id:'safe',t:'What was done to make it safe?',type:'area',req:1,k:'Made safe'},
+ {id:'sup',t:'Have you told your supervisor?',type:'chips',o:['Yes','Not yet'],req:1,k:'Supervisor told'},
+ {id:'supw',t:'Who did you tell, and when?',type:'text',show:['sup','Yes'],k:'Told who and when'},
+ {id:'wit',t:'Who else was there or saw it?',hint:'Names and phone numbers, if you have them',type:'text',k:'Witnesses'},
+ {id:'pics',t:'Are you sending photos?',type:'chips',o:['Yes','No'],k:'Photos'},
+ {id:'hurt',t:'Was anyone hurt?',type:'chips',o:['No','Yes'],req:1,k:'Anyone hurt'},
+ {id:'h3',type:'head',t:'Who was hurt',k:'Injury',show:hurt,note:'Please don\'t photograph injuries.'},
+ {id:'who',t:'Name of the person hurt',type:'text',req:1,show:hurt,k:'Injured person'},
+ {id:'rel',t:'They are…',type:'chips',o:['Me','Another worker','Subcontractor','Visitor or member of the public'],req:1,show:hurt,k:'Relationship'},
+ {id:'body',t:'What part of the body?',hint:'For example: left hand',type:'text',req:1,show:hurt,k:'Body part'},
+ {id:'nature',t:'What sort of injury?',hint:'Tap all that fit',type:'multi',o:['Sprain or strain','Cut or graze','Bruising','Burn','Fracture','Electric shock','Bite or sting','Head knock','Other'],show:hurt,k:'Injury type'},
+ {id:'mech',t:'How did it happen?',hint:'Tap all that fit',type:'multi',o:['Slip, trip or fall','Lifting or carrying','Awkward body position','Hit by falling object','Hit an object','Hit by moving object','Heat or electricity','Chemical or dust','Other'],show:hurt,k:'How it happened'},
+ {id:'treat',t:'Treatment so far',type:'chips',o:['None','First aid','Doctor or medical centre','Hospital (sent home)','Admitted to hospital'],req:1,show:hurt,k:'Treatment'},
+ {id:'cycle',t:'At the time they were…',type:'chips',o:['Working','Travelling','On a break'],show:hurt,k:'Work cycle'},
+ {id:'h4',type:'head',t:'Vehicle accident',k:'Vehicle',show:veh,note:'Tip: take photos of the other driver\'s licence, number plate and insurance details. It\'s quicker than typing.'},
+ {id:'rego',t:'Our vehicle rego',type:'text',req:1,show:veh,k:'Our rego'},
+ {id:'speed',t:'Your rough speed (km/h)',type:'text',show:veh,k:'Our speed'},
+ {id:'wx',t:'Weather',type:'chips',o:['Clear','Rain','Dust or smoke','Dark'],show:veh,k:'Weather'},
+ {id:'traffic',t:'Traffic',type:'chips',o:['Light','Medium','Heavy'],show:veh,k:'Traffic'},
+ {id:'dmg',t:'Damage to our vehicle',type:'text',req:1,show:veh,k:'Damage ours'},
+ {id:'other',t:'Was another vehicle involved?',type:'chips',o:['Yes','No'],req:1,show:veh,k:'Other vehicle'},
+ {id:'oname',t:'Other driver\'s name',type:'text',show:oth,k:'Other driver'},
+ {id:'ophone',t:'Other driver\'s phone',type:'tel',show:oth,k:'Other phone'},
+ {id:'orego',t:'Other vehicle rego',type:'text',show:oth,k:'Other rego'},
+ {id:'olic',t:'Other driver\'s licence number',type:'text',show:oth,k:'Other licence'},
+ {id:'oins',t:'Their insurance company',type:'text',show:oth,k:'Other insurer'},
+ {id:'odmg',t:'Damage to the other vehicle',type:'text',show:oth,k:'Damage other'},
+ {id:'h5',type:'head',t:'About you',k:'Reporter'},
+ {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
+ {id:'role',t:'Your position',hint:'For example: electrician, 2nd year apprentice',type:'text',req:1,k:'Position'},
+ {id:'phone',t:'Your mobile',type:'tel',k:'Mobile'},
+ {id:'true',t:'This is true to the best of my knowledge',type:'tick',req:1,k:'True to the best of my knowledge'}
+];
+const A=Flow(document.getElementById('fA'),QA),C=Flow(document.getElementById('fC'),QC);
+const $=i=>document.getElementById(i);let linkA='',linkC='',photoC='';
+A.onChange(V=>{$('shockA').style.display=(V.kind||[]).some(s=>s.startsWith('Electric'))?'block':'none';save()});
+C.onChange(()=>{save();$('savedC').textContent='Saved on this phone '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.'});
+const KEY='hubIncidentDraft';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),a:A.dump(),c:C.dump()}))}catch(e){}}
+function draft(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&Date.now()-d.t<3*864e5?d:null}catch(e){return null}}
+function show(s){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));$('sub').textContent=s==='sC'?'Step 2: the details. Saved as you go.':s==='sD'?'Thanks for reporting it.':'Step 1: a quick alert. About 30 seconds. No sign-in.';$('h').textContent=s==='sC'?'Incident details':'Report an incident';window.scrollTo(0,0)}
+function toC(){const d=C.dump(),a=A.dump(),me=HUB.me();
+ if(!(d.type||[]).length&&(a.kind||[]).length)d.type=a.kind;if(!d.where&&a.where)d.where=a.where;if(!d._map&&a._map)d._map=a._map;if(!(d.hurt||[]).length&&(a.hurt||[]).length)d.hurt=a.hurt;
+ for(const k of ['name','role','phone'])if(!d[k]&&me[k])d[k]=me[k];if(!(d.biz||[]).length&&me.biz)d.biz=[me.biz];
+ C.load(d);show('sC')}
+const dd=draft();if(dd){A.load(dd.a);C.load(dd.c);$('resume').hidden=false}
+$('goResume').onclick=e=>{e.preventDefault();toC()};
+$('goC').onclick=e=>{e.preventDefault();toC()};
+$('later').onclick=e=>{e.preventDefault();save();location.href='index.html#safety'};
+$('againA').onclick=e=>{e.preventDefault();if(linkA)location.href=linkA};
+$('againC').onclick=e=>{e.preventDefault();if(linkC)location.href=linkC};
+$('photosC').onclick=e=>{e.preventDefault();if(photoC)location.href=photoC};
+document.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{
+ const via=b.dataset.send,F=b.dataset.for==='A'?A:C,ok=F.validate(via);$('err'+b.dataset.for).style.display=ok?'none':'block';if(!ok)return;
+ if(b.dataset.for==='A'){
+  const body='INCIDENT ALERT (Staff Hub) '+HUB.stamp()+'\n'+A.lines()+'Full details to follow.';
+  linkA=via==='mail'?HUB.mail('Incident alert - '+A.val(QA[1]).slice(0,40),body):HUB.sms(body);save();location.href=linkA;show('sB')}
+ else{
+  const body='INCIDENT DETAILS (Staff Hub) '+HUB.stamp()+'\n'+C.lines();const d=C.dump();
+  HUB.saveMe({name:d.name,role:d.role,phone:d.phone,biz:(d.biz||[])[0]});
+  const subj='Incident details - '+(d.biz||[''])[0]+' - '+(d.where||'').slice(0,40);
+  linkC=via==='mail'?HUB.mail(subj,body+'\n[Add photos here]'):HUB.sms(body);
+  photoC=HUB.mail('Photos - '+subj,'Photos for my incident report.\n\nName: '+d.name+'\nWhere: '+d.where+'\n\n[Add photos here]');
+  $('photosC').hidden=via==='mail';$('againC').textContent=via==='mail'?'Email didn\'t open? Try again':'Text didn\'t open? Try again';
+  try{localStorage.removeItem(KEY)}catch(e){}
+  location.href=linkC;show('sD')}
+});
+</script>
+</body>
+</html>

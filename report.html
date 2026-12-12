@@ -105,6 +105,7 @@ const FORMS={
    {id:'true',t:'This is true to the best of my knowledge',type:'tick',req:1}],
   after:'This is your first notice. The full Incident Report Form must still be filled out within 24 hours: Shan will contact you to do it together. Photos of the area, damage or equipment help, but please don\'t photograph injuries. Medical certificates go to hr@ separately.'}
 };
+if(new URLSearchParams(location.search).get('t')==='incident')location.replace('incident.html');
 const t=(new URLSearchParams(location.search).get('t')==='incident')?'incident':'hazard',F=FORMS[t],V={};
 document.title='Staff Hub: '+F.title;document.getElementById('h').textContent=F.title;document.getElementById('sub').textContent=F.sub;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

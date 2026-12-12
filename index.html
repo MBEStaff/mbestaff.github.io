@@ -218,7 +218,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 <section class="view" id="v-home">
   <div class="alert" id="countdown"></div>
   <div class="tiles">
-    <a class="tile" href="sms:+61458551116"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Sick today?</b><span>Text us before your start time</span></a>
+    <a class="tile" href="sick.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Sick today?</b><span>Text us before your start time</span></a>
     <a class="tile" href="#hr" data-go="leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Request leave</b><span>At least 2 weeks' notice</span></a>
     <a class="tile" href="#safety" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Report it</b><span>Hazard, incident or near miss</span></a>
     <a class="tile" href="#library" data-go="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><b>Quick guides</b><span>Step-by-step cards for the job</span></a>
@@ -239,12 +239,12 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
   <div class="grid2">
     <div class="card sos-card" id="emergency"><h3 class="i-sos">Emergency</h3><ol><li>Make the area safe, if you can do it without putting yourself at risk.</li><li style="align-items:center"><a class="btn red" href="tel:000" style="margin:0">Call 000</a></li><li>Give first aid.</li><li>Tell your supervisor. Leave the scene as it is.</li></ol><p class="note" style="margin-top:10px"><strong>Get the free Emergency+ app.</strong> It shows your exact location to read out to 000, even on a remote site.</p><div class="row"><a class="btn ghost" id="eplus" href="https://www.triplezero.gov.au/triple-zero/smartphone-applications" target="_blank" rel="noopener">Get Emergency+</a></div><script>if(/iPad|iPhone|iPod/.test(navigator.userAgent))document.getElementById("eplus").href="https://apps.apple.com/au/app/id691814685";</script></div>
     <div class="card" id="injured"><h3 class="i-aid">Someone hurt</h3>
-      <ol><li>First aid straight away. Electric shock? Don't touch them while they could still be in contact with electricity: isolate the power first if it's safe to do so.</li><li>Need more than first aid? See a doctor or medical centre, or go to hospital if it's serious.</li><li>Tell your supervisor. Your supervisor rings Shan (<a href="tel:+61480322801">0480 322 801</a>), who will come to you or meet you there.</li><li>Ask the doctor for a <strong>Certificate of Capacity</strong> and give it to Shan.</li><li><a href="report.html?t=incident">Report the incident</a> the same day.</li></ol><p class="note" style="margin-top:10px"><b>Supervisors:</b> ring Shan straight away for anything beyond first aid, any electric shock, or any dangerous incident. These may need to be notified to SafeWork, so Shan decides what is reported.</p></div>
+      <ol><li>First aid straight away. Electric shock? Don't touch them while they could still be in contact with electricity: isolate the power first if it's safe to do so.</li><li>Need more than first aid? See a doctor or medical centre, or go to hospital if it's serious.</li><li>Tell your supervisor. Your supervisor rings Shan (<a href="tel:+61480322801">0480 322 801</a>), who will come to you or meet you there.</li><li>Ask the doctor for a <strong>Certificate of Capacity</strong> and give it to Shan.</li><li><a href="incident.html">Report the incident</a> the same day.</li></ol><p class="note" style="margin-top:10px"><b>Supervisors:</b> ring Shan straight away for anything beyond first aid, any electric shock, or any dangerous incident. These may need to be notified to SafeWork, so Shan decides what is reported.</p></div>
     <div class="card accent span2" id="report"><h3 class="i-warn">Report it</h3>
       <p>Report it the same day. Someone hurt or in danger? Follow <a href="#safety" data-jump="emergency">Emergency</a> or <a href="#safety" data-jump="injured">Someone hurt</a> first.</p>
       <div class="rp">
         <div class="rpb"><h4>Incident or near miss</h4><p class="note">Someone hurt, something damaged, or it nearly happened. Jot it down while it's fresh. The full Incident Report Form is done with Shan within 24 hours.</p>
-          <div class="row"><a class="btn" href="report.html?t=incident">Report an incident</a></div>
+          <div class="row"><a class="btn" href="incident.html">Report an incident</a></div>
           <p class="note" style="margin-top:8px">Goes straight to Shan and the managers as a text. You can add photos.</p>
           <p class="note" style="margin-top:8px">Paper form: <a href="docs/Incident-Report-Form-Electrical.pdf" target="_blank" rel="noopener">Electrical</a> · <a href="docs/Incident-Report-Form-Security-and-Fire.pdf" target="_blank" rel="noopener">Security &amp; Fire</a></p></div>
         <div class="rpb"><h4>Hazard</h4><p class="note">Something that could hurt someone: a damaged lead, a trip hazard, an unsafe ladder, a missing guard.</p>
@@ -272,7 +272,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
       <p>Text before your start time. Don't call individual managers.</p>
       <p class="big">0458 551 116</p>
       <p class="note">Example: "Tom - sick leave - 1 day"</p>
-      <div class="row"><a class="btn" href="sms:+61458551116">Send a text</a><button class="btn ghost" data-copy="0458 551 116">Copy number</button></div>
+      <div class="row"><a class="btn" href="sick.html">Send a text</a><button class="btn ghost" data-copy="0458 551 116">Copy number</button></div>
       <p>Then email a <strong>medical certificate</strong> (or stat dec) for every absence to hr@mbelectrical.net.au.</p>
       <div class="row"><a class="btn ghost" href="mailto:hr@mbelectrical.net.au?subject=Medical%20certificate">Email HR</a></div></div>
     <div class="card" id="leave"><h3 class="i-cal">Annual and other leave</h3>
