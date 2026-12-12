@@ -162,7 +162,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const via=(e.submitter&&e.sub
  document.getElementById('dPhoto').innerHTML=sms?'<b>Add photos</b> if you have them (tap the + or camera).':'<b>Add photos</b> if you have them (tap the paperclip).';
  document.getElementById('dReply').hidden=!sms;document.getElementById('photos').hidden=!sms;
  document.getElementById('again').textContent=sms?'Text didn\'t open? Try again':'Email didn\'t open? Try again';
- location.href=link;f.hidden=true;document.querySelectorAll('main>.tip,main>.hot').forEach(x=>x.hidden=true);
+ setTimeout(()=>{location.href=link},900);f.hidden=true;document.querySelectorAll('main>.tip,main>.hot').forEach(x=>x.hidden=true);
  document.getElementById('doneNote').textContent=F.after||'Shan will follow it up. Thanks for speaking up: it keeps everyone safe.';
  const d=document.getElementById('done');d.style.display='block';window.scrollTo(0,0)});
 document.getElementById('again').addEventListener('click',e=>{e.preventDefault();if(link)location.href=link});

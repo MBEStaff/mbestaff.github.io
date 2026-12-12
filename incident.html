@@ -66,7 +66,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
   <button class="btn or" data-send="sms" data-for="A">Send as SMS</button>
   <button class="btn ghost" data-send="mail" data-for="A">Or send it by email</button>
   <p class="err" id="errA">Please answer the questions marked in red.</p>
-  <p class="hint" style="margin:10px 0 0;font-size:15px">This opens a text message already filled in for you. Add photos, then press <b>Send</b>. Shan and the managers see it straight away. Next you'll add the details.</p>
+  <p class="hint" style="margin:10px 0 0;font-size:15px">This opens a text message already filled in for you. Add photos, then press <b>Send</b>. Shan and the managers see it straight away.</p>
+  <p style="margin:10px 0 0;font-weight:700;color:var(--navy)">Then come back to this page to add the details.</p>
  </div>
 </section>
 
@@ -175,6 +176,7 @@ function toC(){const d=C.dump(),a=A.dump(),me=HUB.me();
  C.load(d);$('noAlert').hidden=ALERT;show('sC')}
 const dd=draft();if(dd){ALERT=!!dd.alert;A.load(dd.a);C.load(dd.c);$('resume').hidden=false}
 if(new URLSearchParams(location.search).get('full'))toC();
+try{const st=sessionStorage.getItem('incStep');if(st){sessionStorage.removeItem('incStep');show(st)}}catch(e){}
 $('goA').onclick=e=>{e.preventDefault();save();show('sA')};
 $('goResume').onclick=e=>{e.preventDefault();toC()};
 $('goC').onclick=e=>{e.preventDefault();toC()};
@@ -186,7 +188,7 @@ document.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{
  const via=b.dataset.send,F=b.dataset.for==='A'?A:C,ok=F.validate(via);$('err'+b.dataset.for).style.display=ok?'none':'block';if(!ok)return;
  if(b.dataset.for==='A'){
   const body='INCIDENT ALERT (Staff Hub) '+HUB.stamp()+'\n'+A.lines()+'Full details to follow.';
-  linkA=via==='mail'?HUB.mail('Incident alert - '+A.val(QA[1]).slice(0,40),body):HUB.sms(body);ALERT=true;save();location.href=linkA;show('sB')}
+  linkA=via==='mail'?HUB.mail('Incident alert - '+A.val(QA[1]).slice(0,40),body):HUB.sms(body);ALERT=true;save();show('sB');try{sessionStorage.setItem('incStep','sB')}catch(e){}setTimeout(()=>{location.href=linkA},900)}
  else{
   const body='INCIDENT DETAILS (Staff Hub) '+HUB.stamp()+'\n'+C.lines();const d=C.dump();
   HUB.saveMe({name:d.name,role:d.role,phone:d.phone,biz:(d.biz||[])[0]});
@@ -195,7 +197,7 @@ document.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{
   photoC=HUB.mail('Photos - '+subj,'Photos for my incident report.\n\nName: '+d.name+'\nWhere: '+d.where+'\n\n[Add photos here]');
   $('photosC').hidden=via==='mail';$('againC').textContent=via==='mail'?'Email didn\'t open? Try again':'Text didn\'t open? Try again';
   try{localStorage.removeItem(KEY)}catch(e){}
-  location.href=linkC;show('sD')}
+  show('sD');try{sessionStorage.setItem('incStep','sD')}catch(e){}setTimeout(()=>{location.href=linkC},900)}
 });
 </script>
 </body>

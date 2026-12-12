@@ -58,6 +58,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 <section class="scr on" id="s1">
  <div class="card"><div id="fS"></div></div>
  <div class="card">
+  <div class="tip" style="margin:0 0 14px"><b>Medical certificates go to the hr@ inbox.</b><br>A medical certificate (or a stat dec if you can't get one) is needed for every absence, however short. Email it to hr@mbelectrical.net.au. Don't text it.</div>
   <button class="btn or" id="send">Send as SMS</button>
   <p class="hint" style="margin:10px 0 0;font-size:15px">This opens a text message already filled in for you. Just press <b>Send</b>.</p>
   <p class="err" id="err">Please answer the questions marked in red.</p>
@@ -90,7 +91,8 @@ $('send').onclick=()=>{const ok=S.validate('sms');$('err').style.display=ok?'non
  const d=S.dump();HUB.saveMe({name:d.name});
  link=HUB.sms('SICK LEAVE (Staff Hub) '+HUB.stamp()+'\n'+S.lines().trim());
  $('mc').href=HUB.mail('Medical certificate - '+d.name,'Medical certificate attached.\n\nName: '+d.name+'\n\n[Attach your certificate here]');
- location.href=link;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s2'));window.scrollTo(0,0)};
+ document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s2'));window.scrollTo(0,0);try{sessionStorage.setItem('sickDone',$('mc').href)}catch(e){}setTimeout(()=>{location.href=link},900)};
+try{const m=sessionStorage.getItem('sickDone');if(m){sessionStorage.removeItem('sickDone');$('mc').href=m;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s2'))}}catch(e){}
 $('again').onclick=e=>{e.preventDefault();if(link)location.href=link};
 </script>
 </body>
