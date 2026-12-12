@@ -204,6 +204,7 @@ details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1
 .docs .dl{display:flex;flex-wrap:wrap;gap:6px}
 .docs a.pdf{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:var(--navy);color:#fff;font:700 13px Lato,sans-serif;text-decoration:none}
 .docs a.pdf::before{content:"PDF";font-size:10px;letter-spacing:.8px;background:var(--amber);color:var(--navy);border-radius:4px;padding:1px 4px;margin-right:6px}
+.alertcard{border-left:6px solid var(--amber)}.card.sample .kicker .tag{margin-left:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -231,6 +232,9 @@ details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1
     <p id="a2hsHow"></p></div>
   <div class="grid2">
     <div class="card news span2"><h3>What's new</h3><div id="news"></div></div>
+    <!-- SAMPLE cards for Shan's review: remove before launch -->
+    <div class="card alertcard sample"><p class="kicker">Safety alert <span class="tag pv">TEST</span></p><h3>Ladders: check before you climb</h3><p>A ladder on a job last month had a cracked foot. Check the feet, rungs and locks every time, and tag out a damaged ladder straight away.</p><div class="row"><a class="btn" href="signon-test.html?item=TEST%20%E2%80%93%20Safety%20alert%3A%20Ladders&ack=read">I've read and understood</a></div></div>
+    <div class="card sample"><p class="kicker">This week's 2-minute module <span class="tag pv">TEST</span></p><h3>Locks and tags</h3><ol><li>Never remove someone else's lock or tag.</li><li>Isolate, lock, tag, then test before you touch.</li><li>Not sure? Stop and ask your supervisor.</li></ol><div class="row"><a class="btn" href="signon-test.html?item=TEST%20%E2%80%93%20Weekly%20module%3A%20Locks%20and%20tags&ack=done">I've done this</a></div></div>
     <div class="card"><h3>Next toolbox talk</h3><div class="next" id="nextTalk"></div><div class="row"><a class="btn" href="signon-test.html">Sign on</a></div><p class="note">Sign on at a toolbox talk. (Test version)</p></div>
     <div class="card span2"><h3>Staff Library</h3><p>Handbooks, policies and safety forms are here now. Your own documents open here in January.</p>
       <div class="row"><a class="btn" href="#hr" data-go="pols-card">Handbook and policies</a><a class="btn" href="#forms">Safety forms</a><button class="btn sp" data-soon><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>My documents</button></div></div>
