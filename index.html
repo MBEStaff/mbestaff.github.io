@@ -187,13 +187,18 @@ body:not([data-v=home]) .hero h1{font-size:28px;margin:0}
 .grp{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:12px 0 -2px;font:900 12px Lato,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy)}
 .grp::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--amber);opacity:.55}
 .grid2>.grp:first-child{margin-top:0}
-details.acc>summary{list-style:none;cursor:pointer;position:relative;padding-right:46px;display:block}
+details.acc{border-left:6px solid var(--amber);padding:0;overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;position:relative;display:block;padding:16px 70px 16px 16px;background:#FFF6EC;min-height:64px}
 details.acc>summary::-webkit-details-marker{display:none}
 details.acc>summary h3{margin:0}
 details.acc .hint{display:block;color:var(--mute);font-size:14px;margin-top:4px}
-details.acc>summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:700 20px/32px Lato,sans-serif;text-align:center}
-details.acc[open]>summary::after{content:"\2212";background:var(--amber);color:var(--navy)}
-details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+details.acc>summary .more{display:inline-block;margin-top:8px;font:900 13px Lato,sans-serif;letter-spacing:.5px;color:var(--navy);background:#fff;border:2px solid var(--amber);border-radius:999px;padding:3px 12px}
+details.acc>summary::after{content:"";position:absolute;right:14px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E2761' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 3px 8px rgba(247,144,30,.45);transition:transform .25s}
+details.acc[open]>summary::after{transform:rotate(180deg)}
+details.acc[open] .more{display:none}
+details.acc[open]>summary{border-bottom:1px solid var(--line)}
+details.acc>.acc-b,details.acc>div{padding:16px}
+@media (prefers-reduced-motion:reduce){details.acc>summary::after{transition:none}}
 .view [id]{scroll-margin-top:84px}
 
 /* document rows with PDF buttons (12/12) */
@@ -296,7 +301,7 @@ details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1
       <p class="note">It takes about 2 minutes on your phone. It goes straight to your supervisor, and you'll be told the outcome by email.</p>
       <p class="note">Family and domestic violence leave: speak to Shan (HR) directly, in confidence.</p></div>
     <div class="card span2"><h3>Christmas shutdown</h3><p>Last day: <strong>Wed 23 December</strong><br>Back: <strong>Mon 4 January</strong></p></div>
-    <details class="card span2 acc" id="ent"><summary><h3>Your leave entitlements</h3><span class="hint">Annual, personal, compassionate, family and domestic violence, and more</span></summary><div class="accb"><p class="note">Under the National Employment Standards. Part-time annual and personal leave is pro rata. Casuals, ask HR what applies to you.</p>
+    <details class="card span2 acc" id="ent"><summary><h3>Your leave entitlements</h3><span class="hint">Annual, personal, compassionate, family and domestic violence, and more</span><span class="more">Tap to open</span></summary><div class="accb"><p class="note">Under the National Employment Standards. Part-time annual and personal leave is pro rata. Casuals, ask HR what applies to you.</p>
       <ul><li><strong>Annual leave:</strong> 4 weeks a year.</li><li><strong>Personal or carer's leave:</strong> 10 days a year (sick, or caring for family).</li><li><strong>Compassionate leave:</strong> 2 days each time a close family member dies or is seriously ill.</li><li><strong>Family and domestic violence leave:</strong> 10 paid days a year. Talk to Shan in confidence.</li><li><strong>Community service leave:</strong> jury duty and emergency volunteering.</li><li><strong>Long service leave:</strong> under NSW law. Ask HR.</li><li><strong>Parental leave:</strong> talk to HR early so we can plan with you.</li></ul>
       <div class="row"><a class="btn ghost" href="https://www.fairwork.gov.au/employment-conditions/national-employment-standards" target="_blank" rel="noopener">National Employment Standards</a></div></div></details>
     <p class="grp">Pay and super</p>
@@ -307,7 +312,7 @@ details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1
       <p class="note">We never change bank or super details from a text or phone call. That protects your pay from scams.</p>
       <div class="row"><a class="btn ghost" href="mailto:hr@mbelectrical.net.au">Email HR</a></div></div>
     <p class="grp">Your job</p>
-    <details class="card span2 acc" id="award"><summary><h3>Your Award and contract</h3><span class="hint">Your Award, standard hours, contract and apprentice rates</span></summary><div class="accb">
+    <details class="card span2 acc" id="award"><summary><h3>Your Award and contract</h3><span class="hint">Your Award, standard hours, contract and apprentice rates</span><span class="more">Tap to open</span></summary><div class="accb">
       <ul><li><strong>Electricians, apprentices, fire and security techs:</strong> Electrical, Electronic and Communications Contracting Award (MA000025).</li><li><strong>Office staff:</strong> Clerks – Private Sector Award (MA000002).</li><li><strong>Standard day:</strong> 7.6 paid hours, normally 7.54am to 4.00pm with a 30-minute unpaid lunch. Overtime as per the Award.</li><li><strong>Your contract and position description</strong> are in your staff file. Ask HR for a copy any time.</li><li><strong>Apprentices:</strong> your rate goes up each year of your apprenticeship. HR looks after the paperwork with your training provider.</li></ul>
       <div class="row"><a class="btn ghost" href="https://awards.fairwork.gov.au/MA000025.html" target="_blank" rel="noopener">MA000025 Award</a><a class="btn ghost" href="https://awards.fairwork.gov.au/MA000002.html" target="_blank" rel="noopener">Clerks Award</a><a class="btn ghost" href="https://www.fairwork.gov.au/employment-conditions/information-statements/fair-work-information-statement" target="_blank" rel="noopener">Fair Work Information Statement</a><a class="btn ghost" href="https://calculate.fairwork.gov.au/" target="_blank" rel="noopener">Fair Work pay calculator</a></div></div></details>
     <div class="card span2" id="update"><h3>Keep us up to date</h3>
