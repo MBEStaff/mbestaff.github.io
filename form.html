@@ -37,7 +37,7 @@ td.v{white-space:pre-wrap}
 <body>
 <div class="ctl">
  <h1>Make the form</h1>
- <p>For Shan only. Copy the whole "INCIDENT DETAILS" text from 3CX (or the email), paste it below and tap Make the form. Your sections stay blank. Then Print › Save as PDF to the INC folder.</p>
+ <p>For Shan only. Copy the whole "INCIDENT DETAILS" email (from hr@), paste it below and tap Make the form. Your sections stay blank. Then Print › Save as PDF to the INC folder.</p>
  <textarea id="in" placeholder="Paste the INCIDENT DETAILS text here"></textarea>
  <button class="b o" id="go">Make the form</button><button class="b" id="pr" hidden>Print or save as PDF</button>
  <p id="msg"></p>
@@ -47,7 +47,7 @@ td.v{white-space:pre-wrap}
 const KEYS=['Business','Type','Date','Time','Location','Map','State','Job/client','Activity','What happened','Made safe','Supervisor told','Told who and when','Witnesses','Photos','Anyone hurt','Injured person','Relationship','Body part','Injury type','How it happened','Treatment','Work cycle','Our rego','Our speed','Weather','Traffic','Damage ours','Other vehicle','Other driver','Other phone','Other rego','Other licence','Other insurer','Damage other','Name','Position','Mobile','True to the best of my knowledge'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function parse(t){const D={};let cur=null;const sent=t.match(/INCIDENT DETAILS \(Staff Hub\)\s*([0-9\/]+ [0-9:]+)?/);if(sent)D._sent=sent[1]||'';
- for(const raw of t.replace(/\r/g,'').split('\n')){const line=raw.trim();if(!line||/^INCIDENT (DETAILS|ALERT)/.test(line))continue;if(/^##\s/.test(line)){D['_sec_'+line.slice(3).trim()]=1;cur=null;continue}
+ for(const raw of t.replace(/\r/g,'').split('\n')){const line=raw.trim();if(!line||/^INCIDENT (DETAILS|ALERT)/.test(line)||/^\[.*\]$/.test(line))continue;if(/^##\s/.test(line)){D['_sec_'+line.slice(3).trim()]=1;cur=null;continue}
   const k=KEYS.find(k=>line.startsWith(k+':'));if(k){D[k]=line.slice(k.length+1).trim();cur=k}else if(cur)D[cur]+='\n'+line}
  for(const k in D)if(typeof D[k]==='string')D[k]=D[k].replace(/ \/ /g,'\n');return D}
 const ck=(on,l)=>(on?'☒':'☐')+' '+l;
