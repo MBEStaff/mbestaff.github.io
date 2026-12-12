@@ -204,7 +204,7 @@ details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1
 .docs .dl{display:flex;flex-wrap:wrap;gap:6px}
 .docs a.pdf{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:var(--navy);color:#fff;font:700 13px Lato,sans-serif;text-decoration:none}
 .docs a.pdf::before{content:"PDF";font-size:10px;letter-spacing:.8px;background:var(--amber);color:var(--navy);border-radius:4px;padding:1px 4px;margin-right:6px}
-.alertcard{border-left:6px solid var(--amber)}.card.sample .kicker .tag{margin-left:6px;vertical-align:middle}
+.alertcard{border-left:6px solid var(--amber)}.tag.pvw{background:#FFE8CC;color:#7A3E00;font-weight:700}.card.sample .kicker .tag{margin-left:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -233,9 +233,9 @@ details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1
   <div class="grid2">
     <div class="card news span2"><h3>What's new</h3><div id="news"></div></div>
     <!-- SAMPLE cards for Shan's review: remove before launch -->
-    <div class="card alertcard sample"><p class="kicker">Safety alert <span class="tag pv">TEST</span></p><h3>Ladders: check before you climb</h3><p>A ladder on a job last month had a cracked foot. Check the feet, rungs and locks every time, and tag out a damaged ladder straight away.</p><div class="row"><a class="btn" href="signon-test.html?item=TEST%20%E2%80%93%20Safety%20alert%3A%20Ladders&ack=read">I've read and understood</a></div></div>
-    <div class="card sample"><p class="kicker">This week's 2-minute module <span class="tag pv">TEST</span></p><h3>Locks and tags</h3><ol><li>Never remove someone else's lock or tag.</li><li>Isolate, lock, tag, then test before you touch.</li><li>Not sure? Stop and ask your supervisor.</li></ol><div class="row"><a class="btn" href="signon-test.html?item=TEST%20%E2%80%93%20Weekly%20module%3A%20Locks%20and%20tags&ack=done">I've done this</a></div></div>
-    <div class="card"><h3>Next toolbox talk</h3><div class="next" id="nextTalk"></div><div class="row"><a class="btn" href="signon-test.html">Sign on</a></div><p class="note">Sign on at a toolbox talk. (Test version)</p></div>
+    <div class="card alertcard sample"><p class="kicker">Safety alert <span class="tag pvw">Preview – not saving yet</span></p><h3>Ladders: check before you climb</h3><p>Sample alert. Check the feet, rungs and locks every time, and tag out a damaged ladder straight away.</p><div class="row"><a class="btn" href="signon-test.html?item=TEST%20%E2%80%93%20Safety%20alert%3A%20Ladders&ack=read">I've read and understood</a></div></div>
+    <div class="card sample"><p class="kicker">This week's 2-minute module <span class="tag pvw">Preview – not saving yet</span></p><h3>Locks and tags</h3><ol><li>Never remove someone else's lock or tag.</li><li>Isolate, lock, tag, then test before you touch.</li><li>Not sure? Stop and ask your supervisor.</li></ol><div class="row"><a class="btn" href="signon-test.html?item=TEST%20%E2%80%93%20Weekly%20module%3A%20Locks%20and%20tags&ack=done">I've done this</a></div></div>
+    <div class="card"><h3>Next toolbox talk</h3><div class="next" id="nextTalk"></div><div class="row"><a class="btn" href="signon-test.html">Sign on</a><span class="tag pvw">Preview – not saving yet</span></div><p class="note">At a toolbox talk? Tap Sign on.</p></div>
     <div class="card span2"><h3>Staff Library</h3><p>Handbooks, policies and safety forms are here now. Your own documents open here in January.</p>
       <div class="row"><a class="btn" href="#hr" data-go="pols-card">Handbook and policies</a><a class="btn" href="#forms">Safety forms</a><button class="btn sp" data-soon><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>My documents</button></div></div>
     <div class="card"><h3>Have your say</h3><p>Got an idea for the hub, a question, or something we could do better? Tell us.</p><div class="row"><a class="btn ghost" href="mailto:hr@mbelectrical.net.au?subject=Staff%20hub%3A%20my%20idea">Send an idea</a></div></div>
@@ -245,7 +245,7 @@ details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1
 
 <section class="view" id="v-safety">
   <p class="kicker">Look after each other</p><h2>Safety</h2><p class="sub">Everyone goes home safe. What to do, and who to tell.</p>
-  <nav class="jump" aria-label="Jump to"><button data-jump="emergency">Emergency</button><button data-jump="report">Report it</button><button data-jump="injured">Injured</button><button data-jump="tbx">Toolbox talks</button><button data-jump="hammertech">HammerTech</button></nav>
+  <nav class="jump" aria-label="Jump to"><button data-jump="emergency">Emergency</button><button data-jump="report">Report it</button><button data-jump="injured">Injured</button><button data-jump="alert-s">Alerts</button><button data-jump="mod-s">2-min module</button><button data-jump="tbx">Toolbox talks</button><button data-jump="hammertech">HammerTech</button></nav>
   <div class="grid2">
     <div class="card sos-card" id="emergency"><h3>Emergency</h3><div class="row" style="margin:4px 0 8px"><p class="big">000</p><a class="btn red" href="tel:000">Call 000</a></div>
       <ol><li>Make the area safe if you can do it safely.</li><li>Get your supervisor and a first aider.</li><li>Stay with the injured person. Don't move them unless they're in danger.</li><li>Leave the scene as it is.</li></ol></div>
@@ -257,9 +257,12 @@ details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1
       <div class="row"><a class="btn" href="tel:+61480322801">Call Shan</a></div></div>
     <div class="card" id="hammertech"><h3>HammerTech site inductions</h3><p>Some builders use the HammerTech app for inductions and signing in on site.</p>
       <div class="row"><a class="btn" href="https://apps.apple.com/app/id1503120602">iPhone</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.hammertech.inspection">Android</a></div></div>
+    <!-- SAMPLE cards: remove before launch -->
+    <div class="card alertcard sample" id="alert-s"><p class="kicker">Safety alert <span class="tag pvw">Preview – not saving yet</span></p><h3>Ladders: check before you climb</h3><p>Sample alert. Check the feet, rungs and locks every time, and tag out a damaged ladder straight away.</p><div class="row"><a class="btn" href="signon-test.html?item=TEST%20%E2%80%93%20Safety%20alert%3A%20Ladders&ack=read">I've read and understood</a></div></div>
+    <div class="card sample" id="mod-s"><p class="kicker">This week's 2-minute module <span class="tag pvw">Preview – not saving yet</span></p><h3>Locks and tags</h3><ol><li>Never remove someone else's lock or tag.</li><li>Isolate, lock, tag, then test before you touch.</li><li>Not sure? Stop and ask your supervisor.</li></ol><div class="row"><a class="btn" href="signon-test.html?item=TEST%20%E2%80%93%20Weekly%20module%3A%20Locks%20and%20tags&ack=done">I've done this</a></div></div>
     <div class="card span2" id="tbx"><h3>Toolbox talks</h3><p>From January, three ways we keep safety front of mind:</p>
       <ol><li><strong>Monthly all-staff toolbox talk.</strong> Face to face, and your chance to raise anything.</li><li><strong>Site toolbox talks.</strong> Run by your supervisor or the principal contractor, about your site.</li><li><strong>Weekly 2-minute safety module.</strong> A quick one on your phone each week.</li></ol>
-      <div class="row"><a class="btn" href="signon-test.html">Sign on</a><span class="btn" aria-disabled="true">This week's 2-minute module</span><span class="tag pv">Starts January</span></div>
+      <div class="row"><a class="btn" href="signon-test.html">Sign on to a talk</a><a class="btn ghost" href="#safety" data-go="mod-s">This week's 2-minute module</a><span class="tag pvw">Preview – not saving yet</span></div>
       <p class="note">Until Christmas: every second Tuesday before crews head out.</p>
       <div class="scroll"><table><tbody id="tbt"></tbody></table></div>
       <div class="row"><button class="btn sp" data-soon><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Talk sheets</button></div></div>
@@ -316,6 +319,7 @@ details.acc[open]>summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1
       <div class="row"><a class="btn" data-leave="mbe" target="_blank" rel="noopener" href="#">Request leave: MBElectrical</a><a class="btn" data-leave="sf" target="_blank" rel="noopener" href="#">Request leave: Security &amp; Fire</a></div>
       <p class="note">It takes about 2 minutes on your phone. It goes straight to your supervisor, and you'll be told the outcome by email.</p></div>
   <div class="card" style="margin-bottom:14px"><h3>Report an incident or hazard</h3><div class="row"><span class="btn" aria-disabled="true">Report online</span><span class="tag pv">Coming soon</span></div><p class="note">For now, tell your supervisor. For an incident, contact Shan (HR &amp; WHS) on 0480 322 801 within 24 hours to fill out the incident report form together.</p><div class="row"><a class="btn ghost" href="docs/Incident-Report-Form-Electrical.pdf" target="_blank" rel="noopener">Incident report (Electrical)</a><a class="btn ghost" href="docs/Incident-Report-Form-Security-and-Fire.pdf" target="_blank" rel="noopener">Incident report (S&amp;F)</a></div></div>
+  <div class="card" style="margin-bottom:14px"><h3>Sign on and sign off</h3><ul><li><strong>Toolbox talk:</strong> tap Sign on.</li><li><strong>Safety alerts and weekly modules:</strong> tap the button at the bottom of each one.</li><li><strong>SWMS, handbook and contracts:</strong> you get an Adobe Sign request on your phone.</li></ul><div class="row"><a class="btn" href="signon-test.html">Sign on to a talk</a><span class="tag pvw">Preview – not saving yet</span></div></div>
   <div class="card"><h3>Safety forms</h3><p class="note">Tap a form to open it. Print it, or ask your supervisor or the office for a paper copy.</p><ul class="docs" id="formlist"></ul></div>
 </section>
 
