@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff Hub: Safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5FC;--ink:#1F2933;--mute:#5A6472;--line:#DDE4F3;--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--red:#B3261E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Lato,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 18px 18px}
+.top a{color:#CADCFC;text-decoration:none;font-weight:700;font-size:15px}
+.kick{font:900 12px Lato;letter-spacing:1.4px;text-transform:uppercase;color:var(--or);margin:10px 0 2px}
+.top h1{font:700 24px/1.2 Lora,Georgia,serif;margin:0}
+.meta{color:#CADCFC;font-size:14px;margin-top:4px}
+.prev{background:#FFE8CC;color:#7A3E00;text-align:center;font-size:14px;padding:7px 12px;font-weight:700}
+.bar{height:6px;background:#DDE4F3}.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+main{flex:1;max-width:620px;width:100%;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 14px rgba(30,39,97,.06);animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.bar i{transition:none}}
+.step{font:900 13px Lato;color:var(--mute);letter-spacing:.5px;margin:0 0 6px}
+h2{font:700 24px/1.2 Lora,serif;color:var(--navy);margin:0 0 12px}
+.key{background:#FDECEA;border-left:6px solid var(--red);padding:12px 14px;border-radius:10px;font-weight:900;color:var(--red);margin-top:12px}
+ol,ul{padding-left:22px}li{margin:8px 0}
+.opt{display:block;width:100%;text-align:left;font:17px Lato;padding:14px 16px;margin:8px 0;border:2px solid #C4CDE3;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;min-height:54px}
+.opt.right{border-color:#2E7D32;background:#E8F5E9}.opt.wrong{border-color:var(--red);background:#FDECEA}
+.fb{font-size:16px;margin-top:10px;padding:10px 12px;border-radius:10px;background:#F2F5FC}
+.nav{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;font:900 17px Lato;padding:15px;min-height:54px;border-radius:999px;border:0;background:var(--navy);color:#fff;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);flex:0 0 auto;padding:13px 20px}
+.btn:disabled{background:#AEB7CC}
+.done{text-align:center}.tick{width:80px;height:80px;border-radius:50%;background:var(--or);color:var(--navy);display:grid;place-items:center;margin:4px auto 12px;font:900 42px Lato}
+.note{color:var(--mute);font-size:15px}
+body.alert .top{background:linear-gradient(135deg,#B3261E,#7F1A15)}body.alert .kick{color:#FFD9A8}
+.card.big{font-size:21px;line-height:1.55;border-left:8px solid var(--or)}.card.big h2{font-size:28px;margin-top:6px}.card.big h2+*{margin-top:0}.card.big li{margin:12px 0}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html#safety">‹ Staff Hub</a><p class="kick" id="kind"></p><h1 id="title"></h1><div class="meta" id="meta"></div></header>
+<div class="prev">Preview – not saving yet</div>
+<div class="bar"><i id="prog"></i></div>
+<main id="main"></main>
+<script>
+// Content: screens = [heading, html]; quiz = [question, [options], correct index, why]
+const ITEMS={
+ tags:{kind:"This week's 2-minute module",title:'Locks and tags',meta:'About 2 minutes · Everyone on site · From the Staff Induction Handbook 13.2 and 13.6',ack:"I've done this",ackKey:'done',item:'TEST – Weekly module: Locks and tags',
+  screens:[
+   ['A lock or tag means stop','<p>A lock and a <strong>Danger: Do Not Operate</strong> tag on a switch, breaker or isolator means someone is working on that equipment right now.</p><div class="key">Turning it back on could kill them.</div>'],
+   ['The rules','<ol><li><strong>Never</strong> operate a switch, breaker or valve that has a lock or Danger tag on it.</li><li><strong>Never</strong> remove someone else\'s lock or tag. Only the person who put it on may take it off.</li><li>In very extreme circumstances, only a Supervisor or Director can direct removal, and only once it is confirmed safe.</li></ol>'],
+   ['Treat it as live','<p>Until a licensed electrical worker has isolated it and <strong>proven</strong> it de-energised, treat any exposed wiring or conductor as live.</p><p>Not your trade? Don\'t touch it. Tell your supervisor.</p>'],
+   ['Out of Service tags','<p>An <strong>Out of Service</strong> tag on equipment means it is faulty or under repair. Don\'t use it, and don\'t remove the tag.</p>'],
+   ['Found something?','<ul><li>A lock left on and no one around? <strong>Leave it</strong> and call your supervisor.</li><li>A tag missing or damaged, or you aren\'t sure? Stop and ask your supervisor.</li><li>On a client\'s site, their isolation rules apply too.</li></ul>']],
+  quiz:[
+   ['A breaker you need is locked off with a Danger tag. What do you do?',['Switch it on, you only need it for a minute','Leave it and ask your supervisor'],1,'Someone may be working on that circuit. Never operate tagged equipment.'],
+   ['Who can remove a Danger tag?',['Anyone, once the job looks finished','Only the person who put it on'],1,'Only the person who placed it, or in very extreme cases a Supervisor or Director once it is confirmed safe.']]},
+ ladders:{kind:'Safety alert',title:'Ladders: check before you climb',meta:'1 minute · Sample alert for the preview',ack:"I've read and understood",ackKey:'read',item:'TEST – Safety alert: Ladders',
+  alert:true,screens:[
+   ['What to check','<p>Before you climb, check the ladder every time:</p><ul><li>Feet: all there, not cracked or worn.</li><li>Rungs and rails: not bent, cracked or loose.</li><li>Locks and spreaders: working and locked.</li></ul>'],
+   ['Damaged ladder?','<p><strong>Don\'t use it.</strong> Tag it Out of Service and tell your supervisor straight away.</p><p class="note">Sample alert for the preview only.</p>']],
+  quiz:[]}
+};
+const id=new URLSearchParams(location.search).get('m')||'tags', M=ITEMS[id]||ITEMS.tags;
+const $=x=>document.getElementById(x);
+$('kind').textContent=M.kind;$('title').textContent=M.title;$('meta').textContent=M.meta;document.title='Staff Hub: '+M.title;
+const steps=[...M.screens.map(s=>({t:'s',s})),...M.quiz.map(q=>({t:'q',q})),{t:'end'}];
+let i=0;
+function render(){
+ const st=steps[i],n=steps.length-1;$('prog').style.width=(i/n*100)+'%';
+ if(st.t==='s'){$('main').innerHTML=`<div class="card"><p class="step">${i+1} of ${n}</p><h2>${st.s[0]}</h2>${st.s[1]}<div class="nav">${i?'<button class="btn ghost" id="b">Back</button>':''}<button class="btn" id="n">Next</button></div></div>`}
+ else if(st.t==='q'){const q=st.q;$('main').innerHTML=`<div class="card"><p class="step">Quick check · ${i+1} of ${n}</p><h2>${q[0]}</h2>${q[1].map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}<div id="fb"></div><div class="nav"><button class="btn ghost" id="b">Back</button><button class="btn" id="n" disabled>Next</button></div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===q[2];document.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');$('fb').innerHTML=`<div class="fb">${ok?'<strong>Correct.</strong> ':'<strong>Not quite.</strong> Try again. '}${q[3]}</div>`;$('n').disabled=!ok})}
+ else{const url=`signon-test.html?item=${encodeURIComponent(M.item)}&ack=${M.ackKey}`;$('prog').style.width='100%';
+  $('main').innerHTML=`<div class="card done"><div class="tick">✓</div><h2>You're through</h2><p>Anything to raise about this? Tell Shan or your supervisor.</p><div class="nav"><a class="btn" href="${url}">${M.ack}</a></div><p class="note">Tap to record that you've done it. Preview: nothing is saved.</p></div>`}
+ const b=$('b'),nx=$('n');if(b)b.onclick=()=>{i--;render();scrollTo(0,0)};if(nx)nx.onclick=()=>{i++;render();scrollTo(0,0)};
+}
+if(M.alert){document.body.classList.add('alert');$('prog').parentNode.hidden=true;const url=`signon-test.html?item=${encodeURIComponent(M.item)}&ack=${M.ackKey}`;
+ $('main').innerHTML=`<div class="card big">${M.screens.map(s=>`<h2>${s[0]}</h2>${s[1]}`).join('')}<div class="nav"><a class="btn" href="${url}">${M.ack}</a></div><p class="note">Tap once you've read it. Preview: nothing is saved.</p></div>`}
+else render();
+</script>
+</body>
+</html>
