@@ -48,22 +48,19 @@ a.lnk{display:block;text-decoration:none;color:var(--ink);border-left:6px solid 
 <div class="test">TEST ONLY. Nothing you enter is saved or sent.</div>
 <main>
 <form id="f" novalidate>
-  <div class="card"><label class="q" for="item">What are you signing on for? <span class="req">*</span></label>
+  <div class="card"><label class="q" for="item" id="itemq">Which toolbox talk? <span class="req">*</span></label>
     <select id="item" required>
       <option value="">Choose…</option>
       <option>TEST – Monthly toolbox talk, January</option>
       <option>TEST – Site toolbox talk (MBE)</option>
-      <option>TEST – Weekly module: Locks and tags</option>
-      <option>TEST – Safety alert: Ladders</option>
-      <option>TEST – Policy update: Mobile phones</option>
     </select>
-    <p class="note">Only what's current is listed. Pick yours.</p></div>
+    <p class="note" id="itemnote">Only current talks are listed.</p></div>
   <div class="card"><label class="q" for="name">Your full name <span class="req">*</span></label>
     <input type="text" id="name" autocomplete="name" placeholder="First and last name" required><div class="err" id="e-name">Please enter your name.</div></div>
   <div class="card"><span class="q" style="display:block;font-weight:900;color:var(--navy);margin-bottom:8px">Which business? <span class="req">*</span></span>
     <label class="opt"><input type="radio" name="biz" value="MBElectrical">MBElectrical</label>
     <label class="opt"><input type="radio" name="biz" value="MBE Security & Fire">MBE Security &amp; Fire</label><div class="err" id="e-biz">Please choose one.</div></div>
-  <div class="card"><span class="q" style="display:block;font-weight:900;color:var(--navy);margin-bottom:8px">I did this and understood it <span class="req">*</span></span>
+  <div class="card"><span class="q" style="display:block;font-weight:900;color:var(--navy);margin-bottom:8px"><span id="oklbl">I attended and understood this talk</span> <span class="req">*</span></span>
     <label class="opt"><input type="checkbox" id="ok">Yes, I confirm</label><div class="err" id="e-ok">Please tick to confirm.</div></div>
   <button class="go" type="submit">Sign on</button>
   <p class="note" style="text-align:center">The real version would be a Microsoft Form. This page only shows how it would look.</p>
@@ -79,6 +76,9 @@ a.lnk{display:block;text-decoration:none;color:var(--ink);border-left:6px solid 
 </main>
 <script>
 const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search),pre=Q.get('item'),ack=Q.get('ack');
+if(pre){const o=document.createElement('option');o.text=pre;$('item').add(o);$('item').value=pre;$('item').disabled=true;$('item').classList.add('pre');$('itemq').innerHTML='You are signing off';$('itemnote').textContent='Filled in from the button you tapped.';
+  $('oklbl').textContent=ack==='read'?"I've read and understood this":"I've done this and understood it";document.querySelector('.hero h1').textContent=ack==='read'?'Read and understood':'Done';}
 const SAMPLE=[['15/12/2026 7.02am','TEST – Toolbox 15 Dec 2026','Sample Worker A','MBElectrical'],['15/12/2026 7.03am','TEST – Toolbox 15 Dec 2026','Sample Worker B','MBElectrical'],['15/12/2026 7.03am','TEST – Toolbox 15 Dec 2026','Sample Worker C','MBE Security & Fire'],['15/12/2026 7.05am','TEST – Toolbox 15 Dec 2026','Sample Apprentice D','MBElectrical']];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('f').addEventListener('submit',e=>{e.preventDefault();
@@ -87,10 +87,10 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
   if(!item){$('item').focus();return}
   if(!name||!biz||!ok)return;
   const now=new Date(),t=now.toLocaleDateString('en-AU')+' '+now.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
-  $('tmsg').textContent=`Thanks ${name.split(' ')[0]}. You're signed on for "${item}".`;
+  $('tmsg').textContent=pre?`Thanks ${name.split(' ')[0]}. That's recorded for "${item}".`:`Thanks ${name.split(' ')[0]}. You're signed on for "${item}".`;if(pre)document.querySelector('.done h2').textContent='All done';
   $('reg').innerHTML=SAMPLE.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(item)}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>Yes</td></tr>`).join('')+`<tr class="you"><td>${esc(t)}</td><td>${esc(item)}</td><td>${esc(name)} (you, not saved)</td><td>${esc(biz)}</td><td>Yes</td></tr>`;
   $('f').hidden=true;$('thanks').hidden=false;scrollTo(0,0)});
-$('again').addEventListener('click',()=>{$('f').reset();$('thanks').hidden=true;$('f').hidden=false;scrollTo(0,0)});
+$('again').addEventListener('click',()=>{$('f').reset();if(pre)$('item').value=pre;$('thanks').hidden=true;$('f').hidden=false;scrollTo(0,0)});
 </script>
 </body>
 </html>
