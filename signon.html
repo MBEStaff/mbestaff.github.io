@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E2761">
+<title>Staff Hub: Sign on</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5FC;--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--pale:#FFF4E6;--red:#B3261E;--mute:#5A6472;--line:#DDE4F3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:17px/1.5 Lato,system-ui,sans-serif;color:#1B2033}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 18px 16px;border-bottom:4px solid var(--or)}
+.top a{color:#CADCFC;text-decoration:none;font-weight:700;font-size:15px}
+.top h1{font:700 28px/1.15 Lora,Georgia,serif;margin:8px 0 2px}.top p{margin:0;color:#CADCFC;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 2px 8px rgba(20,26,71,.06)}
+.hot{background:#FDECEA;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#5A1410}
+.hot>b{display:block;font-size:18px;color:var(--red)}.hot li{margin:0 0 4px}
+.tip{background:var(--pale);border-left:6px solid var(--or);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.q{margin:0 0 18px}.q:last-child{margin-bottom:0}
+.q>label,.q>.lb{display:block;font:700 18px/1.3 Lora,Georgia,serif;color:var(--navy);margin:0 0 8px}
+.q .hint{display:block;font:400 14px Lato,sans-serif;color:var(--mute);margin-top:2px}
+.req::after{content:" *";color:var(--red)}
+input[type=text],input[type=tel],input[type=date],input[type=time],textarea{width:100%;font:17px Lato,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:700 16px Lato,sans-serif;padding:11px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;min-height:46px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button[aria-pressed=true]::before{content:"✓ ";color:var(--or)}
+.bad input,.bad textarea,.bad .chips button{border-color:var(--red)}
+.bad>label,.bad>.lb{color:var(--red)}
+.q>label.tick{display:flex;gap:12px;align-items:flex-start;font:700 17px Lato,sans-serif;color:#1B2033}.tick input{width:26px;height:26px;flex:none;accent-color:var(--navy);margin-top:1px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;min-height:58px}
+.btn.or{background:var(--or);color:var(--navy2)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn+.btn{margin-top:10px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.err{color:var(--red);font-weight:700;margin:10px 0 0;display:none}
+.shock,.inj{display:none;margin-top:10px}
+.done{display:none;text-align:center}.done h2{font:700 26px Lora,serif;color:var(--navy);margin:6px 0}
+.done ol{text-align:left;margin:12px 0 16px;padding-left:22px}.done li{margin:0 0 6px}
+.big{font-size:44px;line-height:1}
+.sup a,.hot a:not(.btn),.tip a{color:var(--navy);font-weight:700}
+[hidden]{display:none!important}
+.fh{font:700 21px/1.25 Lora,Georgia,serif;color:var(--navy);margin:26px 0 4px;padding-top:14px;border-top:3px solid var(--or)}.fh:first-child{margin-top:0;padding-top:0;border:0}
+.fnote{margin:0 0 14px;color:var(--mute);font-size:15px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.scr{display:none}.scr.on{display:block}
+.saved{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0}
+
+.item{font:700 20px/1.3 Lora,Georgia,serif;color:var(--navy);margin:4px 0 0}
+iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fff}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html">‹ Staff Hub</a><h1 id="h">Sign on</h1><p>No sign-in. Takes a few seconds.</p></header>
+<main>
+<div class="card"><span class="hint" id="kind">Signing for</span><p class="item" id="item"></p></div>
+<section class="scr" id="sMe"><div class="card"><div id="fMe"></div><button class="btn or" id="next" style="margin-top:14px">Next</button><p class="err" id="err">Please answer the questions marked in red.</p><p class="saved">Your name is remembered on this phone, so next time it's one tap.</p></div></section>
+<section class="scr" id="sForm"><div class="card" style="padding:8px"><p class="hint" style="margin:6px 8px 10px">Everything is filled in. Tap <b>Submit</b> at the bottom.</p><iframe id="fr" title="Sign-on form"></iframe></div>
+ <p class="saved"><a href="#" id="full">Form not showing? Open it full screen</a> · <a href="#" id="notme">Not you? Change name</a></p></section>
+<section class="scr" id="sSoon"><div class="card"><p>Sign-on opens soon. For now, sign the paper sheet or tell your supervisor.</p><a class="btn ghost" href="index.html">Back to the Staff Hub</a></div></section>
+</main>
+<script src="flow.js"></script>
+<script>
+// Microsoft Form "Staff Hub sign-on" (Shan builds it: see Staff hub/2026-12-13_MBE_MS Forms build guide - Sign-on.md).
+// Paste the pre-filled link's parts here: url = the link up to and including id=...; q = the r... parameter names for each question.
+const FORM={url:'',q:{item:'',type:'',name:'',biz:'',conf:''}};
+const P=new URLSearchParams(location.search),ITEM=P.get('item')||'Toolbox talk',ACK=P.get('ack')||'talk';
+const TYPE={talk:'Toolbox talk',done:'Module',alert:'Safety alert',read:'Policy update'}[ACK]||'Other';
+const CONF={talk:'I attended',done:"I've done it",alert:"I've read and understood",read:"I've read and understood"}[ACK]||'I attended';
+const $=i=>document.getElementById(i);
+$('item').textContent=ITEM;$('kind').textContent=TYPE==='Toolbox talk'?'Signing on to':'Confirming';
+const show=s=>document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));
+const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'},{id:'biz',t:'Which business?',type:'chips',o:['MBElectrical','Security & Fire'],req:1}]);
+function link(me){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k])u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
+ add('item',ITEM);add('type',TYPE);add('name',me.name);add('biz',me.biz);add('conf',CONF);return u}
+function go(){const me=HUB.me();if(!FORM.url){show('sSoon');return}if(!me.name||!me.biz){ME.load({name:me.name||'',biz:me.biz?[me.biz]:[]});show('sMe');return}
+ const u=link(me);$('fr').src=u+'&embed=true';$('full').href=u;show('sForm')}
+$('next').onclick=()=>{const ok=ME.validate('x');$('err').style.display=ok?'none':'block';if(!ok)return;const d=ME.dump();HUB.saveMe({name:d.name.trim(),biz:d.biz[0]});go()};
+$('full').onclick=e=>{e.preventDefault();location.href=$('full').href};
+$('notme').onclick=e=>{e.preventDefault();const me=HUB.me();ME.load({name:me.name||'',biz:me.biz?[me.biz]:[]});show('sMe')};
+go();
+</script>
+</body>
+</html>

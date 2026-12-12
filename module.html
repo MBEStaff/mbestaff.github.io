@@ -105,11 +105,11 @@ function render(){
  else if(st.t==='q'){const q=st.q;$('main').innerHTML=`<div class="card"><p class="step">Quick check · ${i+1} of ${n}</p><h2>${q[0]}</h2>${q[1].map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}<div id="fb"></div><div class="nav"><button class="btn ghost" id="b">Back</button><button class="btn" id="n" disabled>Next</button></div></div>`;
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===q[2];document.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');$('fb').innerHTML=`<div class="fb">${ok?'<strong>Correct.</strong> ':'<strong>Not quite.</strong> Try again. '}${q[3]}</div>`;$('n').disabled=!ok})}
  else if(M.noack||!SIGNON){$('prog').style.width='100%';$('main').innerHTML=`<div class="card done"><div class="tick">✓</div><h2>That's the lot</h2><p>${M.noack?'Keep this guide handy. It\'s in the Staff Library under Quick guides.':'Questions about this? Ask your supervisor or Shan.'}</p><div class="nav">${M.pdf?`<a class="btn ghost" href="${M.pdf}" target="_blank" rel="noopener">Print cards (PDF)</a>`:''}<a class="btn" href="index.html#safety">Back to the hub</a></div></div>`}
- else{const url=`signon-test.html?item=${encodeURIComponent(M.item)}&ack=${M.ackKey}`;$('prog').style.width='100%';
+ else{const url=`signon.html?item=${encodeURIComponent(M.item)}&ack=${M.ackKey}`;$('prog').style.width='100%';
   $('main').innerHTML=`<div class="card done"><div class="tick">✓</div><h2>You're through</h2><p>Anything to raise about this? Tell Shan or your supervisor.</p><div class="nav"><a class="btn" href="${url}">${M.ack}</a></div><p class="note">Tap to record that you've done it. Preview: nothing is saved.</p></div>`}
  const b=$('b'),nx=$('n');if(b)b.onclick=()=>{i--;render();scrollTo(0,0)};if(nx)nx.onclick=()=>{i++;render();scrollTo(0,0)};
 }
-if(M.alert){document.body.classList.add('alert');$('prog').parentNode.hidden=true;const url=`signon-test.html?item=${encodeURIComponent(M.item)}&ack=${M.ackKey}`;
+if(M.alert){document.body.classList.add('alert');$('prog').parentNode.hidden=true;const url=`signon.html?item=${encodeURIComponent(M.item)}&ack=${M.ackKey}`;
  $('main').innerHTML=`<div class="card big">${M.screens.map(s=>`<h2>${s[0]}</h2>${s[1]}`).join('')}<div class="nav"><a class="btn" href="${url}">${M.ack}</a></div><p class="note">Tap once you've read it. Preview: nothing is saved.</p></div>`}
 else render();
 </script>
