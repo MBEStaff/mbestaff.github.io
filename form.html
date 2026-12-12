@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Make the form</title>
+<style>
+body{margin:0;background:#F2F5FC;font:15px/1.4 Arial,Helvetica,sans-serif;color:#1B2033}
+.ctl{max-width:820px;margin:0 auto;padding:16px}
+.ctl h1{font:700 24px Georgia,serif;color:#1E2761;margin:0 0 6px}
+.ctl p{margin:0 0 10px;color:#5A6472}
+textarea{width:100%;min-height:180px;font:14px/1.4 monospace;padding:10px;border:2px solid #DDE4F3;border-radius:10px;box-sizing:border-box}
+.b{display:inline-block;font:700 16px Arial;padding:12px 18px;border-radius:10px;border:0;background:#1E2761;color:#fff;margin:8px 8px 0 0;cursor:pointer}
+.b.o{background:#F7901E;color:#141A47}
+.warn{color:#B3261E;font-weight:700}
+.page{background:#fff;width:210mm;min-height:297mm;margin:16px auto;padding:12mm 14mm 16mm;box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.12);position:relative}
+.lh{width:100%;display:block;margin:0 0 6mm}
+.lh.sf{width:85%;margin:0 auto 6mm}
+h2{text-align:center;color:#1F3864;font:700 22px Arial;margin:0}
+.ent{text-align:center;font-style:italic;margin:2px 0 10px}
+.how{border:1px solid #1F3864;background:#EDF1F7;padding:6px 10px;font-size:12.5px;margin-bottom:10px}
+.how b{color:#1F3864;font-size:14px}.how ol{margin:4px 0;padding-left:20px}
+h3{background:#1F3864;color:#fff;font:700 14px Arial;margin:12px 0 0;padding:5px 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{border:1px solid #9AA7BF;padding:5px 7px;vertical-align:top}
+td.l{width:34%;background:#F5F7FB;font-weight:700}
+td.v{white-space:pre-wrap}
+.box{border:1px solid #9AA7BF;border-top:0;padding:6px 8px;min-height:60px;white-space:pre-wrap;font-size:13px}
+.cap{font-weight:700;font-size:13px;padding:6px 8px;border:1px solid #9AA7BF;border-top:0;background:#F5F7FB}
+.ft{position:absolute;bottom:7mm;left:14mm;right:14mm;text-align:center;font-size:10px;color:#5A6472}
+.fill{color:#0B3D91}
+@media print{body{background:#fff}.ctl{display:none}.page{margin:0;box-shadow:none;page-break-after:always}}
+@page{size:A4;margin:0}
+</style>
+</head>
+<body>
+<div class="ctl">
+ <h1>Make the form</h1>
+ <p>For Shan only. Copy the whole "INCIDENT DETAILS" text from 3CX (or the email), paste it below and tap Make the form. Your sections stay blank. Then Print › Save as PDF to the INC folder.</p>
+ <textarea id="in" placeholder="Paste the INCIDENT DETAILS text here"></textarea>
+ <button class="b o" id="go">Make the form</button><button class="b" id="pr" hidden>Print or save as PDF</button>
+ <p id="msg"></p>
+</div>
+<div id="out"></div>
+<script>
+const KEYS=['Business','Type','Date','Time','Location','Map','State','Job/client','Activity','What happened','Made safe','Supervisor told','Told who and when','Witnesses','Photos','Anyone hurt','Injured person','Relationship','Body part','Injury type','How it happened','Treatment','Work cycle','Our rego','Our speed','Weather','Traffic','Damage ours','Other vehicle','Other driver','Other phone','Other rego','Other licence','Other insurer','Damage other','Name','Position','Mobile','True to the best of my knowledge'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function parse(t){const D={};let cur=null;const sent=t.match(/INCIDENT DETAILS \(Staff Hub\)\s*([0-9\/]+ [0-9:]+)?/);if(sent)D._sent=sent[1]||'';
+ for(const raw of t.replace(/\r/g,'').split('\n')){const line=raw.trim();if(!line||/^INCIDENT (DETAILS|ALERT)/.test(line))continue;if(/^##\s/.test(line)){D['_sec_'+line.slice(3).trim()]=1;cur=null;continue}
+  const k=KEYS.find(k=>line.startsWith(k+':'));if(k){D[k]=line.slice(k.length+1).trim();cur=k}else if(cur)D[cur]+='\n'+line}
+ for(const k in D)if(typeof D[k]==='string')D[k]=D[k].replace(/ \/ /g,'\n');return D}
+const ck=(on,l)=>(on?'☒':'☐')+' '+l;
+const has=(v,s)=>(v||'').toLowerCase().includes(s.toLowerCase());
+const F=v=>v?`<span class="fill">${esc(v)}</span>`:'';
+const row=(l,v)=>`<tr><td class="l">${l}</td><td class="v">${v||''}</td></tr>`;
+function incident(D){
+ const sf=has(D.Business,'Security'),ent=sf?'MBE Security & Fire Services Pty Ltd':'MBElectrical',code=sf?'SECURITY FIRE':'ELECTRICAL';
+ const ty=D.Type||'',other=has(ty,'Something else');
+ const ft=`<div class="ft">FRM-Incident Report Form ${code} | Version 2 | Issued 11/12/2026 | Uncontrolled when printed</div>`;
+ const lh=`<img class="lh ${sf?'sf':''}" src="form/lh-${sf?'sf':'mbe'}.png" alt="">`;
+ const [dd,mm,yy]=(D._sent||'').split(' ')[0].split('/');
+ const hurt=has(D['Anyone hurt'],'Yes');
+ const tm=D.Time||'';
+ let p1=`<div class="page">${lh}<h2>Incident Report Form</h2><div class="ent">${ent}</div>
+ <div class="how"><b>How this report is completed</b><ol><li>The worker reports the incident on the day: a phone call, then the online "Report an Incident" form, within 24 hours.</li><li>The HR &amp; WHS Manager talks with the worker (and any witnesses) and completes this report from the facts.</li><li>The worker reads the report, corrects anything that is wrong, and signs it as accurate.</li><li>This report is filed in WHS &amp; Training Records, 1] Incidents, with the worker's original report kept unchanged, and the Incident Register is updated.</li></ol>Medical certificates, workers compensation and HR records are kept in the worker's HR CONFIDENTIAL file, not with this report.</div>
+ <h3>1. Report details</h3><table>
+ ${row('Incident register ref','INC-______-______')}
+ ${row('Reported by',F(D.Name))}
+ ${row('Date reported and how',`${ck(0,'Phone call')} ${ck(1,'Online form')} ${ck(0,'In person')} Date: ${dd?F(dd+'/'+mm+'/'+yy):'____/____/______'}`)}
+ ${row('Report completed by','')}
+ ${row('Phone / email',F(D.Mobile))}
+ ${row('Position',F(D.Position))}
+ ${row('Date completed','____/____/______')}</table>
+ <h3>2. Details of the incident</h3><table>
+ ${row('Type (tick all that apply)',`${ck(has(ty,'hurt'),'Injury or illness')} ${ck(has(ty,'Near miss'),'Near miss')} ${ck(has(ty,'shock'),'Electric shock')} ${ck(has(ty,'Damage')||has(ty,'Vehicle'),'Damage to vehicle, equipment or property')} ${ck(0,'Dangerous incident')} ${ck(other,'Other:')} ${other?F('Something else'):'____________'}`)}
+ ${row('Time and date of incident',`${tm?F(tm):'______:______'} on ${D.Date?F(D.Date):'____/____/______'}`)}
+ ${row('Location of incident',F(D.Location)+(D.Map?`<br><a href="${esc(D.Map)}">${esc(D.Map)}</a>`:''))}
+ ${row('State where the work was done',`${ck(has(D.State,'NSW'),'NSW')} ${ck(has(D.State,'SA'),'SA')} ${ck(has(D.State,'Other'),'Other:')} ____________`)}
+ ${row('Simpro job no. / client / principal contractor',F(D['Job/client']))}
+ ${row('Activity being undertaken',F(D.Activity))}</table>
+ <div class="cap">Description of the incident or near miss: what happened, in what order, and the result.</div><div class="box">${F(D['What happened'])}</div>
+ ${ft}</div>`;
+ let p2=`<div class="page">${lh}<table>
+ ${row('Immediate action taken to make it safe',F(D['Made safe']))}
+ ${row('Reported to (supervisor) and when',F([D['Supervisor told'],D['Told who and when']].filter(Boolean).join(': ')))}
+ ${row('Names and contact details of witnesses',F(D.Witnesses))}
+ ${row('Photos / other evidence on file',`${ck(has(D.Photos,'Yes'),'Yes')} ${ck(has(D.Photos,'No'),'No')} Details: ____________`)}
+ ${row('Was anyone injured?',`${ck(D['Anyone hurt']&&!hurt,'No (go to section 4)')} ${ck(hurt,'Yes: complete section 3 for each injured person')} How many injured: ______`)}</table>
+ <h3>3. Details of injury</h3><p style="font-size:12px;margin:4px 0">If more than one person was injured, complete a copy of this section for each person.</p><table>
+ ${row("Injured person's name",F(D['Injured person']))}
+ ${row('Contact details',`Mobile: ${has(D.Relationship,'Me')?F(D.Mobile):'______________'} Email: ______________`)}
+ ${row('Relationship',`${ck(has(D.Relationship,'Me')||has(D.Relationship,'worker'),'Worker')} ${ck(has(D.Relationship,'Subcontractor'),'Subcontractor')} ${ck(has(D.Relationship,'Visitor'),'Visitor')} ${ck(0,'Other (specify):')} ____________`)}
+ ${row('Position title',has(D.Relationship,'Me')?F(D.Position):'')}
+ ${row('Type of employment',`${ck(0,'Full time')} ${ck(0,'Part time')} ${ck(0,'Day shift')} ${ck(0,'Night shift')}`)}
+ ${row('Work cycle',`${ck(has(D['Work cycle'],'Travel'),'Travel')} ${ck(has(D['Work cycle'],'break'),'Meal or rest break')} ${ck(has(D['Work cycle'],'Working'),'Work')}`)}
+ ${row('Will a workers compensation claim be lodged?',`${ck(0,'Yes')} ${ck(0,'No')} ${ck(0,'Unsure')}`)}
+ ${row('Mechanism of injury (tick all relevant)',(()=>{const m=D['How it happened']||'';return [ck(has(m,'Slip'),'Slip/trip/fall'),ck(has(m,'Lifting'),'Manual handling'),ck(has(m,'Awkward'),'Body stressing'),ck(has(m,'falling'),'Hit by falling object'),ck(has(m,'Hit an object'),'Hitting an object with part of the body'),ck(has(m,'moving'),'Being hit by moving objects'),ck(has(m,'Heat'),'Exposure to heat/radiation/electricity'),ck(0,'Exposure to biological agent (incl. body fluid)'),ck(has(m,'Chemical'),'Exposure to chemical agent'),ck(0,'Exposure to asbestos'),ck(0,'Exposure to work stress'),ck(0,'Violence'),ck(0,'Other inappropriate behaviour'),ck(has(m,'Other'),'Other:')+' ____________'].join(' ')})())}
+ ${row('Nature of injury (tick all relevant)',(()=>{const n=D['Injury type']||'';return [ck(has(n,'Sprain'),'Sprain/strain'),ck(has(n,'Fracture'),'Fracture'),ck(has(n,'Cut'),'Cut/scratch/abrasion'),ck(has(n,'Bruis'),'Bruising'),ck(has(n,'Burn'),'Burn'),ck(has(n,'Bite'),'Bite/sting'),ck(has(n,'shock'),'Electric shock'),ck(has(n,'Head'),'Concussion'),ck(0,'Psychological'),ck(has(n,'Other'),'Other:')+(has(n,'Head')?' '+F('head knock (worker)'):' ____________')].join(' ')})())}
+ ${row('Bodily location/s',F(D['Body part']))}
+ ${row('Treatment required (highest level only)',(()=>{const t=D.Treatment||'';return [ck(has(t,'None'),'No treatment'),ck(has(t,'First aid'),'First aid'),ck(has(t,'Doctor'),'Doctor'),ck(has(t,'sent home'),'Hospital outpatient'),ck(has(t,'Admitted'),'Hospital admission'),ck(0,'Other:')+' ____________'].join(' ')})())}</table>
+ ${ft}</div>`;
+ let p3=`<div class="page">${lh}<h3>4. Notifiable incident check (HR &amp; WHS Manager)</h3><p style="font-size:12px;margin:4px 0">Notifiable under the WHS Act ss 35–37 (NSW and SA): a death; a serious injury or illness (e.g. immediate inpatient treatment in hospital, or immediate treatment for a serious injury listed in s 36); or a dangerous incident (e.g. electric shock, fire, explosion, uncontrolled escape of gas or substance, collapse, fall of an object). If notifiable: notify the regulator immediately by the fastest means, and keep the site undisturbed until released (s 39).</p><table>
+ ${row('Notifiable?','☐ No ☐ Yes Checked by: ______________ Date: ____/____/______')}
+ ${row('Regulator notified','☐ SafeWork NSW 13 10 50 ☐ SafeWork SA 1800 777 209 ☐ N/A')}
+ ${row('Date / time / reference no.','')}
+ ${row('Site preserved until released','☐ Yes ☐ N/A')}
+ ${row('Insurer notified (injury)','☐ Yes Date: ____/____/______ Claim no.: ____________ ☐ N/A')}
+ ${row('Principal contractor / client notified','☐ Yes Name and date: ______________________ ☐ N/A')}
+ ${row('Next step','☐ Incident investigation (FRM-Incident Investigation Form) ☐ No formal review: toolbox agenda item and 3CX to staff (no names)')}
+ ${row('Findings reported to Mat and supervisor','Date: ____/____/______')}</table>
+ <h3>5. Sign-off</h3><p style="font-size:12px;margin:4px 0">Worker: I have read this report. It is an accurate record of what happened.</p><table>
+ ${row('Worker name',F(D.Name))}${row('Worker signature','<br><br>')}${row('Date','____/____/______')}
+ ${row('Completed by (HR &amp; WHS Manager)','')}${row('Signature','<br><br>')}${row('Date','____/____/______')}</table>
+ ${ft}</div>`;
+ return p1+p2+p3}
+function vehicle(D){
+ const ft=`<div class="ft">Vehicle Accident Report Form | Updated: 18/08/2025 | Pre-filled from the worker's Staff Hub report</div>`,lh=`<img class="lh" src="form/lh-mbe.png" alt="">`;
+ const oth=has(D['Other vehicle'],'Yes');
+ return `<div class="page">${lh}<h2>Vehicle Accident Report Form</h2><div class="ent">&nbsp;</div>
+ <h3>Accident</h3><table>${row('Date',F(D.Date))}${row('Time of accident',F(D.Time))}${row('Place of accident',F(D.Location)+(D.Map?`<br>${esc(D.Map)}`:''))}${row('Weather conditions',F(D.Weather))}${row('Traffic density',F(D.Traffic))}</table>
+ <h3>Your vehicle details</h3><table>${row('Your vehicle registration',F(D['Our rego']))}${row('Estimated speed',F(D['Our speed']))}${row("Driver's name",F(D.Name))}${row('Address','')}${row('Licence no. / expiry','')}${row('Ph no. (mobile)',F(D.Mobile))}${row('Other relevant information','')}</table>
+ <h3>Other vehicle details</h3><table>${row('Other vehicle involved?',F(D['Other vehicle']))}${row('Registration',oth?F(D['Other rego']):'')}${row('Estimated speed','')}${row("Driver's name",oth?F(D['Other driver']):'')}${row('Address','')}${row('Licence no. / expiry',oth?F(D['Other licence']):'')}${row('Ph no.',oth?F(D['Other phone']):'')}${row('Insurance company',oth?F(D['Other insurer']):'')}</table>
+ <h3>Brief description of damage</h3><table>${row('Your car',F(D['Damage ours']))}${row('Other car',oth?F(D['Damage other']):'')}</table>
+ <h3>Witnesses</h3><div class="box">${F(D.Witnesses)}</div>
+ <h3>Persons injured</h3><div class="box">${has(D['Anyone hurt'],'Yes')?F([D['Injured person'],D['Body part'],D['Injury type'],D.Treatment].filter(Boolean).join(' – ')):''}</div>
+ <h3>Diagram of accident (names, streets)</h3><div class="box" style="min-height:45mm"></div>
+ <h3>Additional comments / notes</h3><div class="box">${F(D['What happened'])}</div>
+ <table style="margin-top:8px">${row('Report completed by','')}${row('Name / date','')}</table>
+ ${ft}</div>`}
+document.getElementById('go').onclick=()=>{const t=document.getElementById('in').value,D=parse(t),m=document.getElementById('msg');
+ if(!D.Name&&!D.Type){m.innerHTML='<span class="warn">That doesn\'t look like an INCIDENT DETAILS text. Copy the whole text, from "INCIDENT DETAILS" to the end.</span>';document.getElementById('out').innerHTML='';return}
+ const veh=has(D.Type,'Vehicle')||D['_sec_Vehicle'];
+ document.getElementById('out').innerHTML=incident(D)+(veh?vehicle(D):'');
+ m.textContent='Made: Incident Report Form'+(veh?' + Vehicle Accident Report Form':'')+'. Blue text is the worker\'s own words.';
+ document.getElementById('pr').hidden=false;document.getElementById('out').scrollIntoView({behavior:'smooth'})};
+document.getElementById('pr').onclick=()=>window.print();
+</script>
+</body>
+</html>

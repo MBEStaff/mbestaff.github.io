@@ -1,0 +1,69 @@
+/* Staff Hub tap-through forms engine (incident.html, sick.html). No data leaves the phone except in the text/email the worker sends. */
+const HUB={
+ TO:'hr@mbelectrical.net.au',
+ SMS:'+61480322801', // TEST 13/12: Shan's mobile for her test runs. Switch to '+61458551116' (3CX line) once she confirms.
+ IOS:/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ esc:s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+ sms(body){return 'sms:'+HUB.SMS+(HUB.IOS?'&':'?')+'body='+encodeURIComponent(body)},
+ mail(subj,body){return 'mailto:'+HUB.TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)},
+ pad:n=>String(n).padStart(2,'0'),
+ today(){const d=new Date();return d.getFullYear()+'-'+HUB.pad(d.getMonth()+1)+'-'+HUB.pad(d.getDate())},
+ stamp(){const d=new Date();return HUB.pad(d.getDate())+'/'+HUB.pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+HUB.pad(d.getHours())+':'+HUB.pad(d.getMinutes())},
+ me(){try{return JSON.parse(localStorage.getItem('hubMe')||'{}')}catch(e){return{}}},
+ saveMe(o){try{localStorage.setItem('hubMe',JSON.stringify(Object.assign(HUB.me(),o)))}catch(e){}}
+};
+function Flow(root,qs){
+ const V={},esc=HUB.esc,id=q=>root.id+'-'+q.id;let MAP='',cb=null;
+ let h='';
+ for(const q of qs){
+  if(q.type==='head'){h+=`<h3 class="fh" data-h="${q.id}"${q.show?' hidden':''}>${esc(q.t)}</h3>${q.note?`<p class="hint fnote">${esc(q.note)}</p>`:''}`;continue}
+  const T=`<span${q.req?' class="req"':''}>${esc(q.t)}</span>${q.hint?`<span class="hint">${esc(q.hint)}</span>`:''}`;
+  let inner='';
+  if(q.type==='text'||q.type==='tel')inner=`<input id="${id(q)}" type="${q.type}" ${q.type==='tel'?'inputmode="tel" autocomplete="tel"':''}${q.ac?` autocomplete="${q.ac}"`:''}>`;
+  else if(q.type==='area')inner=`<textarea id="${id(q)}"></textarea>`;
+  else if(q.type==='date')inner=`<input id="${id(q)}" type="date" value="${q.today?HUB.today():''}">`;
+  else if(q.type==='time')inner=`<input id="${id(q)}" type="time">`;
+  else if(q.type==='chips'||q.type==='multi')inner=`<div class="chips" data-q="${q.id}" data-m="${q.type==='multi'?1:0}">${q.o.map(o=>`<button type="button" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`;
+  if(q.loc)inner+=`<button type="button" class="btn ghost loc" data-loc="1">📍 Use my location</button><p class="locok"></p>`;
+  if(q.type==='tick')h+=`<div class="q" data-id="${q.id}"${q.show?' hidden':''}><label class="tick"><input id="${id(q)}" type="checkbox"><span${q.req?' class="req"':''}>${esc(q.t)}</span></label></div>`;
+  else h+=`<div class="q" data-id="${q.id}"${q.show?' hidden':''}>${['text','tel','area','date','time'].includes(q.type)?`<label for="${id(q)}">${T}</label>`:`<span class="lb">${T}</span>`}${inner}</div>`;
+  if(q.after)h+=q.after;
+ }
+ root.innerHTML=h;
+ const box=qid=>root.querySelector(`[data-id="${qid}"]`);
+ function shown(q){if(!q.show)return true;return typeof q.show==='function'?q.show(V):(V[q.show[0]]||[]).includes(q.show[1])}
+ function refresh(){for(const q of qs){const on=shown(q);const el=q.type==='head'?root.querySelector(`[data-h="${q.id}"]`):box(q.id);if(el)el.hidden=!on}cb&&cb(V)}
+ function val(q){
+  if(q.type==='chips'||q.type==='multi')return (V[q.id]||[]).join(', ');
+  const el=document.getElementById(id(q));if(!el)return '';
+  if(q.type==='tick')return el.checked?'Yes':'';
+  if(q.type==='date'&&el.value){const [y,m,d]=el.value.split('-');return d+'/'+m+'/'+y}
+  return el.value.trim()}
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('.chips button');
+  if(b){const g=b.parentNode,m=g.dataset.m==='1';
+   if(!m)g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+   V[g.dataset.q]=[...g.querySelectorAll('[aria-pressed=true]')].map(x=>x.textContent);g.closest('.q').classList.remove('bad');refresh();return}
+  const L=e.target.closest('[data-loc]');if(!L)return;const o=L.nextElementSibling;
+  if(!navigator.geolocation){o.textContent='Location isn\'t available on this phone. Just type where you are.';o.style.display='block';return}
+  L.textContent='Finding you…';
+  navigator.geolocation.getCurrentPosition(p=>{MAP='https://maps.google.com/?q='+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5);L.textContent='📍 Location added. Tap to update';o.style.color='';o.textContent='✓ A map link will go with your report.';o.style.display='block';cb&&cb(V)},
+  err=>{L.textContent='📍 Try again';o.style.color='#5A1410';
+   o.innerHTML=err.code===1?(HUB.IOS?'<b>Your phone blocked location.</b> To fix it:<br>1. Open <b>Settings › Privacy &amp; Security › Location Services</b> and turn it on.<br>2. In the same list tap <b>Safari Websites</b> and choose <b>While Using the App</b>.<br>3. Come back and tap Try again, then <b>Allow</b>.<br>Opened this from a text or another app? Open it in <b>Safari</b> instead.':'<b>Your phone blocked location.</b> To fix it: tap the icon left of the web address › <b>Permissions</b> › <b>Location</b> › <b>Allow</b>. Also check Location is on in your phone settings. Then tap Try again.<br>Opened this from a text or another app? Open it in <b>Chrome</b> instead.')+'<br><br>Or just type where you are.':'Couldn\'t find you just now (weak signal). Tap Try again, or just type where you are.';o.style.display='block'},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})});
+ root.addEventListener('input',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('bad');cb&&cb(V)});
+ root.addEventListener('change',()=>cb&&cb(V));
+ return{
+  V,val,
+  get map(){return MAP},
+  validate(via){let first=null;for(const q of qs){if(q.type==='head'||!shown(q))continue;const need=q.req||(q.mail&&via==='mail');if(need&&!val(q)){const el=box(q.id);el.classList.add('bad');first=first||el}}
+   if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return !first},
+  lines(){let out='';for(const q of qs){if(!shown(q))continue;if(q.type==='head'){if(q.k)out+='\n## '+q.k+'\n';continue}const v=val(q);if(v)out+=(q.k||q.t.replace(/\?$/,''))+': '+v.replace(/\n+/g,' / ')+'\n';if(q.loc&&MAP)out+='Map: '+MAP+'\n'}return out},
+  dump(){const o={_map:MAP};for(const q of qs){if(q.type==='head')continue;if(q.type==='chips'||q.type==='multi')o[q.id]=V[q.id]||[];else{const el=document.getElementById(id(q));if(el)o[q.id]=q.type==='tick'?el.checked:el.value}}return o},
+  load(o){if(!o)return;MAP=o._map||'';for(const q of qs){if(!(q.id in o)||q.type==='head')continue;
+   if(q.type==='chips'||q.type==='multi'){V[q.id]=o[q.id];root.querySelectorAll(`[data-q="${q.id}"] button`).forEach(b=>b.setAttribute('aria-pressed',o[q.id].includes(b.textContent)?'true':'false'))}
+   else{const el=document.getElementById(id(q));if(el){if(q.type==='tick')el.checked=!!o[q.id];else if(o[q.id]!==undefined&&o[q.id]!=='')el.value=o[q.id]}}}
+   if(MAP){const L=root.querySelector('[data-loc]');if(L){L.textContent='📍 Location added. Tap to update';L.nextElementSibling.textContent='✓ A map link will go with your report.';L.nextElementSibling.style.display='block'}}refresh()},
+  set(qid,v){const q=qs.find(x=>x.id===qid);if(!q)return;const o={};o[qid]=v;this.load(Object.assign(this.dump(),o))},
+  onChange(f){cb=f},refresh
+ };
+}
