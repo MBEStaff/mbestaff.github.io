@@ -82,6 +82,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 </section>
 
 <section class="scr" id="sC">
+ <div class="hot" id="noAlert" hidden><b>Sent a quick report yet?</b>If not, send the 30-second quick report first so Shan and the managers know straight away. Your answers here are saved.<br><br><a class="btn red" href="#" id="goA">Send the quick report first</a></div>
  <div class="tip">Answer what you can. This fills in most of the Incident Report Form, so your talk with Shan is quick. It saves on this phone as you go.</div>
  <div class="card"><div id="fC"></div></div>
  <div class="card">
@@ -164,14 +165,17 @@ const $=i=>document.getElementById(i);let linkA='',linkC='',photoC='';
 A.onChange(V=>{$('shockA').style.display=(V.kind||[]).some(s=>s.startsWith('Electric'))?'block':'none';save()});
 C.onChange(()=>{save();$('savedC').textContent='Saved on this phone '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.'});
 const KEY='hubIncidentDraft';
-function save(){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),a:A.dump(),c:C.dump()}))}catch(e){}}
+let ALERT=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),a:A.dump(),c:C.dump(),alert:ALERT}))}catch(e){}}
 function draft(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&Date.now()-d.t<3*864e5?d:null}catch(e){return null}}
 function show(s){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));$('sub').textContent=s==='sC'?'Step 2: the details. Saved as you go.':s==='sD'?'Thanks for reporting it.':'Step 1: a quick alert. About 30 seconds. No sign-in.';$('h').textContent=s==='sC'?'Incident details':'Report an incident';window.scrollTo(0,0)}
 function toC(){const d=C.dump(),a=A.dump(),me=HUB.me();
  if(!(d.type||[]).length&&(a.kind||[]).length)d.type=a.kind;if(!d.where&&a.where)d.where=a.where;if(!d._map&&a._map)d._map=a._map;if(!(d.hurt||[]).length&&(a.hurt||[]).length)d.hurt=a.hurt;
  for(const k of ['name','role','phone'])if(!d[k]&&me[k])d[k]=me[k];if(!(d.biz||[]).length&&me.biz)d.biz=[me.biz];
- C.load(d);show('sC')}
-const dd=draft();if(dd){A.load(dd.a);C.load(dd.c);$('resume').hidden=false}
+ C.load(d);$('noAlert').hidden=ALERT;show('sC')}
+const dd=draft();if(dd){ALERT=!!dd.alert;A.load(dd.a);C.load(dd.c);$('resume').hidden=false}
+if(new URLSearchParams(location.search).get('full'))toC();
+$('goA').onclick=e=>{e.preventDefault();save();show('sA')};
 $('goResume').onclick=e=>{e.preventDefault();toC()};
 $('goC').onclick=e=>{e.preventDefault();toC()};
 $('later').onclick=e=>{e.preventDefault();save();location.href='index.html#safety'};
@@ -182,7 +186,7 @@ document.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{
  const via=b.dataset.send,F=b.dataset.for==='A'?A:C,ok=F.validate(via);$('err'+b.dataset.for).style.display=ok?'none':'block';if(!ok)return;
  if(b.dataset.for==='A'){
   const body='INCIDENT ALERT (Staff Hub) '+HUB.stamp()+'\n'+A.lines()+'Full details to follow.';
-  linkA=via==='mail'?HUB.mail('Incident alert - '+A.val(QA[1]).slice(0,40),body):HUB.sms(body);save();location.href=linkA;show('sB')}
+  linkA=via==='mail'?HUB.mail('Incident alert - '+A.val(QA[1]).slice(0,40),body):HUB.sms(body);ALERT=true;save();location.href=linkA;show('sB')}
  else{
   const body='INCIDENT DETAILS (Staff Hub) '+HUB.stamp()+'\n'+C.lines();const d=C.dump();
   HUB.saveMe({name:d.name,role:d.role,phone:d.phone,biz:(d.biz||[])[0]});
