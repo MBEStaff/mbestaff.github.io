@@ -51,22 +51,26 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 <main>
 <form id="f" novalidate></form>
 <div class="card done" id="done">
-  <div class="big">📧</div>
+  <div class="big" id="dIcon">💬</div>
   <h2>Nearly done</h2>
-  <p>Your report is now in an email to Shan.</p>
-  <ol><li><b>Add photos</b> if you have them (tap the paperclip).</li><li>Press <b>Send</b>.</li></ol>
+  <p id="dLead">Your report is now in a text to the Sick and safety line.</p>
+  <ol><li id="dPhoto"><b>Add photos</b> if you have them (tap the + or camera).</li><li>Press <b>Send</b>.</li></ol>
+  <p id="dReply">You'll get a "Got it" reply once it's been seen.</p>
   <p id="doneNote" class="hint"></p>
-  <a class="btn ghost" id="again" href="#">Email didn't open? Try again</a>
+  <a class="btn ghost" id="again" href="#">Text didn't open? Try again</a>
+  <a class="btn or" id="photos" href="#">Photos won't attach? Email them</a>
   <a class="btn" href="tel:+61880887933">Or call the office · 08 8088 7933</a>
   <a class="btn ghost" href="index.html#safety">Back to the Staff Hub</a>
 </div>
 </main>
 <script>
 const TO='hr@mbelectrical.net.au';
+const SMS='+61458551116'; // Sick and safety line (3CX): Shan, Grif, Liam and Mat see it (Shan 13/12)
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const BIZ=['MBElectrical','Security & Fire'];
-// Hazard: goes to Shan only (Shan 12/12). Incident: Shan forwards to supervisor + Mat (decided 11/12).
+// 13/12 (Shan): reports go by TEXT to the Sick and safety line 0458 551 116; email to hr@ is the backup.
 const FORMS={
- hazard:{title:'Report a hazard',sub:'About a minute. No sign-in. Goes to Shan.',
+ hazard:{title:'Report a hazard',sub:'About a minute. No sign-in. Sent as a text to the Sick and safety line.',
   top:'<div class="tip"><b>Danger right now?</b> Keep people away, make it safe if you can do it safely, and tell your supervisor first. Then fill this in.</div>',
   qs:[
    {id:'biz',t:'Which business?',type:'chips',o:BIZ,req:1},
@@ -116,7 +120,7 @@ for(const q of F.qs){
  else h+=`<div class="q" id="q-${q.id}"${q.show?' hidden':''}>${q.type==='text'||q.type==='tel'||q.type==='area'?`<label for="i-${q.id}">${T}</label>`:L}${inner}</div>`;
  if(q.id==='kind'&&t==='incident')h+='<div class="tip inj" id="inj"><b>Someone hurt?</b>Make sure your supervisor knows and follow the <a href="index.html#safety">Someone hurt steps</a>, including the Certificate of Capacity.</div><div class="hot shock" id="shock"><b>Any electric shock, even a tingle</b>Tell your supervisor now. Don\'t wait for this form.</div>';
 }
-h+=`</div><div class="card"><button class="btn or" type="submit">Send to Shan</button><p class="err" id="err">Please fill in the boxes marked in red.</p><p class="hint" style="margin:10px 0 0;color:var(--mute);font-size:14px">This opens an email to Shan with your answers, ready to send. You can add photos before you send it.</p></div>`;
+h+=`</div><div class="card"><button class="btn or" type="submit" data-via="sms">Send as a text</button><button class="btn ghost" type="submit" data-via="mail">Or send by email</button><p class="err" id="err">Please fill in the boxes marked in red.</p><p class="hint" style="margin:10px 0 0;color:var(--mute);font-size:14px">This opens a text to the Sick and safety line (0458 551 116) with your answers written out. Add photos, then press Send. Shan and the managers see it straight away.</p></div>`;
 const f=document.getElementById('f');f.innerHTML=h;
 f.addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b)return;const g=b.parentNode,m=g.dataset.m==='1';
  if(!m)g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
@@ -128,20 +132,31 @@ f.addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b)r
 f.addEventListener('input',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('bad')});
 function val(q){if(q.type==='chips'||q.type==='multi')return (V[q.id]||[]).join(', ');if(q.type==='when'){const d=document.getElementById('i-date').value,tm=document.getElementById('i-time').value;if(!d)return '';const [y,mo,da]=d.split('-');return da+'/'+mo+'/'+y+(tm?' at '+tm:'')}
  if(q.type==='tick')return document.getElementById('i-'+q.id).checked?'Yes':'';return document.getElementById('i-'+q.id).value.trim()}
-let mail='';
-f.addEventListener('submit',e=>{e.preventDefault();let first=null;
+let mail='',link='',photoMail='';
+f.addEventListener('submit',e=>{e.preventDefault();const via=(e.submitter&&e.submitter.dataset.via)||'sms';let first=null;
  for(const q of F.qs){const el=document.getElementById('q-'+q.id);if(el.hidden||!q.req)continue;if(!val(q)){el.classList.add('bad');first=first||el}}
  document.getElementById('err').style.display=first?'block':'none';if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
  const biz=(V.biz||[''])[0],where=val(F.qs.find(q=>q.id==='where'));
  const subj=(t==='hazard'?'Hazard report':'Incident - quick notice')+' - '+biz+' - '+where.slice(0,40);
  let body=(t==='hazard'?'HAZARD REPORT':'INCIDENT - QUICK NOTICE (full Incident Report Form to be completed within 24 hours)')+'\nSent from the Staff Hub\n\n';
- for(const q of F.qs){if(document.getElementById('q-'+q.id).hidden)continue;const v=val(q);if(t==='incident'&&q.id==='true'){body+='\nI confirm this is true to the best of my knowledge: '+(v||'No')+'\n';continue}body+=q.t.replace(/\?$/,'')+':\n'+(v||'-')+'\n\n'}
+ let txt=(t==='hazard'?'HAZARD REPORT':'INCIDENT - QUICK NOTICE')+' (Staff Hub)\n';
+ for(const q of F.qs){if(document.getElementById('q-'+q.id).hidden)continue;const v=val(q);if(t==='incident'&&q.id==='true'){body+='\nI confirm this is true to the best of my knowledge: '+(v||'No')+'\n';txt+='True to the best of my knowledge: '+(v||'No')+'\n';continue}body+=q.t.replace(/\?$/,'')+':\n'+(v||'-')+'\n\n';if(v)txt+=q.t.replace(/\?$/,'')+': '+v+'\n'}
  body+='\n[Add photos here if you have them]\n';
  mail='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
- location.href=mail;f.hidden=true;document.querySelectorAll('main>.tip,main>.hot').forEach(x=>x.hidden=true);
+ const nm=val(F.qs.find(q=>q.id==='name'));
+ photoMail='mailto:'+TO+'?subject='+encodeURIComponent('Photos - '+subj)+'&body='+encodeURIComponent('Photos for my '+(t==='hazard'?'hazard report':'incident notice')+' sent by text to the Sick and safety line.\n\nName: '+nm+'\nWhere: '+where+'\n\n[Add photos here]\n');
+ link=via==='mail'?mail:'sms:'+SMS+(IOS?'&':'?')+'body='+encodeURIComponent(txt);
+ const sms=via!=='mail';
+ document.getElementById('dIcon').textContent=sms?'💬':'📧';
+ document.getElementById('dLead').textContent=sms?'Your report is now in a text to the Sick and safety line.':'Your report is now in an email to Shan.';
+ document.getElementById('dPhoto').innerHTML=sms?'<b>Add photos</b> if you have them (tap the + or camera).':'<b>Add photos</b> if you have them (tap the paperclip).';
+ document.getElementById('dReply').hidden=!sms;document.getElementById('photos').hidden=!sms;
+ document.getElementById('again').textContent=sms?'Text didn\'t open? Try again':'Email didn\'t open? Try again';
+ location.href=link;f.hidden=true;document.querySelectorAll('main>.tip,main>.hot').forEach(x=>x.hidden=true);
  document.getElementById('doneNote').textContent=F.after||'Shan will follow it up. Thanks for speaking up: it keeps everyone safe.';
  const d=document.getElementById('done');d.style.display='block';window.scrollTo(0,0)});
-document.getElementById('again').addEventListener('click',e=>{e.preventDefault();if(mail)location.href=mail});
+document.getElementById('again').addEventListener('click',e=>{e.preventDefault();if(link)location.href=link});
+document.getElementById('photos').addEventListener('click',e=>{e.preventDefault();if(photoMail)location.href=photoMail});
 </script>
 </body>
 </html>

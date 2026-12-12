@@ -218,7 +218,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 <section class="view" id="v-home">
   <div class="alert" id="countdown"></div>
   <div class="tiles">
-    <a class="tile" href="sms:+61458551116"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Sick today?</b><span>Text us before your start time</span></a>
+    <a class="tile" href="sms:+61458551116"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Sick or safety?</b><span>Text the Sick and safety line</span></a>
     <a class="tile" href="#hr" data-go="leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Request leave</b><span>At least 2 weeks' notice</span></a>
     <a class="tile" href="#safety" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Report it</b><span>Hazard, incident or near miss</span></a>
     <a class="tile" href="#library" data-go="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><b>Quick guides</b><span>Step-by-step cards for the job</span></a>
@@ -245,10 +245,11 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
       <div class="rp">
         <div class="rpb"><h4>Incident or near miss</h4><p class="note">Someone hurt, something damaged, or it nearly happened. Jot it down while it's fresh. The full Incident Report Form is done with Shan within 24 hours.</p>
           <div class="row"><a class="btn" href="report.html?t=incident">Report an incident</a></div>
+          <p class="note" style="margin-top:8px">Sends as a text to the Sick and safety line (0458 551 116). You can add photos.</p>
           <p class="note" style="margin-top:8px">Paper form: <a href="docs/Incident-Report-Form-Electrical.pdf" target="_blank" rel="noopener">Electrical</a> · <a href="docs/Incident-Report-Form-Security-and-Fire.pdf" target="_blank" rel="noopener">Security &amp; Fire</a></p></div>
         <div class="rpb"><h4>Hazard</h4><p class="note">Something that could hurt someone: a damaged lead, a trip hazard, an unsafe ladder, a missing guard.</p>
           <div class="row"><a class="btn" href="report.html?t=hazard">Report a hazard</a></div>
-          <p class="note" style="margin-top:8px">About a minute. You can add photos. <a href="docs/Hazard-Report-Form.pdf" target="_blank" rel="noopener">Paper form (PDF)</a></p></div>
+          <p class="note" style="margin-top:8px">About a minute. Sends as a text to the Sick and safety line. You can add photos. <a href="docs/Hazard-Report-Form.pdf" target="_blank" rel="noopener">Paper form (PDF)</a></p></div>
       </div></div>
     <div class="card span2" id="tbx"><h3 class="i-people">Toolbox talks</h3><div id="nextTalk"></div>
       <p>From January, three ways we keep safety front of mind:</p>
@@ -268,7 +269,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
   <div class="grid2">
     <p class="grp">Leave</p>
     <div class="card accent" id="sick"><h3 class="i-sms">Sick or carer's leave</h3>
-      <p>Text before your start time. Don't call individual managers.</p>
+      <p>Text the <strong>Sick and safety line</strong> before your start time. Don't call individual managers.</p>
       <p class="big">0458 551 116</p>
       <p class="note">Example: "Tom - sick leave - 1 day"</p>
       <div class="row"><a class="btn" href="sms:+61458551116">Send a text</a><button class="btn ghost" data-copy="0458 551 116">Copy number</button></div>
@@ -363,7 +364,7 @@ const GUIDES=[['testing','Testing in the right order',8,'Every job. Every time.'
 // Talks on your phone: [module id, title, length]
 const PTALKS=[['heat','Working safely in the heat','About 5 minutes','guides/heat/cover.svg'],['eyes','Eye protection and dusty conditions','About 2 minutes',''],['isolation','Isolation: lock, tag, test before touch','Slides, about 10 minutes','talks/isolation-1.jpg'],['fitness','Fitness for work','Video, about 8 minutes','talks/fitness-for-work.jpg'],['heights','Working at heights','Video, about 11 minutes','talks/working-at-heights.jpg']];
 // Contacts: [name, shown number, dial or "mailto", note]
-const CONTACTS=[['Sick or carer’s leave','0458 551 116','+61458551116','Text before your start time'],['Shan, HR & WHS Manager','0480 322 801','+61480322801','Call or text, in confidence'],['HR email','hr@mbelectrical.net.au','mailto','Certificates and HR questions'],['Office (MBElectrical and Security & Fire)','08 8088 7933','+61880887933','1 South Road, Broken Hill'],['Emergency','000','000','Police, fire, ambulance'],['MATES in Construction','1300 642 111','1300642111','24/7 support, free and confidential'],['Fair Work Ombudsman','13 13 94','131394','Your workplace rights']];
+const CONTACTS=[['Sick and safety line','0458 551 116','+61458551116','Sick or carer’s leave (text before your start time), hazards and incidents'],['Shan, HR & WHS Manager','0480 322 801','+61480322801','Call or text, in confidence'],['HR email','hr@mbelectrical.net.au','mailto','Certificates and HR questions'],['Office (MBElectrical and Security & Fire)','08 8088 7933','+61880887933','1 South Road, Broken Hill'],['Emergency','000','000','Police, fire, ambulance'],['MATES in Construction','1300 642 111','1300642111','24/7 support, free and confidential'],['Fair Work Ombudsman','13 13 94','131394','Your workplace rights']];
 // ===== End of content =====
 
 const VIEWS=['home','safety','hr','library','contacts'];
@@ -401,7 +402,7 @@ function render(){
   $('clist').innerHTML=CONTACTS.map(c=>`<div class="contact"><span class="ci ${c[2]==='000'?'r':''}">${c[2]==='mailto'?MAIL:PHONE}</span><div><strong>${esc(c[0])}</strong><small>${esc(c[3])}</small></div><div class="row"><span class="num">${esc(c[1])}</span>${c[2]==='mailto'?`<a class="btn" href="mailto:${esc(c[1])}">Email</a>`:/^Sick/.test(c[0])?`<a class="btn" href="sms:${esc(c[2])}">Text</a>`:`<a class="btn ${c[2]==='000'?'red':''}" href="tel:${esc(c[2])}">Call</a>`}</div></div>`).join('');
 }
 // ===== Search: [label, extra words, page, section id] =====
-const IDX=[['Sick or carer\'s leave','sick crook unwell carer text sms 0458 medical certificate','hr','sick'],['Request leave','annual holiday holidays leave form time off rdo','hr','leave'],['What leave you get','entitlements annual personal compassionate parental long service jury nes','hr','ent'],['Family and domestic violence leave','fdv domestic violence','hr','leave'],['Your pay','pay payslip wages myob thursday','hr','pay'],['Super and bank details','super superannuation bank account fund','hr','super'],['Your Award and contract','award ma000025 clerks contract hours overtime lunch apprentice rate','hr','award'],['Keep us up to date','licence ticket card white card first aid cpr lvr address phone emergency contact name','hr','update'],['Need to talk','mental health support counselling mates lifeline beyond blue tiacs stress','hr','talk'],['Bullying or harassment','bullying harassment grievance complaint','hr','talk'],['Emergency','000 ambulance fire police','safety','emergency'],['Report an incident or hazard','report hazard incident near miss accident injury unsafe email photo','safety','report'],['Someone hurt at work','injury injured hurt first aid doctor workers compensation certificate of capacity hospital','safety','injured'],['Toolbox talks','toolbox talk module heat eyes isolation fitness heights video','safety','tbx'],['HammerTech','hammertech induction app site sign in','safety','hammertech'],['3CX','3cx phone chat app','contacts','clist'],['Have your say','idea feedback suggestion','contacts','clist']];
+const IDX=[['Sick and safety line','sick crook unwell carer text sms 0458 medical certificate safety line','hr','sick'],['Request leave','annual holiday holidays leave form time off rdo','hr','leave'],['What leave you get','entitlements annual personal compassionate parental long service jury nes','hr','ent'],['Family and domestic violence leave','fdv domestic violence','hr','leave'],['Your pay','pay payslip wages myob thursday','hr','pay'],['Super and bank details','super superannuation bank account fund','hr','super'],['Your Award and contract','award ma000025 clerks contract hours overtime lunch apprentice rate','hr','award'],['Keep us up to date','licence ticket card white card first aid cpr lvr address phone emergency contact name','hr','update'],['Need to talk','mental health support counselling mates lifeline beyond blue tiacs stress','hr','talk'],['Bullying or harassment','bullying harassment grievance complaint','hr','talk'],['Emergency','000 ambulance fire police','safety','emergency'],['Report an incident or hazard','report hazard incident near miss accident injury unsafe email photo text sms 0458 safety line','safety','report'],['Someone hurt at work','injury injured hurt first aid doctor workers compensation certificate of capacity hospital','safety','injured'],['Toolbox talks','toolbox talk module heat eyes isolation fitness heights video','safety','tbx'],['HammerTech','hammertech induction app site sign in','safety','hammertech'],['3CX','3cx phone chat app','contacts','clist'],['Have your say','idea feedback suggestion','contacts','clist']];
 function searchAll(q){
   const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return[];
   const hit=s=>w.every(x=>s.toLowerCase().includes(x));const out=[];
