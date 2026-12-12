@@ -49,6 +49,7 @@ a.lnk{display:block;text-decoration:none;color:var(--ink);border-left:6px solid 
 <main>
 <section id="menu" hidden>
   <div class="card"><h3>Examples (no QR code)</h3><p class="note">How staff would get to each one from the Staff Hub. Tap to try. Nothing is saved.</p></div>
+  <a class="card lnk" href="?demo=qr"><b>Supervisor: show a sign-on QR</b><span>Pick the talk or SWMS and the hub draws the QR for the crew to scan</span></a>
   <a class="card lnk" href="?demo=module"><b>Weekly 2-minute module</b><span>Read 3 quick points, then tap "I've done this"</span></a>
   <a class="card lnk" href="?demo=policy"><b>Policy or safety alert</b><span>Read it, then tap "I've read and understood"</span></a>
   <a class="card lnk" href="?demo=swms"><b>SWMS that must be signed</b><span>Comes as an Adobe Sign request to your phone</span></a>
@@ -83,6 +84,7 @@ a.lnk{display:block;text-decoration:none;color:var(--ink);border-left:6px solid 
     <p class="note">One row per person, time-stamped. Filter by talk to see who's signed and who hasn't.</p></div>
 </section>
 </main>
+<script src="qrcode.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search),demo=Q.get('demo');let p=Q.get('item');
@@ -90,11 +92,21 @@ const back='<a class="back" href="?demo=menu">‹ All examples</a>';
 const DEMO={
  module:{item:'TEST – Safety module: Locks and tags',ok:'I did this module',html:`${back}<div class="card"><p class="kick">This week's 2-minute module</p><h3>Locks and tags</h3><div class="pt"><i>1</i><div>A danger tag means someone could get hurt. <b>Never remove someone else's lock or tag.</b></div></div><div class="pt"><i>2</i><div>Isolate, lock, tag, then <b>test before you touch</b>. Every time.</div></div><div class="pt"><i>3</i><div>Not sure? Stop and ask your supervisor.</div></div><p class="note">Anything to raise about this? Tell Shan or your supervisor.</p><button class="go" id="doneBtn">I've done this</button></div>`},
  policy:{item:'TEST – Policy: Alcohol and Other Drugs',ok:'I have read and understood this',html:`${back}<div class="card"><p class="kick">Policy update</p><h3>Alcohol and Other Drugs</h3><p>Sample text. Come to work fit for work. Testing can happen at any time under the policy. If you're taking medication that could affect your work, tell Shan in confidence.</p><p class="note">The full policy would open here from the Staff Library.</p><button class="go" id="doneBtn">I've read and understood</button></div>`},
- swms:{html:`${back}<div class="card"><p class="kick">Must be signed</p><h3>SWMS: signing on your phone</h3><p>For a SWMS, contract or anything that needs a real signature, a tick isn't enough. You'd get an <b>Adobe Sign email or text</b> on your phone:</p><div class="pt"><i>1</i><div>Open the Adobe Sign email from MBE.</div></div><div class="pt"><i>2</i><div>Read the SWMS. Your supervisor goes through it with you on site.</div></div><div class="pt"><i>3</i><div>Tap <b>Click to sign</b>, sign with your finger, tap <b>Done</b>.</div></div><p class="note">The signed copy files itself. No paper. On sites where the builder uses their own system, like HammerTech, you sign there instead.</p></div>`}};
+ swms:{html:`${back}<div class="card"><p class="kick">Must be signed</p><h3>SWMS: signing on your phone</h3><p>For a SWMS, contract or anything that needs a real signature, a tick isn't enough. You'd get an <b>Adobe Sign email or text</b> on your phone:</p><div class="pt"><i>1</i><div>Open the Adobe Sign email from MBE.</div></div><div class="pt"><i>2</i><div>Read the SWMS. Your supervisor goes through it with you on site.</div></div><div class="pt"><i>3</i><div>Tap <b>Click to sign</b>, sign with your finger, tap <b>Done</b>.</div></div><p class="note">The signed copy files itself. No paper. On sites where the builder uses their own system, like HammerTech, you sign there instead.</p></div>`},
+ qr:{html:`${back}<div class="card"><p class="kick">For supervisors</p><h3>Show a sign-on QR</h3><p class="note">Fill this in at the start of the talk. The crew scan your screen and sign on. Nothing is saved.</p>
+  <label class="q" for="qtype">What is it?</label><select id="qtype"><option>Toolbox talk</option><option>SWMS sign-on</option><option>Site induction</option><option>Training</option></select>
+  <label class="q" for="qtopic" style="margin-top:12px">Topic, SWMS or job</label><input type="text" id="qtopic" placeholder="e.g. Heat and hydration, or SWMS 001 Electrical Work">
+  <label class="q" for="qsite" style="margin-top:12px">Site (optional)</label><input type="text" id="qsite" placeholder="e.g. Simpro job no. or site name">
+  <label class="q" for="qdate" style="margin-top:12px">Date</label><input type="date" id="qdate" style="width:100%;font:17px Lato;padding:12px;border:1px solid #C4CDE3;border-radius:12px;min-height:50px">
+  <div class="err" id="e-q">Please add the topic.</div>
+  <button class="go" id="qgo" style="margin-top:16px">Show QR</button></div>
+  <div class="card" id="qout" hidden style="text-align:center"><p class="kick">Scan to sign on</p><h3 id="qlabel"></h3><div id="qimg" style="margin:10px auto;max-width:320px"></div><p class="note">Point your phone camera at the code. Takes 30 seconds.</p><a class="ghost" id="qtest" href="#" style="text-decoration:none">Open the sign-on (test)</a></div>`}};
 const menuOn=demo==='menu'||(!demo&&!p);
 if(menuOn){$('menu').hidden=false;$('f').hidden=true}
 else if(DEMO[demo]){const d=DEMO[demo];$('intro').innerHTML=d.html;$('intro').hidden=false;$('f').hidden=true;
+  if(demo==='qr'){const t=new Date();$('qdate').value=t.toISOString().slice(0,10);$('qgo').addEventListener('click',()=>{const topic=$('qtopic').value.trim();$('e-q').style.display=topic?'none':'block';if(!topic)return;const [y,m,dd]=$('qdate').value.split('-');const site=$('qsite').value.trim();const item=`${$('qtype').value} – ${topic}${site?' – '+site:''} – ${dd}/${m}/${y}`;const url=location.origin+location.pathname+'?item='+encodeURIComponent(item);const q=qrcode(0,'M');q.addData(url);q.make();$('qimg').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});$('qimg').querySelector('svg').style.cssText='width:100%;height:auto';$('qlabel').textContent=item;$('qtest').href=url;$('qout').hidden=false;$('qout').scrollIntoView({behavior:'smooth'})})}
   if(d.item){p=d.item;$('oklbl').textContent=d.ok;$('doneBtn').addEventListener('click',()=>{$('intro').hidden=true;$('f').hidden=false;scrollTo(0,0)})}}
+if(p&&![...$('item').options].some(o=>o.text===p)){const o=document.createElement('option');o.text=p;$('item').add(o)}
 if(p){[...$('item').options].forEach(o=>{if(o.text===p)o.selected=true});if($('item').value){$('item').classList.add('pre');$('prenote').hidden=false}}
 const SAMPLE=[['15/12/2026 7.02am','TEST – Toolbox 15 Dec 2026','Sample Worker A','MBElectrical'],['15/12/2026 7.03am','TEST – Toolbox 15 Dec 2026','Sample Worker B','MBElectrical'],['15/12/2026 7.03am','TEST – Toolbox 15 Dec 2026','Sample Worker C','MBE Security & Fire'],['15/12/2026 7.05am','TEST – Toolbox 15 Dec 2026','Sample Apprentice D','MBElectrical']];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
