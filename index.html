@@ -220,6 +220,11 @@ body:not([data-v=home]) .lgs img:first-child{max-width:180px}body:not([data-v=ho
  body:not([data-v=home]) .lgs img:first-child{height:38px;max-width:none;width:auto}body:not([data-v=home]) .lgs img:last-child{height:46px;max-width:none;width:auto}
  .lgs::before{order:1}}
 @media(min-width:760px){.hero h1{font-size:48px}}
+.rp{display:grid;gap:12px;margin-top:12px}
+.rpb{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.rpb h4{font:700 19px Lora,serif;color:var(--navy);margin:0 0 4px}
+.hot{background:#FDECEA;border-left:5px solid var(--red);border-radius:10px;padding:10px 12px;margin:10px 0 0;color:#5A1410}
+@media(min-width:760px){.rp{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -256,9 +261,20 @@ body:not([data-v=home]) .lgs img:first-child{max-width:180px}body:not([data-v=ho
   <div class="grid2">
     <div class="card sos-card" id="emergency"><h3 class="i-sos">Emergency</h3><div class="row" style="margin:4px 0 8px"><p class="big">000</p><a class="btn red" href="tel:000">Call 000</a></div>
       <ol><li>Make the area safe, if you can do it safely.</li><li>Get your supervisor and a first aider.</li><li>Stay with the injured person. Don't move them unless they're in danger.</li><li>Leave the scene as it is.</li></ol></div>
-    <div class="card accent" id="report"><h3 class="i-warn">Report it</h3>
-      <ul><li><strong>Hazard:</strong> make it safe if you can, and tell your supervisor straight away.</li><li><strong>Incident or near miss:</strong> tell your supervisor, then contact Shan (HR &amp; WHS) within 24 hours. You'll fill out the incident report together.</li><li><strong>Serious injury, electric shock or dangerous incident:</strong> you or your supervisor ring Shan straight away. Shan has to report these to SafeWork. Leave the scene as it is.</li></ul>
-      <div class="row"><a class="btn" href="tel:+61480322801">Call Shan 0480 322 801</a><a class="btn ghost" href="tel:+61880887933">Call the office</a></div></div>
+    <div class="card accent span2" id="report"><h3 class="i-warn">Report it</h3>
+      <p>Hazard, incident or near miss? Report it the same day. Make it safe first, if you can do it safely, and tell your supervisor.</p>
+      <div class="rp">
+        <div class="rpb"><h4>Report a hazard</h4><p class="note">Something that could hurt someone: a damaged lead, a trip hazard, an unsafe ladder, a missing guard.</p>
+          <div class="row"><a class="btn" href="mailto:hr@mbelectrical.net.au?subject=Hazard%20report&amp;body=Where%20%28site%20and%20exact%20spot%29%3A%0A%0AWhat%27s%20the%20hazard%3A%0A%0AWhat%20I%20did%20to%20make%20it%20safe%3A%0A%0ASupervisor%20told%3F%20%28Yes%20/%20No%29%3A%0A%0AMy%20name%20and%20phone%3A%0A%0AAttach%20photos%20if%20you%20can.%0A">Email a hazard report</a><a class="btn ghost" href="docs/Hazard-Report-Form.pdf" target="_blank" rel="noopener">Hazard form (PDF)</a></div>
+          <p class="note" style="margin-top:8px">The email opens ready to fill in. Add photos and send.</p></div>
+        <div class="rpb"><h4>Report an incident or near miss</h4><p class="note">Someone hurt, something damaged, or it nearly happened.</p>
+          <p class="hot"><b>Serious injury, electric shock or dangerous incident?</b> You or your supervisor ring Shan straight away. Shan has to report these to SafeWork. Leave the scene as it is.</p>
+          <div class="row"><a class="btn red" href="tel:+61480322801">Call Shan now · 0480 322 801</a></div>
+          <p style="margin-top:12px">Not serious? Tell Shan within 24 hours. You'll fill out the incident report together.</p>
+          <div class="row"><a class="btn" href="mailto:hr@mbelectrical.net.au?subject=Incident%20report&amp;body=What%20happened%3A%0A%0AWhen%20%28date%20and%20time%29%3A%0A%0AWhere%20%28site%20and%20exact%20spot%29%3A%0A%0AAnyone%20hurt%3F%20Who%20and%20how%3A%0A%0ANear%20miss%3F%20%28Yes%20/%20No%29%3A%0A%0ASupervisor%20told%3F%20%28Yes%20/%20No%29%3A%0A%0AMy%20name%20and%20phone%3A%0A%0AAttach%20photos%20if%20you%20can.%0A">Email an incident report</a><a class="btn ghost" href="tel:+61480322801">Call Shan</a></div>
+          <p class="note" style="margin-top:8px">Incident report form: <a href="docs/Incident-Report-Form-Electrical.pdf" target="_blank" rel="noopener">Electrical</a> · <a href="docs/Incident-Report-Form-Security-and-Fire.pdf" target="_blank" rel="noopener">Security &amp; Fire</a></p></div>
+      </div>
+      <div class="row"><a class="btn ghost" href="tel:+61880887933">Call the office · 08 8088 7933</a></div></div>
     <div class="card" id="injured"><h3 class="i-aid">Injured at work</h3>
       <ol><li>Get first aid straight away. Serious? Call 000.</li><li>Tell your supervisor. You or your supervisor then ring Shan (HR &amp; WHS) straight away.</li><li>Go to the hospital Emergency Department. Shan will go with you or meet you there.</li><li>Ask the doctor for a <strong>Certificate of Capacity</strong> for workers compensation, and give it to Shan.</li><li>Fill out the incident report with Shan within 24 hours.</li></ol>
       <div class="row"><a class="btn" href="tel:+61480322801">Call Shan</a></div></div>
@@ -413,7 +429,7 @@ function render(){
   $('clist').innerHTML=CONTACTS.map(c=>`<div class="contact"><span class="ci ${c[2]==='000'?'r':''}">${c[2]==='mailto'?MAIL:PHONE}</span><div><strong>${esc(c[0])}</strong><small>${esc(c[3])}</small></div><div class="row"><span class="num">${esc(c[1])}</span>${c[2]==='mailto'?`<a class="btn" href="mailto:${esc(c[1])}">Email</a>`:/^Sick/.test(c[0])?`<a class="btn" href="sms:${esc(c[2])}">Text</a>`:`<a class="btn ${c[2]==='000'?'red':''}" href="tel:${esc(c[2])}">Call</a>`}</div></div>`).join('');
 }
 // ===== Search: [label, extra words, page, section id] =====
-const IDX=[['Sick or carer\'s leave','sick crook unwell carer text sms 0458 medical certificate','hr','sick'],['Request leave','annual holiday holidays leave form time off rdo','hr','leave'],['What leave you get','entitlements annual personal compassionate parental long service jury nes','hr','ent'],['Family and domestic violence leave','fdv domestic violence','hr','leave'],['Your pay','pay payslip wages myob thursday','hr','pay'],['Super and bank details','super superannuation bank account fund','hr','super'],['Your Award and contract','award ma000025 clerks contract hours overtime lunch apprentice rate','hr','award'],['Keep us up to date','licence ticket card white card first aid cpr lvr address phone emergency contact name','hr','update'],['Need to talk','mental health support counselling mates lifeline beyond blue tiacs stress','hr','talk'],['Bullying or harassment','bullying harassment grievance complaint','hr','talk'],['Emergency','000 ambulance fire police','safety','emergency'],['Report it','report hazard incident near miss','safety','report'],['Injured at work','injury injured hurt workers compensation certificate of capacity hospital','safety','injured'],['Toolbox talks','toolbox talk module heat eyes isolation fitness heights video','safety','tbx'],['HammerTech','hammertech induction app site sign in','safety','hammertech'],['3CX','3cx phone chat app','contacts','clist'],['Have your say','idea feedback suggestion','contacts','clist']];
+const IDX=[['Sick or carer\'s leave','sick crook unwell carer text sms 0458 medical certificate','hr','sick'],['Request leave','annual holiday holidays leave form time off rdo','hr','leave'],['What leave you get','entitlements annual personal compassionate parental long service jury nes','hr','ent'],['Family and domestic violence leave','fdv domestic violence','hr','leave'],['Your pay','pay payslip wages myob thursday','hr','pay'],['Super and bank details','super superannuation bank account fund','hr','super'],['Your Award and contract','award ma000025 clerks contract hours overtime lunch apprentice rate','hr','award'],['Keep us up to date','licence ticket card white card first aid cpr lvr address phone emergency contact name','hr','update'],['Need to talk','mental health support counselling mates lifeline beyond blue tiacs stress','hr','talk'],['Bullying or harassment','bullying harassment grievance complaint','hr','talk'],['Emergency','000 ambulance fire police','safety','emergency'],['Report a hazard or incident','report hazard incident near miss accident injury unsafe email photo','safety','report'],['Injured at work','injury injured hurt workers compensation certificate of capacity hospital','safety','injured'],['Toolbox talks','toolbox talk module heat eyes isolation fitness heights video','safety','tbx'],['HammerTech','hammertech induction app site sign in','safety','hammertech'],['3CX','3cx phone chat app','contacts','clist'],['Have your say','idea feedback suggestion','contacts','clist']];
 function searchAll(q){
   const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return[];
   const hit=s=>w.every(x=>s.toLowerCase().includes(x));const out=[];
