@@ -38,7 +38,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .btn.or{background:var(--or);color:var(--navy2)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .btn+.btn{margin-top:10px}
 .err{color:var(--red);font-weight:700;margin:10px 0 0;display:none}
-.shock{display:none;margin-top:10px}
+.shock,.inj{display:none;margin-top:10px}
 .done{display:none;text-align:center}.done h2{font:700 26px Lora,serif;color:var(--navy);margin:6px 0}
 .done ol{text-align:left;margin:12px 0 16px;padding-left:22px}.done li{margin:0 0 6px}
 .big{font-size:44px;line-height:1}
@@ -113,7 +113,7 @@ for(const q of F.qs){
  else if(q.type==='chips'||q.type==='multi')inner=`<div class="chips" data-q="${q.id}" data-m="${q.type==='multi'?1:0}">${q.o.map(o=>`<button type="button" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`;
  if(q.type==='tick')h+=`<div class="q" id="q-${q.id}"><label class="tick"><input id="i-${q.id}" type="checkbox"><span class="req">${esc(q.t)}</span></label></div>`;
  else h+=`<div class="q" id="q-${q.id}"${q.show?' hidden':''}>${q.type==='text'||q.type==='tel'||q.type==='area'?`<label for="i-${q.id}">${T}</label>`:L}${inner}</div>`;
- if(q.id==='kind'&&t==='incident')h+='<div class="hot shock" id="shock"><b>Any electric shock: ring Shan now</b>Even a tingle. Don\'t wait for the form.<br><br><a class="btn red" href="tel:+61480322801">Call Shan · 0480 322 801</a></div>';
+ if(q.id==='kind'&&t==='incident')h+='<div class="tip inj" id="inj"><b>Someone hurt?</b><ol style="margin:6px 0 0;padding-left:20px"><li>First aid straight away. Need more? See a doctor or medical centre, or the hospital Emergency Department if it\'s serious.</li><li>Tell your supervisor. Your supervisor rings Shan, and Shan will come to you.</li><li>Ask the doctor for a <b>Certificate of Capacity</b> and give it to Shan.</li></ol></div><div class="hot shock" id="shock"><b>Any electric shock: ring Shan now</b>Even a tingle. Don\'t wait for the form.<br><br><a class="btn red" href="tel:+61480322801">Call Shan · 0480 322 801</a></div>';
 }
 h+=`</div><div class="card"><button class="btn or" type="submit">Send to Shan</button><p class="err" id="err">Please fill in the boxes marked in red.</p><p class="hint" style="margin:10px 0 0;color:var(--mute);font-size:14px">This opens an email to Shan with your answers, ready to send. You can add photos before you send it.</p></div>`;
 const f=document.getElementById('f');f.innerHTML=h;
@@ -122,6 +122,7 @@ f.addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b)r
  const sel=[...g.querySelectorAll('[aria-pressed=true]')].map(x=>x.textContent);V[g.dataset.q]=sel;g.parentNode.classList.remove('bad');
  for(const q of F.qs)if(q.show){const on=(V[q.show[0]]||[]).includes(q.show[1]);document.getElementById('q-'+q.id).hidden=!on}
  const sh=document.getElementById('shock');if(sh&&g.dataset.q==='kind')sh.style.display=sel.some(s=>s.startsWith('Electric shock'))?'block':'none';
+ const ij=document.getElementById('inj');if(ij&&(g.dataset.q==='kind'||g.dataset.q==='hurt')){const k=V.kind||[],hu=V.hurt||[];ij.style.display=(k.includes('Someone hurt or unwell')||hu.includes('Yes'))?'block':'none'}
 });
 f.addEventListener('input',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('bad')});
 function val(q){if(q.type==='chips'||q.type==='multi')return (V[q.id]||[]).join(', ');if(q.type==='when'){const d=document.getElementById('i-date').value,tm=document.getElementById('i-time').value;if(!d)return '';const [y,mo,da]=d.split('-');return da+'/'+mo+'/'+y+(tm?' at '+tm:'')}
