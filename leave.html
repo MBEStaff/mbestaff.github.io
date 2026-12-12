@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff Hub: Request leave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5FC;--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--mute:#5A6472}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);font:17px/1.5 Lato,system-ui,sans-serif;display:flex;flex-direction:column}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px 18px 14px;border-bottom:4px solid var(--or)}
+.top a{color:#CADCFC;text-decoration:none;font-weight:700;font-size:15px}
+.top h1{font:700 24px/1.2 Lora,Georgia,serif;margin:6px 0 0}.top p{margin:2px 0 0;color:#CADCFC;font-size:15px}
+.frame{flex:1;display:flex;min-height:0}
+iframe{flex:1;width:100%;border:0;background:#fff;min-height:calc(100vh - 150px)}
+.alt{text-align:center;font-size:14px;color:var(--mute);padding:8px 12px;background:#fff;border-top:1px solid #DDE4F3}
+.alt a{color:var(--navy);font-weight:700}
+.none{padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html#hr">‹ Staff Hub</a><h1 id="h">Request leave</h1><p>About 2 minutes. No sign-in needed.</p></header>
+<div class="frame" id="frame"></div>
+<div class="alt" id="alt" hidden>Form not showing? <a id="open" href="#" target="_blank" rel="noopener">Open it full screen</a></div>
+<script>
+// Leave forms (Microsoft Forms, "Anyone can respond"). Keep in step with LEAVE in index.html.
+const LEAVE={mbe:{name:'MBElectrical',url:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQzhERlQ5Mlo1VVY3RkNLWUQzQVhRTkkwMy4u'},sf:{name:'Security & Fire',url:''}};
+const b=new URLSearchParams(location.search).get('b')||'mbe',L=LEAVE[b]||LEAVE.mbe;
+document.getElementById('h').textContent='Request leave: '+L.name;
+if(!L.url){document.getElementById('frame').innerHTML='<p class="none">This form is coming soon.</p>'}
+else{const f=document.createElement('iframe');f.src=L.url+'&embed=true';f.title='Leave request form';f.setAttribute('allowfullscreen','');document.getElementById('frame').appendChild(f);
+ const o=document.getElementById('open');o.href=L.url;document.getElementById('alt').hidden=false}
+</script>
+</body>
+</html>

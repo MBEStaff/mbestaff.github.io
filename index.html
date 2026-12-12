@@ -372,7 +372,7 @@ function render(){
   $('upd').textContent=fmt(pd(UPDATED),{day:'numeric',month:'short',year:'numeric'});
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let hid=false;try{hid=localStorage.getItem('a2hs')==='1'}catch(e){}
   if(!standalone&&!hid){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('a2hsHow').innerHTML=ios?'In Safari, tap <b>Share</b> then <b>Add to Home Screen</b>. It opens like an app.':'Tap the <b>&#8942;</b> menu then <b>Add to Home screen</b>. It opens like an app.';$('a2hs').hidden=false}
-  document.querySelectorAll('[data-leave]').forEach(a=>{const u=LEAVE[a.dataset.leave];if(u){a.href=u}else{a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('aria-disabled','true');a.textContent+=' (coming soon)'}});
+  document.querySelectorAll('[data-leave]').forEach(a=>{const u=LEAVE[a.dataset.leave];if(u){a.href='leave.html?b='+a.dataset.leave;a.removeAttribute('target')}else{a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('aria-disabled','true');a.textContent+=' (coming soon)'}});
   const cd=$('countdown');
   if(BANNER.countdown){const days=Math.round((pd(BANNER.countdown)-today)/864e5);
     if(days>0){cd.innerHTML=`<b><span class="n" data-to="${days}">0</span>${days===1?'day':'days'}</b><span>${esc(BANNER.text)}</span>`;const n=cd.querySelector('.n');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){n.textContent=days}else{let i=0;const st=Math.max(1,Math.ceil(days/18));const t=setInterval(()=>{i=Math.min(days,i+st);n.textContent=i;if(i>=days)clearInterval(t)},40)}}
