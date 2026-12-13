@@ -83,6 +83,7 @@ const Q=[
  {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
  {id:'type',t:'Sick or carer\'s leave?',type:'chips',o:['Sick leave','Carer\'s leave'],req:1,k:'Leave'},
  {id:'days',t:'How long?',type:'chips',o:['1 day','More than one day','Unsure'],req:1,k:'How long'},
+ {id:'ndays',t:'How many days?',type:'chips',o:['2 days','3 days','4 days','5 or more days'],req:1,show:['days','More than one day'],k:'Number of days'},
  {id:'cert',t:'Medical certificate?',type:'chips',o:['Yes','No','To be provided'],req:1,k:'Medical certificate'}
 ];
 const S=Flow(document.getElementById('fS'),Q),$=i=>document.getElementById(i);let link='';
