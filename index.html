@@ -136,9 +136,13 @@ details.acc>.accb{padding:16px}
 .a2hs{position:relative;background:#fff;border:2px dashed var(--or);border-radius:16px;padding:14px 48px 14px 16px;margin-top:14px}
 .a2hs p{margin:4px 0;font-size:16px}.a2hs .x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:26px;cursor:pointer}
 /* tab bar */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--navy2);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav.tabs a{color:#fff;text-decoration:none;text-align:center;font:700 13.5px Lato,sans-serif;padding:9px 0 10px;min-height:64px;display:flex;flex-direction:column;align-items:center;gap:3px;-webkit-font-smoothing:antialiased}
-nav.tabs a svg{width:30px;height:30px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--navy2);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs a{color:#fff;text-decoration:none;text-align:center;font:700 12px Lato,sans-serif;padding:9px 0 10px;min-height:64px;display:flex;flex-direction:column;align-items:center;gap:3px;-webkit-font-smoothing:antialiased}
+nav.tabs a svg{width:28px;height:28px}
+.tbi{position:relative;display:inline-block;line-height:0}.cnt{position:absolute;top:-4px;right:-10px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--or);color:var(--navy2);font:900 12px/19px Lato,sans-serif;text-align:center}
+.it{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0 0;background:#fff}.it .ith{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.it b{font:700 17px/1.25 Lora,serif;color:var(--navy)}.it small{display:block;color:var(--mute);font-size:14px;margin:3px 0 10px}.it p{margin:0 0 10px}.it .btn{margin:0}
+.bd{flex:none;font:900 12px Lato,sans-serif;padding:3px 9px;border-radius:999px}.bd.new{background:var(--or);color:var(--navy2)}.bd.done{background:#E3F3E6;color:#1B6B2F}.it.isdone{opacity:.75}
+.ms .empty{color:#1B6B2F;font-weight:700;margin:6px 0 0}
 nav.tabs a[aria-current=page]{color:var(--or);box-shadow:inset 0 4px 0 var(--or)}
 footer{text-align:center;font-size:14px;color:var(--mute);padding:8px 16px 18px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--navy2);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
@@ -180,6 +184,8 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 .i-sos::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M12 7v10M7 12h10%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M12 7v10M7 12h10%22/%3E%3C/svg%3E")}
 .i-warn::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M12 3 2 20h20z%22/%3E%3Cpath d=%22M12 10v4M12 17v.5%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M12 3 2 20h20z%22/%3E%3Cpath d=%22M12 10v4M12 17v.5%22/%3E%3C/svg%3E")}
 .i-aid::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x=%223%22 y=%227%22 width=%2218%22 height=%2213%22 rx=%222%22/%3E%3Cpath d=%22M9 7V4h6v3M12 10v7M8.5 13.5h7%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x=%223%22 y=%227%22 width=%2218%22 height=%2213%22 rx=%222%22/%3E%3Cpath d=%22M9 7V4h6v3M12 10v7M8.5 13.5h7%22/%3E%3C/svg%3E")}
+.i-check::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x=%224%22 y=%223%22 width=%2216%22 height=%2218%22 rx=%222%22/%3E%3Cpath d=%22m8 12 3 3 5-6%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x=%224%22 y=%223%22 width=%2216%22 height=%2218%22 rx=%222%22/%3E%3Cpath d=%22m8 12 3 3 5-6%22/%3E%3C/svg%3E")}
+.i-play::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22m10 8 6 4-6 4z%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22m10 8 6 4-6 4z%22/%3E%3C/svg%3E")}
 .i-people::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.5%22/%3E%3Cpath d=%22M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.5%22/%3E%3Cpath d=%22M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5%22/%3E%3C/svg%3E")}
 .i-hat::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M4 15a8 8 0 0 1 16 0zM2 15h20v3H2zM10 7V5h4v2%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M4 15a8 8 0 0 1 16 0zM2 15h20v3H2zM10 7V5h4v2%22/%3E%3C/svg%3E")}
 .i-sms::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M4 5h16v11H9l-5 4z%22/%3E%3Cpath d=%22M8 10h8%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M4 5h16v11H9l-5 4z%22/%3E%3Cpath d=%22M8 10h8%22/%3E%3C/svg%3E")}
@@ -253,12 +259,9 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
           <div class="row"><a class="btn" href="report.html?t=hazard">Report a hazard</a></div>
           <p class="note" style="margin-top:8px">About a minute. Goes straight to Shan and the managers. You can add photos. <a href="docs/Hazard-Report-Form.pdf" target="_blank" rel="noopener">Paper form (PDF)</a></p></div>
       </div></div>
-    <div class="card span2" id="tbx"><h3 class="i-people">Toolbox talks</h3><div id="nextTalk"></div>
-      <p>From January, three ways we keep safety front of mind:</p>
-      <ol><li><strong>Monthly all-staff toolbox talk.</strong> Face to face, and your chance to raise anything.</li><li><strong>Site toolbox talks.</strong> Run by your supervisor or the principal contractor, about your site.</li><li><strong>Weekly 2-minute safety module</strong> on your phone.</li></ol>
-      <div class="row" style="margin:12px 0 0"><a class="btn" href="signon.html?ack=talk&item=Toolbox%20talk%20(face%20to%20face)">Sign on to today's toolbox talk</a></div>
-      <h4 style="margin:16px 0 4px">Talks on your phone</h4>
-      <div class="tgrid" id="talklist"></div>
+    <div class="card span2" id="tbx"><h3 class="i-people">Toolbox talks and 2-minute safety</h3>
+      <p>Sign in to toolbox talks, do your 2-minute safety modules, and read safety alerts and policy updates in <strong>My safety</strong>.</p>
+      <div class="row"><a class="btn" href="#mysafety">Open My safety</a></div>
       <p class="note">Quick guides and safety forms are in the Staff Library.</p>
       <div class="row"><a class="btn ghost" href="#library" data-go="guides">Quick guides</a><a class="btn ghost" href="#library" data-go="forms-card">Safety forms</a></div></div>
     <div class="card span2" id="hammertech"><h3 class="i-hat">HammerTech site inductions</h3><p>Some builders use the HammerTech app for inductions and signing in on site. Your supervisor will tell you if your site does.</p>
@@ -332,9 +335,18 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 </main>
 <footer>MBElectrical and MBE Security &amp; Fire Services &middot; Staff information only &middot; Updated <span id="upd"></span></footer>
 
+<section class="view" id="v-mysafety">
+  <p class="kicker">Your safety checklist</p><h2>My safety</h2><p class="sub">Toolbox talks, 2-minute safety and alerts. Tick them off as you go.</p>
+  <div class="card span2 ms" id="ms-todo"><h3 class="i-check">To do</h3><div id="msTodo"></div></div>
+  <div class="card span2 ms" id="ms-talks"><h3 class="i-people">Toolbox talks</h3><p class="note">Face to face, with everyone or on your site. Tap <b>Sign in</b> at the talk.</p><div id="msTalks"></div></div>
+  <div class="card span2 ms" id="ms-mods"><h3 class="i-play">2-minute safety</h3><p class="note">Short talks on your phone. Tap <b>Mark complete</b> on the last screen.</p><div id="msMods"></div></div>
+  <div class="card span2 ms" id="ms-alerts"><h3 class="i-warn">Alerts and updates</h3><p class="note">Safety alerts and changes to our policies. Read it, then tap <b>I've read this</b>.</p><div id="msAlerts"></div></div>
+</section>
+
 <nav class="tabs" aria-label="Sections">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</a>
   <a href="#safety" data-v="safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 15a8 8 0 0 1 16 0zM2 15h20v3H2z"/></svg>Safety</a>
+  <a href="#mysafety" data-v="mysafety"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span class="cnt" id="msCnt" hidden></span></span>My safety</a>
   <a href="#hr" data-v="hr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>HR</a>
   <a href="#library" data-v="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 4h5v16H4zM10 4h5v16h-5z"/><path d="m16 5 4-1 1 16-4 1z"/></svg>Library</a>
   <a href="#contacts" data-v="contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Contacts</a>
@@ -359,18 +371,22 @@ const LEAVE={mbe:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzj
 // Need to talk
 const WELL=[['Shan, HR Manager','0480 322 801','+61480322801','Call or text, in confidence. Work or personal, nothing goes further without your OK'],['TIACS','0488 846 988','0488846988','Free counselling for tradies. Call or text, Mon to Fri 8am to 10pm (Sydney time)'],['MATES in Construction','1300 642 111','1300642111','24/7 support for construction workers'],['Lifeline','13 11 14','131114','24/7 crisis support'],['Beyond Blue','1300 22 4636','1300224636','24/7 support and advice']];
 // Library: [name, note, [[button label, file in docs/]]]
-const POLS=[['Staff Induction Handbook','Approved December 2026',[['Electrical V5.2','MBE-Staff-Handbook-Electrical-V5.2.pdf'],['Security & Fire V1.2','MBE-Staff-Handbook-Security-and-Fire-V1.2.pdf']],'adobe'],['Code of Conduct','',[['Open','Code-of-Conduct.pdf']],'adobe'],['WHS Policy','',[['Open','WHS-Policy.pdf']],'tick'],['Mobile Phone Policy','',[['Electrical','Mobile-Phone-Policy-Electrical.pdf'],['Security & Fire','Mobile-Phone-Policy-Security-and-Fire.pdf']],'adobe']];
+const POLS=[['Staff Induction Handbook','Approved December 2026',[['Electrical V5.2','MBE-Staff-Handbook-Electrical-V5.2.pdf'],['Security & Fire V1.2','MBE-Staff-Handbook-Security-and-Fire-V1.2.pdf']]],['Code of Conduct','',[['Open','Code-of-Conduct.pdf']]],['WHS Policy','',[['Open','WHS-Policy.pdf']]],['Mobile Phone Policy','',[['Electrical','Mobile-Phone-Policy-Electrical.pdf'],['Security & Fire','Mobile-Phone-Policy-Security-and-Fire.pdf']]]];
 // Safety forms. 4th item 's' = supervisors' list.
 const FORMS=[['Hazard Report Form','',[['Open','Hazard-Report-Form.pdf']]],['Incident Report Form','You fill it out with Shan',[['Electrical','Incident-Report-Form-Electrical.pdf'],['Security & Fire','Incident-Report-Form-Security-and-Fire.pdf']]],['Vehicle Accident Report Form','',[['Open','Vehicle-Accident-Report-Form.pdf']]],['Vehicle Inspection Checklist','',[['Open','Vehicle-Inspection-Checklist.pdf']]],['Pre-Start Site Checklist','',[['Open','Pre-Start-Site-Checklist.pdf']]],['Ladder Inspection Form','',[['Open','Ladder-Inspection-Form.pdf']]],['Harness Inspection Checklist','',[['Open','Harness-Inspection-Checklist.pdf']]],['Pre-Start Plant Checklist','',[['Open','Pre-Start-Plant-Checklist.pdf']],'s'],['Hot Works Permit','',[['Open','Hot-Works-Permit.pdf']],'s'],['Confined Space Entry Permit','',[['Open','Confined-Space-Entry-Permit.pdf']],'s']];
 // Quick guides: [set id in guide.html, title, steps, tagline]
 const GUIDES=[['testing','Testing in the right order',8,'Every job. Every time.'],['isolation','Isolation: lock, tag, test before touch',8,'Isolate. Lock. Tag. Test. Every time.'],['ceiling','Ceiling and roof space entry',7,'Plan it, light it, joists only.'],['solar','Solar PV: DC is live in daylight',6,'The main switch doesn’t kill the panels.'],['ladder','Ladder set-up',6,'Right ladder. Set right. Climb right.'],['drill','Before you drill',5,'Check it, find it, isolate it, mark it.'],['harness','Harness check',5,'Trained. Checked. Anchored. Rescue ready.'],['vehicle','Vehicle pre-start and blind spots',6,'Walk around. Look. Then go.'],['heat','Heat: know the signs',5,'Drink early. Watch your mates. Call 000.']];
 // Talks on your phone: [module id, title, length]
 const PTALKS=[['heat','Working safely in the heat','About 5 minutes','guides/heat/cover.svg'],['eyes','Eye protection and dusty conditions','About 2 minutes',''],['isolation','Isolation: lock, tag, test before touch','Slides, about 10 minutes','talks/isolation-1.jpg'],['fitness','Fitness for work','Video, about 8 minutes','talks/fitness-for-work.jpg'],['heights','Working at heights','Video, about 11 minutes','talks/working-at-heights.jpg']];
+// MY SAFETY. 2-minute safety = PTALKS (module.html). Date each one was posted:
+const PDATE={heat:'2026-12-12',eyes:'2026-12-12',isolation:'2026-12-12',fitness:'2026-12-12',heights:'2026-12-12'};
+// Alerts and updates: [id, date, 'Safety alert' or 'Policy update', title, short message (or link text)]. Newest first. New ones show in To do.
+const ALERTS=[];
 // Contacts: [name, shown number, dial or "mailto", note]
 const CONTACTS=[['Sick or carer’s leave','0458 551 116','+61458551116','Text before your start time'],['Shan, HR & WHS Manager','0480 322 801','+61480322801','Call or text, in confidence'],['HR email','hr@mbelectrical.net.au','mailto','Certificates and HR questions'],['Office (MBElectrical and Security & Fire)','08 8088 7933','+61880887933','1 South Road, Broken Hill'],['Emergency','000','000','Police, fire, ambulance'],['MATES in Construction','1300 642 111','1300642111','24/7 support, free and confidential'],['Fair Work Ombudsman','13 13 94','131394','Your workplace rights']];
 // ===== End of content =====
 
-const VIEWS=['home','safety','hr','library','contacts'];
+const VIEWS=['home','safety','mysafety','hr','library','contacts'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -396,12 +412,26 @@ function render(){
     else cd.remove();}
   else if(BANNER.text)cd.innerHTML=`<span>${esc(BANNER.text)}</span>`;else cd.remove();
   const nx=TALKS.find(t=>pd(t[0])>=today);
-  $('nextTalk').innerHTML=nx?`<p><strong>Next all-staff talk: ${esc(fmt(pd(nx[0]),{weekday:'long',day:'numeric',month:'long'}))}</strong> · ${esc(nx[1])}</p>`:'';
-  const docRow=d=>`<li><span class="dn">${DOC}<span>${esc(d[0])}${d[1]?`<small>${esc(d[1])}</small>`:''}</span></span><span class="dl">${d[2].map(f=>`<a class="pdf" href="docs/${f[1]}" target="_blank" rel="noopener"><i>PDF</i>${esc(f[0])}</a>`).join('')}</span>${d[3]==='tick'?`<a class="ackb" href="signon.html?ack=read&item=${encodeURIComponent(d[0])}">✓ I've read and understood</a>`:d[3]==='adobe'?`<small class="acka">✍ You sign this through Adobe Sign (link by email)</small>`:''}</li>`;
+  if($('nextTalk'))$('nextTalk').innerHTML=nx?`<p><strong>Next all-staff talk: ${esc(fmt(pd(nx[0]),{weekday:'long',day:'numeric',month:'long'}))}</strong> · ${esc(nx[1])}</p>`:'';
+  const docRow=d=>`<li><span class="dn">${DOC}<span>${esc(d[0])}${d[1]?`<small>${esc(d[1])}</small>`:''}</span></span><span class="dl">${d[2].map(f=>`<a class="pdf" href="docs/${f[1]}" target="_blank" rel="noopener"><i>PDF</i>${esc(f[0])}</a>`).join('')}</span></li>`;
   $('pols').innerHTML=POLS.map(docRow).join('');
   $('formlist').innerHTML=FORMS.filter(f=>!f[3]).map(docRow).join('');$('suplist').innerHTML=FORMS.filter(f=>f[3]).map(docRow).join('');
   $('guidelist').innerHTML=GUIDES.map(g=>`<div class="tt"><a class="im" href="guide.html?g=${g[0]}" aria-label="Open ${esc(g[1])}"><img src="guides/${g[0]}/cover.svg" alt="" loading="lazy"><span class="badge">${g[2]} steps</span></a><a class="tx" href="guide.html?g=${g[0]}" style="text-decoration:none;color:inherit"><b>${esc(g[1])}</b><small>${esc(g[3])}</small></a><div class="ac"><a href="guide.html?g=${g[0]}">Open</a><a class="g" href="docs/Quick-guide-${g[0]}.pdf" target="_blank" rel="noopener"><i>PDF</i>Print</a></div></div>`).join('');
-  $('talklist').innerHTML=PTALKS.map(t=>`<a class="tt" href="module.html?m=${t[0]}"><span class="im ${t[3]?'':'ic'}">${t[3]?`<img class="${t[3].endsWith('.jpg')?'ph':''}" src="${t[3]}" alt="" loading="lazy">`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'}${/Video/.test(t[2])?'<span class="play"></span>':''}</span><span class="tx"><b>${esc(t[1])}</b><small>${esc(t[2])}</small></span><span class="ac"><span>Open</span></span></a>`).join('');
+  const DONE=(()=>{try{return JSON.parse(localStorage.getItem('hubDone')||'{}')}catch(e){return{}}})();
+  const fd=d=>fmt(pd(d),{day:'numeric',month:'short',year:'numeric'});
+  const card=o=>`<div class="it${DONE[o.id]?' isdone':''}"><div class="ith"><b>${esc(o.t)}</b>${o.track?`<span class="bd ${DONE[o.id]?'done':'new'}">${DONE[o.id]?'Done ✓':'New'}</span>`:''}</div><small>${esc(o.d)}</small>${o.msg?`<p>${esc(o.msg)}</p>`:''}<a class="btn" href="${o.h}" data-done="${o.mark?o.id:''}">${esc(o.b)}</a></div>`;
+  const nxt=(TALKS||[]).find(t=>t[0]>=new Date().toISOString().slice(0,10));
+  const talks=[{id:'tbx-monthly',t:'Monthly all-staff toolbox talk',d:nxt?fd(nxt[0])+' · '+nxt[1]:'Starts January. Dates to come.',b:'Sign in',h:'signon.html?ack=talk&item='+encodeURIComponent('Monthly all-staff toolbox talk'+(nxt?' '+nxt[0]:''))},
+    {id:'tbx-site',t:'Site toolbox talk',d:'Run by your supervisor or the principal contractor',b:'Sign in',h:'signon.html?ack=talk&item='+encodeURIComponent('Site toolbox talk')}];
+  const mods=PTALKS.map(t=>({id:'m-'+t[0],t:t[1],d:fd(PDATE[t[0]]||'2026-12-12')+' · '+t[2],b:DONE['m-'+t[0]]?'Open again':'Start',h:'module.html?m='+t[0],track:1}));
+  const als=ALERTS.map(a=>({id:'a-'+a[0],t:a[3],d:a[2]+' · '+fd(a[1]),msg:a[4],b:"I've read this",h:'signon.html?ack=read&type='+encodeURIComponent(a[2])+'&item='+encodeURIComponent(a[2]+': '+a[3]),track:1,mark:1}));
+  $('msTalks').innerHTML=talks.map(card).join('');
+  $('msMods').innerHTML=mods.map(card).join('');
+  $('msAlerts').innerHTML=als.length?als.map(card).join(''):'<p class="empty">No alerts or updates right now.</p>';
+  const todo=[...als,...mods].filter(o=>!DONE[o.id]);
+  $('msTodo').innerHTML=todo.length?todo.map(card).join(''):'<p class="empty">✓ You\'re up to date.</p>';
+  if(todo.length){$('msCnt').textContent=todo.length;$('msCnt').hidden=false}
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-done]');if(!a||!a.dataset.done)return;try{DONE[a.dataset.done]=new Date().toISOString().slice(0,10);localStorage.setItem('hubDone',JSON.stringify(DONE))}catch(err){}});
   $('clist').innerHTML=CONTACTS.map(c=>`<div class="contact"><span class="ci ${c[2]==='000'?'r':''}">${c[2]==='mailto'?MAIL:PHONE}</span><div><strong>${esc(c[0])}</strong><small>${esc(c[3])}</small></div><div class="row"><span class="num">${esc(c[1])}</span>${c[2]==='mailto'?`<a class="btn" href="mailto:${esc(c[1])}">Email</a>`:/^Sick/.test(c[0])?`<a class="btn" href="sms:${esc(c[2])}">Text</a>`:`<a class="btn ${c[2]==='000'?'red':''}" href="tel:${esc(c[2])}">Call</a>`}</div></div>`).join('');
 }
 // ===== Search: [label, extra words, page, section id] =====
@@ -416,7 +446,7 @@ function searchAll(q){
   CONTACTS.forEach(c=>{if(hit(c[0]+' '+c[1]+' '+c[3]+' phone number contact'))out.push({t:c[0]+' · '+c[1],w:'Contacts',h:'#contacts',go:'clist'})});
   const seen=new Set();return out.filter(o=>{const k=o.t;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
 }
-const VIEWS_N={home:'Home',safety:'Safety',hr:'HR',library:'Library',contacts:'Contacts'};
+const VIEWS_N={home:'Home',safety:'Safety',mysafety:'My safety',hr:'HR',library:'Library',contacts:'Contacts'};
 $('q').addEventListener('input',e=>{const q=e.target.value.trim(),r=$('results');if(!q){r.hidden=true;r.innerHTML='';return}
   const res=searchAll(q);r.hidden=false;
   r.innerHTML=res.length?res.map(o=>o.href?`<a href="${o.href}">${esc(o.t)}<small>${o.w}</small></a>`:`<a href="${o.h}" data-go="${o.go}">${esc(o.t)}<small>${o.w}</small></a>`).join(''):`<p>Nothing found. Try another word, or call Shan on 0480 322 801.</p>`});
