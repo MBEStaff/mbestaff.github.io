@@ -84,10 +84,14 @@ const Q=[
  {id:'type',t:'Sick or carer\'s leave?',type:'chips',o:['Sick leave','Carer\'s leave'],req:1,k:'Leave'},
  {id:'days',t:'How long?',type:'chips',o:['1 day','More than one day','Unsure'],req:1,k:'How long'},
  {id:'ndays',t:'How many days?',type:'chips',o:['2 days','3 days','4 days','5 or more days'],req:1,show:['days','More than one day'],k:'Number of days'},
- {id:'cert',t:'Medical certificate?',type:'chips',o:['Yes','No','To be provided'],req:1,k:'Medical certificate'}
+ {id:'cert',t:'Medical certificate?',type:'chips',o:['Yes','No','To be provided'],req:1,k:'Medical certificate',
+  after:'<div id="mcNow" hidden style="margin:-6px 0 4px"><a class="btn or" href="#" id="mcBtn">Email my certificate to HR now</a><p class="hint" style="margin:8px 0 0;font-size:15px">Attach a photo of it and press Send. Then come back here and press <b>Send as SMS</b>.</p></div><p class="hint" id="mcLater" hidden style="margin:-6px 0 4px;font-size:15px">Email it to hr@mbelectrical.net.au as soon as you have it. There\'s a button on the next screen.</p>'}
 ];
 const S=Flow(document.getElementById('fS'),Q),$=i=>document.getElementById(i);let link='';
 const me=HUB.me();if(me.name)S.load({name:me.name});
+const certMail=()=>{const n=(S.dump().name||'').trim();return HUB.mail('Medical certificate'+(n?' - '+n:''),'Medical certificate attached.\n\nName: '+n+'\n\n[Attach your certificate here]')};
+S.onChange(V=>{const c=V.cert||[];$('mcNow').hidden=!c.includes('Yes');$('mcLater').hidden=!c.includes('To be provided');$('mcBtn').href=certMail()});
+$('mcBtn').onclick=()=>{$('mcBtn').href=certMail()};
 $('send').onclick=()=>{const ok=S.validate('sms');$('err').style.display=ok?'none':'block';if(!ok)return;
  const d=S.dump();HUB.saveMe({name:d.name});
  link=HUB.sms('SICK LEAVE (Staff Hub) '+HUB.stamp()+'\n'+S.lines().trim());
