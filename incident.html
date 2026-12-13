@@ -32,6 +32,16 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .chips button[aria-pressed=true]::before{content:"✓ ";color:var(--or)}
 .bad input,.bad textarea,.bad .chips button{border-color:var(--red)}
+.bmap .figs{display:flex;gap:10px;justify-content:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 6px 4px}
+.bad .bmap .figs{border-color:var(--red)}
+.bmap figure{margin:0;flex:1;max-width:170px;text-align:center}
+.bmap svg{width:100%;height:auto;display:block}
+.bmap svg [data-p]{fill:#fff;stroke:var(--navy);stroke-width:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bmap svg [data-p].on{fill:var(--or);stroke:var(--navy)}
+.bmap figcaption{font:700 14px Lato,sans-serif;color:var(--navy);margin:2px 0 4px}
+.bmap .bside{font:400 13px Lato,sans-serif;color:var(--mute);text-align:center;margin:6px 0 10px}
+.bmap .bx button{font-size:14px;min-height:40px;padding:8px 12px}
+.bmap .bsel{font:400 15px Lato,sans-serif;margin:10px 0 0;color:var(--navy)}.bmap .bsel span{color:var(--mute);font-size:13px}
 .bad>label,.bad>.lb{color:var(--red)}
 .q>label.tick{display:flex;gap:12px;align-items:flex-start;font:700 17px Lato,sans-serif;color:#1B2033}.tick input{width:26px;height:26px;flex:none;accent-color:var(--navy);margin-top:1px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;min-height:58px}
@@ -136,7 +146,7 @@ const QC=[
  {id:'h3',type:'head',t:'Who was hurt',k:'Injury',show:hurt,note:'Please don\'t photograph injuries.'},
  {id:'who',t:'Name of the person hurt',type:'text',req:1,show:hurt,k:'Injured person'},
  {id:'rel',t:'They are…',type:'chips',o:['Me','Another worker','Subcontractor','Visitor or member of the public'],req:1,show:hurt,k:'Relationship'},
- {id:'body',t:'What part of the body?',hint:'For example: left hand',type:'text',req:1,show:hurt,k:'Body part'},
+ {id:'body',t:'Where on the body?',hint:'Tap every part that\'s hurt',type:'body',req:1,show:hurt,k:'Body part'},
  {id:'nature',t:'What sort of injury?',hint:'Tap all that fit',type:'multi',o:['Sprain or strain','Cut or graze','Bruising','Burn','Fracture','Electric shock','Bite or sting','Head knock','Other'],show:hurt,k:'Injury type'},
  {id:'mech',t:'How did it happen?',hint:'Tap all that fit',type:'multi',o:['Slip, trip or fall','Lifting or carrying','Awkward body position','Hit by falling object','Hit an object','Hit by moving object','Heat or electricity','Chemical or dust','Other'],show:hurt,k:'How it happened'},
  {id:'treat',t:'Treatment so far',type:'chips',o:['None','First aid','Doctor or medical centre','Hospital (sent home)','Admitted to hospital'],req:1,show:hurt,k:'Treatment'},
