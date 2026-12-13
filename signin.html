@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E2761">
+<title>Staff Hub: Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5FC;--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--pale:#FFF4E6;--red:#B3261E;--mute:#5A6472;--line:#DDE4F3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:17px/1.5 Lato,system-ui,sans-serif;color:#1B2033}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 18px 16px;border-bottom:4px solid var(--or)}
+.top a{color:#CADCFC;text-decoration:none;font-weight:700;font-size:15px}
+.top h1{font:700 28px/1.15 Lora,Georgia,serif;margin:8px 0 2px}.top p{margin:0;color:#CADCFC;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 2px 8px rgba(20,26,71,.06)}
+.hot{background:#FDECEA;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#5A1410}
+.hot>b{display:block;font-size:18px;color:var(--red)}.hot li{margin:0 0 4px}
+.tip{background:var(--pale);border-left:6px solid var(--or);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.q{margin:0 0 18px}.q:last-child{margin-bottom:0}
+.q>label,.q>.lb{display:block;font:700 18px/1.3 Lora,Georgia,serif;color:var(--navy);margin:0 0 8px}
+.q .hint{display:block;font:400 14px Lato,sans-serif;color:var(--mute);margin-top:2px}
+.req::after{content:" *";color:var(--red)}
+input[type=text],input[type=tel],input[type=date],input[type=time],textarea{width:100%;font:17px Lato,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:700 16px Lato,sans-serif;padding:11px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;min-height:46px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button[aria-pressed=true]::before{content:"✓ ";color:var(--or)}
+.bad input,.bad textarea,.bad .chips button{border-color:var(--red)}
+.bad>label,.bad>.lb{color:var(--red)}
+.q>label.tick{display:flex;gap:12px;align-items:flex-start;font:700 17px Lato,sans-serif;color:#1B2033}.tick input{width:26px;height:26px;flex:none;accent-color:var(--navy);margin-top:1px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;min-height:58px}
+.btn.or{background:var(--or);color:var(--navy2)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn+.btn{margin-top:10px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.err{color:var(--red);font-weight:700;margin:10px 0 0;display:none}
+.shock,.inj{display:none;margin-top:10px}
+.done{display:none;text-align:center}.done h2{font:700 26px Lora,serif;color:var(--navy);margin:6px 0}
+.done ol{text-align:left;margin:12px 0 16px;padding-left:22px}.done li{margin:0 0 6px}
+.big{font-size:44px;line-height:1}
+.sup a,.hot a:not(.btn),.tip a{color:var(--navy);font-weight:700}
+[hidden]{display:none!important}
+.fh{font:700 21px/1.25 Lora,Georgia,serif;color:var(--navy);margin:26px 0 4px;padding-top:14px;border-top:3px solid var(--or)}.fh:first-child{margin-top:0;padding-top:0;border:0}
+.fnote{margin:0 0 14px;color:var(--mute);font-size:15px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.scr{display:none}.scr.on{display:block}
+.saved{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0}
+
+.item{font:700 20px/1.3 Lora,Georgia,serif;color:var(--navy);margin:4px 0 0}
+iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fff}
+
+.pick{display:flex;align-items:center;gap:14px;background:var(--or);color:var(--navy2);border-radius:16px;padding:18px 16px;text-decoration:none;margin:0 0 12px;box-shadow:0 4px 14px rgba(30,39,97,.12)}
+.pick:active{transform:scale(.98)}
+.pick.navy{background:var(--navy);color:#fff}.pick.navy small{color:#CADCFC}
+.pick svg{width:48px;height:48px;padding:11px;border-radius:50%;background:var(--navy);color:#fff;flex:none}.pick.navy svg{background:var(--or);color:var(--navy2)}
+.pick b{display:block;font:700 22px/1.15 Lora,Georgia,serif}.pick small{display:block;font-size:15px;margin-top:3px}
+.pick .go{margin-left:auto;font:900 15px Lato,sans-serif;white-space:nowrap}
+.off{background:#fff;border:2px dashed var(--line);border-radius:16px;padding:14px 16px;color:var(--mute);margin:0 0 12px}
+.off b{color:var(--navy);font:700 19px Lora,Georgia,serif}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html">‹ Staff Hub</a><h1>Sign in</h1><p>Toolbox talks. No password, takes a few seconds.</p></header>
+<main>
+<p class="fnote" style="margin:4px 2px 12px">Tap the talk you're at. The date and talk are filled in for you, and you can change them if you need to.</p>
+<div id="list"></div>
+<div class="tip">Signing in to a principal contractor's talk? Use <b>Site toolbox talk</b> and add the site or topic on the form.</div>
+</main>
+<script src="flow.js"></script>
+<script>
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dl=d=>d.toLocaleDateString('en-AU',{day:'2-digit',month:'2-digit',year:'numeric'});
+const ds=d=>d.toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+const mon=(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})();
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>';
+const go=item=>'signon.html?ack=talk&item='+encodeURIComponent(item);
+const esc=HUB.esc;
+// Monthly talk: show it from 7 days before until 7 days after its date.
+const now=new Date();now.setHours(0,0,0,0);
+const m=(HUB.TALKS||[]).map(t=>({d:pd(t[0]),t:t[1]})).filter(t=>(t.d-now)/864e5<=7&&(now-t.d)/864e5<=7).sort((a,b)=>Math.abs(a.d-now)-Math.abs(b.d-now))[0];
+const nextM=(HUB.TALKS||[]).map(t=>({d:pd(t[0]),t:t[1]})).filter(t=>t.d>now).sort((a,b)=>a.d-b.d)[0];
+let h=`<a class="pick" href="${go('Site toolbox talk, week of '+dl(mon))}">${ICON}<span><b>Site toolbox talk</b><small>Week of ${esc(ds(mon))} · with your supervisor or the principal contractor</small></span><span class="go">Sign in ›</span></a>`;
+h+=m?`<a class="pick navy" href="${go('Monthly all-staff toolbox talk: '+m.t+', '+dl(m.d))}">${ICON}<span><b>Monthly all-staff talk</b><small>${esc(m.t)} · ${esc(ds(m.d))}</small></span><span class="go">Sign in ›</span></a>`
+ :`<div class="off"><b>Monthly all-staff talk</b><br>${nextM?'Next: '+esc(nextM.t)+', '+esc(nextM.d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}))+'. Sign in opens that week.':'Starts January. Dates to come.'}</div>`;
+document.getElementById('list').innerHTML=h;
+</script>
+</body>
+</html>

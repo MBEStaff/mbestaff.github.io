@@ -73,6 +73,7 @@ const P=new URLSearchParams(location.search),ITEM=P.get('item')||'Toolbox talk',
 const TYPE=ACK==='talk'?'Toolbox talk':ACK==='done'?'2-minute safety':(P.get('type')||'Safety alert');
 const CONF=ACK==='talk'?'Signed in':ACK==='done'?'Completed':'Read';
 const $=i=>document.getElementById(i);
+if(ACK==='talk')document.querySelector('.top a').href='signin.html';
 $('item').textContent=ITEM;$('kind').textContent=ACK==='talk'?'Signing in to':ACK==='done'?'Completing':'Confirming you\'ve read';$('h').textContent=ACK==='talk'?'Sign in':ACK==='done'?'Mark complete':"I've read this";document.title='Staff Hub: '+$('h').textContent;
 const show=s=>document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));
 const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'},{id:'biz',t:'Which business?',type:'chips',o:['MBElectrical','Security & Fire'],req:1}]);
