@@ -117,6 +117,7 @@ ol,ul{margin:8px 0;padding-left:22px}li{margin:6px 0}
 .jump{display:flex;gap:8px;overflow-x:auto;margin:6px -4px 4px;padding:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.jump::-webkit-scrollbar{display:none}
 .jump button{flex:none;font:700 15px Lato,sans-serif;padding:9px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(30,39,97,.06);cursor:pointer}
 .jump button:active{background:var(--navy);color:#fff}
+.jump button.sos{background:#C62828;border-color:#C62828;color:#fff}
 .grp{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:10px 0 -2px;font:900 13px Lato,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy)}
 .grp::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--or);opacity:.6}
 .grid2>.grp:first-child{margin-top:0}
@@ -228,22 +229,23 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <a class="tile" href="sick.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Sick today?</b><span>Text us before your start time</span></a>
     <a class="tile" href="#hr" data-go="leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Request leave</b><span>At least 2 weeks' notice</span></a>
     <a class="tile" href="#safety" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Report it</b><span>Hazard, incident or near miss</span></a>
-    <a class="tile" href="#library" data-go="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><b>Quick guides</b><span>Step-by-step cards for the job</span></a>
+    <a class="tile" href="#safety" data-go="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><b>Quick guides</b><span>Step-by-step cards for the job</span></a>
   </div>
   <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Find a form, policy or phone number" aria-label="Search the Staff Hub" autocomplete="off"></div>
   <div id="results" hidden></div>
   <div class="a2hs" id="a2hs" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong><p id="a2hsHow"></p></div>
   <div class="grid2">
     <div class="card news span2"><h3 class="i-news">What's new</h3><div id="news"></div></div>
-    <div class="card span2"><h3 class="i-book">Staff Library</h3><p class="note">Quick guides, handbooks, policies and safety forms.</p>
-      <div class="links"><a href="#library" data-go="guides">Quick guides</a><a href="#library" data-go="pols-card">Handbook and policies</a><a href="#library" data-go="forms-card">Safety forms</a><a href="#safety" data-go="tbx">Toolbox talks</a></div></div>
+    <div class="card span2"><h3 class="i-book">Staff Library</h3><p class="note">Handbooks, policies and safety forms.</p>
+      <div class="links"><a href="#safety" data-go="guides">Quick guides</a><a href="#library" data-go="pols-card">Handbook and policies</a><a href="#library" data-go="forms-card">Safety forms</a><a href="#mytraining">My training</a></div></div>
   </div>
 </section>
 
 <section class="view" id="v-safety">
   <p class="kicker">Look after each other</p><h2>Safety</h2><p class="sub">Everyone goes home safe. What to do, and who to tell.</p>
-  <nav class="jump" aria-label="Jump to"><button data-jump="emergency">Emergency</button><button data-jump="injured">Someone hurt</button><button data-jump="report">Report it</button><button data-jump="tbx">Toolbox talks</button><button data-jump="hammertech">HammerTech</button></nav>
+  <nav class="jump" aria-label="Jump to"><button class="sos" data-jump="emergency">Emergency</button><button data-jump="injured">Someone hurt</button><button data-jump="report">Report it</button><button data-jump="guides">Quick guides</button><button data-jump="tbx">Toolbox talks</button><button data-jump="hammertech">HammerTech</button></nav>
   <div class="grid2">
+    <div class="card span2" id="guides"><h3 class="i-cards">Quick guides</h3><p class="note">Step-by-step cards for the job. Open on your phone, or print the pocket cards.</p><div class="tgrid" id="guidelist"></div></div>
     <div class="card sos-card" id="emergency"><h3 class="i-sos">Emergency</h3><ol><li>Make the area safe, if you can do it without putting yourself at risk.</li><li style="align-items:center"><a class="btn red" href="tel:000" style="margin:0">Call 000</a></li><li>Give first aid.</li><li>Tell your supervisor. Leave the scene as it is.</li></ol><p class="note" style="margin-top:10px"><strong>Get the free Emergency+ app.</strong> It shows your exact location to read out to 000, even on a remote site.</p><div class="row"><a class="btn ghost" id="eplus" href="https://www.triplezero.gov.au/triple-zero/smartphone-applications" target="_blank" rel="noopener">Get Emergency+</a></div><script>if(/iPad|iPhone|iPod/.test(navigator.userAgent))document.getElementById("eplus").href="https://apps.apple.com/au/app/id691814685";</script></div>
     <div class="card" id="injured"><h3 class="i-aid">Someone hurt</h3>
       <ol><li>First aid straight away. Electric shock? Don't touch them while they could still be in contact with electricity: isolate the power first if it's safe to do so.</li><li>Need more than first aid? See a doctor or medical centre, or go to hospital if it's serious.</li><li>Tell your supervisor. Your supervisor rings Shan (<a href="tel:+61480322801">0480 322 801</a>), who will come to you or meet you there.</li><li>Ask the doctor for a <strong>Certificate of Capacity</strong> and give it to Shan.</li><li><a href="incident.html">Report the incident</a> the same day.</li></ol><p class="note" style="margin-top:10px"><b>Supervisors:</b> ring Shan straight away for anything beyond first aid, any electric shock, or any dangerous incident. These may need to be notified to SafeWork, so Shan decides what is reported.</p></div>
@@ -260,10 +262,10 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
           <p class="note" style="margin-top:8px">About a minute. Goes straight to Shan and the managers. You can add photos. <a href="docs/Hazard-Report-Form.pdf" target="_blank" rel="noopener">Paper form (PDF)</a></p></div>
       </div></div>
     <div class="card span2" id="tbx"><h3 class="i-people">Toolbox talks and 2-minute safety</h3>
-      <p>Sign in to toolbox talks, do your 2-minute safety modules, and read safety alerts and policy updates in <strong>My safety</strong>.</p>
-      <div class="row"><a class="btn" href="#mysafety">Open My safety</a></div>
-      <p class="note">Quick guides and safety forms are in the Staff Library.</p>
-      <div class="row"><a class="btn ghost" href="#library" data-go="guides">Quick guides</a><a class="btn ghost" href="#library" data-go="forms-card">Safety forms</a></div></div>
+      <p>Sign in to toolbox talks, do your 2-minute safety modules, and read safety alerts and policy updates in <strong>My training</strong>.</p>
+      <div class="row"><a class="btn" href="#mytraining">Open My training</a></div>
+      <p class="note">Safety forms are in the Staff Library.</p>
+      <div class="row"><a class="btn ghost" href="#library" data-go="forms-card">Safety forms</a></div></div>
     <div class="card span2" id="hammertech"><h3 class="i-hat">HammerTech site inductions</h3><p>Some builders use the HammerTech app for inductions and signing in on site. Your supervisor will tell you if your site does.</p>
       <div class="row"><a class="btn" href="https://apps.apple.com/app/id1503120602">iPhone app</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.hammertech.inspection">Android app</a></div></div>
   </div>
@@ -313,10 +315,9 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 </section>
 
 <section class="view" id="v-library">
-  <p class="kicker">Staff Library</p><h2>Library</h2><p class="sub">Quick guides, handbooks, policies and safety forms. Tap to open.</p>
-  <nav class="jump" aria-label="Jump to"><button data-jump="guides">Quick guides</button><button data-jump="pols-card">Handbook and policies</button><button data-jump="forms-card">Safety forms</button></nav>
+  <p class="kicker">Staff Library</p><h2>Library</h2><p class="sub">Handbooks, policies and safety forms. Tap to open.</p>
+  <nav class="jump" aria-label="Jump to"><button data-jump="pols-card">Handbook and policies</button><button data-jump="forms-card">Safety forms</button></nav>
   <div class="grid2">
-    <div class="card span2" id="guides"><h3 class="i-cards">Quick guides</h3><p class="note">Step-by-step cards for the job. Open on your phone, or print the pocket cards.</p><div class="tgrid" id="guidelist"></div></div>
     <div class="card span2" id="pols-card"><h3 class="i-book">Handbook and policies</h3><ul class="docs" id="pols"></ul></div>
     <div class="card span2" id="forms-card"><h3 class="i-form">Safety forms</h3><p class="note">Open a form on your phone to read it, send it or print it. To print: open it, tap <b>Share</b>, then <b>Print</b>.</p>
       <p class="grp" style="margin-top:14px">For everyone</p><ul class="docs" id="formlist"></ul>
@@ -335,8 +336,8 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 </main>
 <footer>MBElectrical and MBE Security &amp; Fire Services &middot; Staff information only &middot; Updated <span id="upd"></span></footer>
 
-<section class="view" id="v-mysafety">
-  <p class="kicker">Your safety checklist</p><h2>My safety</h2><p class="sub">Toolbox talks, 2-minute safety and alerts. Tick them off as you go.</p>
+<section class="view" id="v-mytraining">
+  <p class="kicker">Your training checklist</p><h2>My training</h2><p class="sub">Toolbox talks, 2-minute safety and alerts. Tick them off as you go.</p>
   <div class="card span2 ms" id="ms-todo"><h3 class="i-check">To do</h3><div id="msTodo"></div></div>
   <div class="card span2 ms" id="ms-talks"><h3 class="i-people">Toolbox talks</h3><p class="note">Face to face, with everyone or on your site. Tap <b>Sign in</b> at the talk.</p><div id="msTalks"></div></div>
   <div class="card span2 ms" id="ms-mods"><h3 class="i-play">2-minute safety</h3><p class="note">Short talks on your phone. Tap <b>Mark complete</b> on the last screen.</p><div id="msMods"></div></div>
@@ -346,7 +347,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 <nav class="tabs" aria-label="Sections">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</a>
   <a href="#safety" data-v="safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 15a8 8 0 0 1 16 0zM2 15h20v3H2z"/></svg>Safety</a>
-  <a href="#mysafety" data-v="mysafety"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span class="cnt" id="msCnt" hidden></span></span>My safety</a>
+  <a href="#mytraining" data-v="mytraining"><span class="tbi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span class="cnt" id="msCnt" hidden></span></span>My training</a>
   <a href="#hr" data-v="hr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>HR</a>
   <a href="#library" data-v="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 4h5v16H4zM10 4h5v16h-5z"/><path d="m16 5 4-1 1 16-4 1z"/></svg>Library</a>
   <a href="#contacts" data-v="contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Contacts</a>
@@ -386,7 +387,7 @@ const ALERTS=[];
 const CONTACTS=[['Sick or carer’s leave','0458 551 116','+61458551116','Text before your start time'],['Shan, HR & WHS Manager','0480 322 801','+61480322801','Call or text, in confidence'],['HR email','hr@mbelectrical.net.au','mailto','Certificates and HR questions'],['Office (MBElectrical and Security & Fire)','08 8088 7933','+61880887933','1 South Road, Broken Hill'],['Emergency','000','000','Police, fire, ambulance'],['MATES in Construction','1300 642 111','1300642111','24/7 support, free and confidential'],['Fair Work Ombudsman','13 13 94','131394','Your workplace rights']];
 // ===== End of content =====
 
-const VIEWS=['home','safety','mysafety','hr','library','contacts'];
+const VIEWS=['home','safety','mytraining','hr','library','contacts'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -442,15 +443,16 @@ function searchAll(q){
   IDX.forEach(i=>{if(hit(i[0]+' '+i[1]))out.push({t:i[0],w:VIEWS_N[i[2]],h:'#'+i[2],go:i[3]})});
   POLS.forEach(d=>{if(hit(d[0]+' policy handbook'))out.push({t:d[0],w:'Library',h:'#library',go:'pols-card'})});
   FORMS.forEach(d=>{if(hit(d[0]+' form'))out.push({t:d[0],w:'Library',h:'#library',go:'forms-card'})});
-  GUIDES.forEach(g=>{if(hit(g[1]+' quick guide '+g[3]))out.push({t:'Quick guide: '+g[1],w:'Library',href:'guide.html?g='+g[0]})});
+  GUIDES.forEach(g=>{if(hit(g[1]+' quick guide '+g[3]))out.push({t:'Quick guide: '+g[1],w:'Safety',href:'guide.html?g='+g[0]})});
   CONTACTS.forEach(c=>{if(hit(c[0]+' '+c[1]+' '+c[3]+' phone number contact'))out.push({t:c[0]+' · '+c[1],w:'Contacts',h:'#contacts',go:'clist'})});
   const seen=new Set();return out.filter(o=>{const k=o.t;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
 }
-const VIEWS_N={home:'Home',safety:'Safety',mysafety:'My safety',hr:'HR',library:'Library',contacts:'Contacts'};
+const VIEWS_N={home:'Home',safety:'Safety',mytraining:'My training',hr:'HR',library:'Library',contacts:'Contacts'};
 $('q').addEventListener('input',e=>{const q=e.target.value.trim(),r=$('results');if(!q){r.hidden=true;r.innerHTML='';return}
   const res=searchAll(q);r.hidden=false;
   r.innerHTML=res.length?res.map(o=>o.href?`<a href="${o.href}">${esc(o.t)}<small>${o.w}</small></a>`:`<a href="${o.h}" data-go="${o.go}">${esc(o.t)}<small>${o.w}</small></a>`).join(''):`<p>Nothing found. Try another word, or call Shan on 0480 322 801.</p>`});
 function show(){
+  if(location.hash==='#mysafety')history.replaceState(null,'','#mytraining');
   const v=(location.hash||'#home').slice(1),view=VIEWS.includes(v)?v:'home';
   document.body.dataset.v=view;
   const sec=$('v-'+view);$('ph').textContent=view==='home'?'Staff Hub':sec.querySelector('h2').textContent;$('pk').textContent=view==='home'?'':sec.querySelector('.kicker').textContent;$('ps').textContent=view==='home'?'':sec.querySelector('.sub').textContent;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
