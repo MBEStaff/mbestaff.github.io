@@ -56,13 +56,13 @@ iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fff}
 </style>
 </head>
 <body>
-<header class="top"><a href="index.html">‹ Staff Hub</a><h1 id="h">Sign on</h1><p>No sign-in. Takes a few seconds.</p></header>
+<header class="top"><a href="index.html#mysafety">‹ Staff Hub</a><h1 id="h">Sign on</h1><p>No password needed. Takes a few seconds.</p></header>
 <main>
 <div class="card"><span class="hint" id="kind">Signing for</span><p class="item" id="item"></p></div>
 <section class="scr" id="sMe"><div class="card"><div id="fMe"></div><button class="btn or" id="next" style="margin-top:14px">Next</button><p class="err" id="err">Please answer the questions marked in red.</p><p class="saved">Your name is remembered on this phone, so next time it's one tap.</p></div></section>
 <section class="scr" id="sForm"><div class="card" style="padding:8px"><p class="hint" style="margin:6px 8px 10px">Everything is filled in. Tap <b>Submit</b> at the bottom.</p><iframe id="fr" title="Sign-on form"></iframe></div>
  <p class="saved"><a href="#" id="full">Form not showing? Open it full screen</a> · <a href="#" id="notme">Not you? Change name</a></p></section>
-<section class="scr" id="sSoon"><div class="card"><p><b>Sign-on is being set up and opens soon.</b> Nothing to do for now. Thanks for checking in.</p><a class="btn ghost" href="index.html">Back to the Staff Hub</a></div></section>
+<section class="scr" id="sSoon"><div class="card"><p><b>This is being set up and opens soon.</b> Nothing to do for now. Thanks for checking in.</p><a class="btn ghost" href="index.html#mysafety">Back to My safety</a></div></section>
 </main>
 <script src="flow.js"></script>
 <script>
@@ -70,10 +70,10 @@ iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fff}
 // Paste the pre-filled link's parts here: url = the link up to and including id=...; q = the r... parameter names for each question.
 const FORM={url:'',q:{item:'',type:'',name:'',biz:'',conf:''}};
 const P=new URLSearchParams(location.search),ITEM=P.get('item')||'Toolbox talk',ACK=P.get('ack')||'talk';
-const TYPE={talk:'Toolbox talk',done:'Module',alert:'Safety alert',read:'Policy update'}[ACK]||'Other';
-const CONF={talk:'I attended',done:"I've done it",alert:"I've read and understood",read:"I've read and understood"}[ACK]||'I attended';
+const TYPE=ACK==='talk'?'Toolbox talk':ACK==='done'?'2-minute safety':(P.get('type')||'Safety alert');
+const CONF=ACK==='talk'?'Signed in':ACK==='done'?'Completed':'Read';
 const $=i=>document.getElementById(i);
-$('item').textContent=ITEM;$('kind').textContent=TYPE==='Toolbox talk'?'Signing on to':'Confirming';
+$('item').textContent=ITEM;$('kind').textContent=ACK==='talk'?'Signing in to':ACK==='done'?'Completing':'Confirming you\'ve read';$('h').textContent=ACK==='talk'?'Sign in':ACK==='done'?'Mark complete':"I've read this";document.title='Staff Hub: '+$('h').textContent;
 const show=s=>document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));
 const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'},{id:'biz',t:'Which business?',type:'chips',o:['MBElectrical','Security & Fire'],req:1}]);
 function link(me){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k])u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
