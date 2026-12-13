@@ -422,8 +422,11 @@ function render(){
   const fd=d=>fmt(pd(d),{day:'numeric',month:'short',year:'numeric'});
   const card=o=>`<div class="it${DONE[o.id]?' isdone':''}"><div class="ith"><b>${esc(o.t)}</b>${o.track?`<span class="bd ${DONE[o.id]?'done':'new'}">${DONE[o.id]?'Done ✓':'New'}</span>`:''}</div><small>${esc(o.d)}</small>${o.msg?`<p>${esc(o.msg)}</p>`:''}<a class="btn" href="${o.h}" data-done="${o.mark?o.id:''}">${esc(o.b)}</a></div>`;
   const nxt=(TALKS||[]).find(t=>t[0]>=new Date().toISOString().slice(0,10));
-  const talks=[{id:'tbx-monthly',t:'Monthly all-staff toolbox talk',d:nxt?fd(nxt[0])+' · '+nxt[1]:'Starts January. Dates to come.',b:'Sign in',h:'signon.html?ack=talk&item='+encodeURIComponent('Monthly all-staff toolbox talk'+(nxt?' '+nxt[0]:''))},
-    {id:'tbx-site',t:'Site toolbox talk',d:'Run by your supervisor or the principal contractor',b:'Sign in',h:'signon.html?ack=talk&item='+encodeURIComponent('Site toolbox talk')}];
+  // Toolbox sign-in buttons carry the talk and the week, pre-filled into the sign-on form.
+  const mon=(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})();
+  const wkS=fmt(mon,{day:'numeric',month:'short'}), wkL=mon.toLocaleDateString('en-AU',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const talks=[{id:'tbx-monthly',t:'Monthly all-staff toolbox talk',d:nxt?fd(nxt[0])+' · '+nxt[1]:'Starts January. Dates to come.',b:nxt?'Sign in – '+nxt[1]+', '+fmt(pd(nxt[0]),{day:'numeric',month:'short'}):'Sign in',h:'signon.html?ack=talk&item='+encodeURIComponent(nxt?'Monthly all-staff toolbox talk: '+nxt[1]+', '+pd(nxt[0]).toLocaleDateString('en-AU',{day:'2-digit',month:'2-digit',year:'numeric'}):'Monthly all-staff toolbox talk')},
+    {id:'tbx-site',t:'Site toolbox talk',d:'Run by your supervisor or the principal contractor',b:'Sign in – week of '+wkS,h:'signon.html?ack=talk&item='+encodeURIComponent('Site toolbox talk, week of '+wkL)}];
   const mods=PTALKS.map(t=>({id:'m-'+t[0],t:t[1],d:fd(PDATE[t[0]]||'2026-12-12')+' · '+t[2],b:DONE['m-'+t[0]]?'Open again':'Start',h:'module.html?m='+t[0],track:1}));
   const als=ALERTS.map(a=>({id:'a-'+a[0],t:a[3],d:a[2]+' · '+fd(a[1]),msg:a[4],b:"I've read this",h:'signon.html?ack=read&type='+encodeURIComponent(a[2])+'&item='+encodeURIComponent(a[2]+': '+a[3]),track:1,mark:1}));
   $('msTalks').innerHTML=talks.map(card).join('');
