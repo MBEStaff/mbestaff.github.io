@@ -1,7 +1,8 @@
 /* Staff Hub tap-through forms engine (incident.html, sick.html). No data leaves the phone except in the text/email the worker sends. */
 const HUB={
  TO:'hr@mbelectrical.net.au',
- // Monthly all-staff toolbox talks: [date 'YYYY-MM-DD', topic]. Used by index.html and signin.html. Empty = "dates to come".
+ // Planned sessions: [date 'YYYY-MM-DD', topic, 'talk' or 'training']. On that date the Toolbox talk page pre-fills the topic.
+ // Used by index.html and signin.html. Example: ['2027-01-05','SWMS changes','talk'], ['2027-01-12','Asbestos awareness','training'].
  TALKS:[],
  SMS:'+61480322801', // TEST 13/12: Shan's mobile for her test runs. Switch to '+61458551116' (3CX line) once she confirms.
  IOS:/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
