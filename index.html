@@ -236,8 +236,8 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
   <div class="a2hs" id="a2hs" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong><p id="a2hsHow"></p></div>
   <div class="grid2">
     <div class="card news span2"><h3 class="i-news">What's new</h3><div id="news"></div></div>
-    <div class="card span2"><h3 class="i-book">Staff Library</h3><p class="note">Handbooks, policies and safety forms.</p>
-      <div class="links"><a href="#safety" data-go="guides">Quick guides</a><a href="#library" data-go="pols-card">Handbook and policies</a><a href="#library" data-go="forms-card">Safety forms</a><a href="#mytraining">My training</a></div></div>
+    <div class="card span2"><h3 class="i-book">Staff Library</h3><p class="note">Our WHS management system, in the same folders as the master.</p>
+      <div class="links"><a href="#safety" data-go="guides">Quick guides</a><a href="#library" data-go="w1">Handbook</a><a href="#library" data-go="pols-card">Policies</a><a href="#library" data-go="forms-card">Forms</a><a href="#mytraining">My training</a></div></div>
   </div>
 </section>
 
@@ -315,14 +315,8 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 </section>
 
 <section class="view" id="v-library">
-  <p class="kicker">Staff Library</p><h2>Library</h2><p class="sub">Handbooks, policies and safety forms. Tap to open.</p>
-  <nav class="jump" aria-label="Jump to"><button data-jump="pols-card">Handbook and policies</button><button data-jump="forms-card">Safety forms</button></nav>
-  <div class="grid2">
-    <div class="card span2" id="pols-card"><h3 class="i-book">Handbook and policies</h3><ul class="docs" id="pols"></ul></div>
-    <div class="card span2" id="forms-card"><h3 class="i-form">Safety forms</h3><p class="note">Open a form on your phone to read it, send it or print it. To print: open it, tap <b>Share</b>, then <b>Print</b>.</p>
-      <p class="grp" style="margin-top:14px">For everyone</p><ul class="docs" id="formlist"></ul>
-      <p class="grp" style="margin-top:14px">For supervisors</p><p class="note" style="margin:6px 0 0">Permits and plant checks are run by the supervisor in charge of the job. Need one quickly? Open it here, then print or send it.</p><ul class="docs" id="suplist"></ul></div>
-  </div>
+  <p class="kicker">Staff Library</p><h2>Library</h2><p class="sub">Our WHS management system, in the same folders as the master. Tap a folder to open it.</p>
+  <div class="grid2" id="wfolders"></div>
 </section>
 
 <section class="view" id="v-contacts">
@@ -377,6 +371,20 @@ const POLS=[['Staff Induction Handbook','Approved December 2026',[['Electrical V
 // Safety forms. 4th item 's' = supervisors' list.
 const FORMS=[['Hazard Report Form','',[['Open','Hazard-Report-Form.pdf']]],['Incident Report Form','You fill it out with Shan',[['Electrical','Incident-Report-Form-Electrical.pdf'],['Security & Fire','Incident-Report-Form-Security-and-Fire.pdf']]],['Vehicle Accident Report Form','',[['Open','Vehicle-Accident-Report-Form.pdf']]],['Vehicle Inspection Checklist','',[['Open','Vehicle-Inspection-Checklist.pdf']]],['Pre-Start Site Checklist','',[['Open','Pre-Start-Site-Checklist.pdf']]],['Ladder Inspection Form','',[['Open','Ladder-Inspection-Form.pdf']]],['Harness Inspection Checklist','',[['Open','Harness-Inspection-Checklist.pdf']]],['Pre-Start Plant Checklist','',[['Open','Pre-Start-Plant-Checklist.pdf']],'s'],['Hot Works Permit','',[['Open','Hot-Works-Permit.pdf']],'s'],['Confined Space Entry Permit','',[['Open','Confined-Space-Entry-Permit.pdf']],'s']];
 // Quick guides: [set id in guide.html, title, steps, tagline]
+// LIBRARY = WHS management system folders, same names and order as the master (HR\01 WHS MANAGEMENT SYSTEM).
+// [id, folder name, short description, docs (POLS/FORMS style rows) or null, note when empty]
+// Only finished blank documents go here (open link): no drafts, nothing filled in, no names, no registers with data.
+const WHSMS=()=>[
+ ['w1','1] Manuals + Plans','Staff handbooks and management plans',POLS.filter(d=>/Handbook/.test(d[0])),'More manuals coming soon.'],
+ ['pols-card','2] Policies','Code of Conduct and company policies',POLS.filter(d=>!/Handbook/.test(d[0])),'More policies coming soon.'],
+ ['w3','3] SWMS-Risk Assessments','Safe work method statements',[],'Being updated. New versions from January.'],
+ ['w4','4] SOPs','Standard operating procedures',[],'Coming soon.'],
+ ['forms-card','5] Forms + Checklists','Reports, checklists and permits','FORMS',''],
+ ['w6','6] Registers','Blank register templates',[],'Coming soon.'],
+ ['w7','7] Chemical Register + SDS','Chemicals and safety data sheets',[],'Coming soon.'],
+ ['w8','8] Plant + Equipment','Plant and equipment records',[],'Coming soon.'],
+ ['w9','9] Toolbox Talks','Talks and 2-minute safety','LINK:#mytraining:Toolbox talks and 2-minute safety are in My training.',''],
+ ['w10','10] Training + Consultation','Quick guides and training','LINK:#safety|guides:Quick guides are on the Safety page.','']];
 const GUIDES=[['testing','Testing in the right order',8,'Every job. Every time.'],['isolation','Isolation: lock, tag, test before touch',8,'Isolate. Lock. Tag. Test. Every time.'],['ceiling','Ceiling and roof space entry',7,'Plan it, light it, joists only.'],['solar','Solar PV: DC is live in daylight',6,'The main switch doesn’t kill the panels.'],['ladder','Ladder set-up',6,'Right ladder. Set right. Climb right.'],['drill','Before you drill',5,'Check it, find it, isolate it, mark it.'],['harness','Harness check',5,'Trained. Checked. Anchored. Rescue ready.'],['vehicle','Vehicle pre-start and blind spots',6,'Walk around. Look. Then go.'],['heat','Heat: know the signs',5,'Drink early. Watch your mates. Call 000.']];
 // Talks on your phone: [module id, title, length]
 const PTALKS=[['heat','Working safely in the heat','About 5 minutes','guides/heat/cover.svg'],['eyes','Eye protection and dusty conditions','About 2 minutes',''],['isolation','Isolation: lock, tag, test before touch','Slides, about 10 minutes','talks/isolation-1.jpg'],['fitness','Fitness for work','Video, about 8 minutes','talks/fitness-for-work.jpg'],['heights','Working at heights','Video, about 11 minutes','talks/working-at-heights.jpg']];
@@ -416,8 +424,12 @@ function render(){
   const nx=TALKS.find(t=>pd(t[0])>=today);
   if($('nextTalk'))$('nextTalk').innerHTML=nx?`<p><strong>Next all-staff talk: ${esc(fmt(pd(nx[0]),{weekday:'long',day:'numeric',month:'long'}))}</strong> · ${esc(nx[1])}</p>`:'';
   const docRow=d=>`<li><span class="dn">${DOC}<span>${esc(d[0])}${d[1]?`<small>${esc(d[1])}</small>`:''}</span></span><span class="dl">${d[2].map(f=>`<a class="pdf" href="docs/${f[1]}" target="_blank" rel="noopener"><i>PDF</i>${esc(f[0])}</a>`).join('')}</span></li>`;
-  $('pols').innerHTML=POLS.map(docRow).join('');
-  $('formlist').innerHTML=FORMS.filter(f=>!f[3]).map(docRow).join('');$('suplist').innerHTML=FORMS.filter(f=>f[3]).map(docRow).join('');
+  $('wfolders').innerHTML=WHSMS().map(f=>{let body;
+    if(f[3]==='FORMS')body=`<p class="note">Open a form to read, send or print it. To print: open it, tap <b>Share</b>, then <b>Print</b>.</p><p class="grp" style="margin-top:14px">For everyone</p><ul class="docs">${FORMS.filter(x=>!x[3]).map(docRow).join('')}</ul><p class="grp" style="margin-top:14px">For supervisors</p><p class="note" style="margin:6px 0 0">Permits and plant checks are run by the supervisor in charge of the job.</p><ul class="docs">${FORMS.filter(x=>x[3]).map(docRow).join('')}</ul>`;
+    else if(typeof f[3]==='string'&&f[3].startsWith('LINK:')){const[,h,t]=f[3].split(':');const[hh,go]=h.split('|');body=`<p class="note">${esc(t)}</p><div class="row"><a class="btn ghost" href="${hh}"${go?` data-go="${go}"`:''}>Open</a></div>`}
+    else body=(f[3].length?`<ul class="docs">${f[3].map(docRow).join('')}</ul>`:'')+(f[4]?`<p class="note">${esc(f[4])}</p>`:'');
+    const n=f[3]==='FORMS'?FORMS.length:Array.isArray(f[3])?f[3].length:0;
+    return `<details class="card span2 acc" id="${f[0]}"><summary><h3 class="i-book">${esc(f[1])}</h3><span class="hint">${esc(f[2])}${n?' · '+n+' document'+(n>1?'s':''):''}</span><span class="more">Tap to open</span></summary><div class="accb">${body}</div></details>`}).join('');
   $('guidelist').innerHTML=GUIDES.map(g=>`<div class="tt"><a class="im" href="guide.html?g=${g[0]}" aria-label="Open ${esc(g[1])}"><img src="guides/${g[0]}/cover.svg" alt="" loading="lazy"><span class="badge">${g[2]} steps</span></a><a class="tx" href="guide.html?g=${g[0]}" style="text-decoration:none;color:inherit"><b>${esc(g[1])}</b><small>${esc(g[3])}</small></a><div class="ac"><a href="guide.html?g=${g[0]}">Open</a><a class="g" href="docs/Quick-guide-${g[0]}.pdf" target="_blank" rel="noopener"><i>PDF</i>Print</a></div></div>`).join('');
   const DONE=(()=>{try{return JSON.parse(localStorage.getItem('hubDone')||'{}')}catch(e){return{}}})();
   const fd=d=>fmt(pd(d),{day:'numeric',month:'short',year:'numeric'});
