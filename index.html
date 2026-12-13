@@ -231,7 +231,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <a class="tile" href="#hr" data-go="leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Request leave</b><span>At least 2 weeks' notice</span></a>
     <a class="tile" href="#safety" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Report it</b><span>Hazard, incident or near miss</span></a>
     <a class="tile" href="#safety" data-go="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><b>Quick guides</b><span>Step-by-step cards for the job</span></a>
-    <a class="tile wide" href="signin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><div><b>Sign in</b><span>Sign in to a toolbox talk. Takes a few seconds.</span></div></a>
+    <a class="tile wide" href="signin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><div><b>Toolbox talk</b><span>Sign in to a toolbox talk or training</span></div></a>
   </div>
   <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Find a form, policy or phone number" aria-label="Search the Staff Hub" autocomplete="off"></div>
   <div id="results" hidden></div>
@@ -426,7 +426,7 @@ function render(){
   const card=o=>`<div class="it${DONE[o.id]?' isdone':''}"><div class="ith"><b>${esc(o.t)}</b>${o.track?`<span class="bd ${DONE[o.id]?'done':'new'}">${DONE[o.id]?'Done ✓':'New'}</span>`:''}</div><small>${esc(o.d)}</small>${o.msg?`<p>${esc(o.msg)}</p>`:''}<a class="btn" href="${o.h}" data-done="${o.mark?o.id:''}">${esc(o.b)}</a></div>`;
   const nxt=(TALKS||[]).find(t=>t[0]>=new Date().toISOString().slice(0,10));
   const tday=new Date();tday.setHours(0,0,0,0);
-  const talks=[{id:'tbx',t:nxt&&pd(nxt[0]).getTime()===tday.getTime()?nxt[1]:'Toolbox talk',d:nxt?'Next: '+fd(nxt[0])+' · '+nxt[1]:'Sign in at any MBE toolbox talk',b:'Sign in',h:'signin.html'}];
+  const talks=[{id:'tbx',t:nxt&&pd(nxt[0]).getTime()===tday.getTime()?nxt[1]:'Toolbox talk',d:nxt?'Next: '+fd(nxt[0])+' · '+nxt[1]:'Sign in to a toolbox talk or training',b:'Sign in',h:'signin.html'}];
   const mods=PTALKS.map(t=>({id:'m-'+t[0],t:t[1],d:fd(PDATE[t[0]]||'2026-12-12')+' · '+t[2],b:DONE['m-'+t[0]]?'Open again':'Start',h:'module.html?m='+t[0],track:1}));
   const als=ALERTS.map(a=>({id:'a-'+a[0],t:a[3],d:a[2]+' · '+fd(a[1]),msg:a[4],b:"I've read this",h:'signon.html?ack=read&type='+encodeURIComponent(a[2])+'&item='+encodeURIComponent(a[2]+': '+a[3]),track:1,mark:1}));
   $('msTalks').innerHTML=talks.map(card).join('');
