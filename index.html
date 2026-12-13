@@ -233,8 +233,6 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <a class="tile" href="#safety" data-go="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><b>Quick guides</b><span>Step-by-step cards for the job</span></a>
     <a class="tile wide" href="signin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><div><b>Toolbox talk</b><span>Sign in to a toolbox talk or training</span></div></a>
   </div>
-  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Find a form, policy or phone number" aria-label="Search the Staff Hub" autocomplete="off"></div>
-  <div id="results" hidden></div>
   <div class="a2hs" id="a2hs" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong><p id="a2hsHow"></p></div>
   <div class="grid2">
     <div class="card news span2"><h3 class="i-news">What's new</h3><div id="news"></div></div>
@@ -451,7 +449,7 @@ function searchAll(q){
   const seen=new Set();return out.filter(o=>{const k=o.t;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
 }
 const VIEWS_N={home:'Home',safety:'Safety',mytraining:'My training',hr:'HR',library:'Library',contacts:'Contacts'};
-$('q').addEventListener('input',e=>{const q=e.target.value.trim(),r=$('results');if(!q){r.hidden=true;r.innerHTML='';return}
+if($('q'))$('q').addEventListener('input',e=>{const q=e.target.value.trim(),r=$('results');if(!q){r.hidden=true;r.innerHTML='';return}
   const res=searchAll(q);r.hidden=false;
   r.innerHTML=res.length?res.map(o=>o.href?`<a href="${o.href}">${esc(o.t)}<small>${o.w}</small></a>`:`<a href="${o.h}" data-go="${o.go}">${esc(o.t)}<small>${o.w}</small></a>`).join(''):`<p>Nothing found. Try another word, or call Shan on 0480 322 801.</p>`});
 function show(){
