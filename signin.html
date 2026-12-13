@@ -67,26 +67,23 @@ iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fff}
 <body>
 <header class="top"><a href="index.html">‹ Staff Hub</a><h1>Sign in</h1><p>Toolbox talks. No password, takes a few seconds.</p></header>
 <main>
-<p class="fnote" style="margin:4px 2px 12px">Tap the talk you're at. The date and talk are filled in for you, and you can change them if you need to.</p>
+<p class="fnote" style="margin:4px 2px 12px">Tap Sign in at the toolbox talk. The date is filled in for you.</p>
 <div id="list"></div>
-<div class="tip">Signing in to a principal contractor's talk? Use <b>Site toolbox talk</b> and add the site or topic on the form.</div>
 </main>
 <script src="flow.js"></script>
 <script>
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const dl=d=>d.toLocaleDateString('en-AU',{day:'2-digit',month:'2-digit',year:'numeric'});
 const ds=d=>d.toLocaleDateString('en-AU',{day:'numeric',month:'short'});
-const mon=(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})();
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>';
 const go=item=>'signon.html?ack=talk&item='+encodeURIComponent(item);
 const esc=HUB.esc;
-// Monthly talk: show it from 7 days before until 7 days after its date.
+// Named talk (HUB.TALKS): used on its own date only.
 const now=new Date();now.setHours(0,0,0,0);
-const m=(HUB.TALKS||[]).map(t=>({d:pd(t[0]),t:t[1]})).filter(t=>(t.d-now)/864e5<=7&&(now-t.d)/864e5<=7).sort((a,b)=>Math.abs(a.d-now)-Math.abs(b.d-now))[0];
-const nextM=(HUB.TALKS||[]).map(t=>({d:pd(t[0]),t:t[1]})).filter(t=>t.d>now).sort((a,b)=>a.d-b.d)[0];
-let h=`<a class="pick" href="${go('Site toolbox talk, week of '+dl(mon))}">${ICON}<span><b>Site toolbox talk</b><small>Week of ${esc(ds(mon))} · with your supervisor or the principal contractor</small></span><span class="go">Sign in ›</span></a>`;
-h+=m?`<a class="pick navy" href="${go('Monthly all-staff toolbox talk: '+m.t+', '+dl(m.d))}">${ICON}<span><b>Monthly all-staff talk</b><small>${esc(m.t)} · ${esc(ds(m.d))}</small></span><span class="go">Sign in ›</span></a>`
- :`<div class="off"><b>Monthly all-staff talk</b><br>${nextM?'Next: '+esc(nextM.t)+', '+esc(nextM.d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'}))+'. Sign in opens that week.':'Starts January. Dates to come.'}</div>`;
+const m=(HUB.TALKS||[]).map(t=>({d:pd(t[0]),t:t[1]})).find(t=>t.d.getTime()===now.getTime());
+const today=new Date();today.setHours(0,0,0,0);
+let h=m?`<a class="pick" href="${go('Toolbox talk: '+m.t+', '+dl(m.d))}">${ICON}<span><b>${esc(m.t)}</b><small>Toolbox talk · ${esc(ds(m.d))}</small></span><span class="go">Sign in ›</span></a>`
+ :`<a class="pick" href="${go('Toolbox talk, '+dl(today))}">${ICON}<span><b>Toolbox talk</b><small>Today, ${esc(ds(today))}</small></span><span class="go">Sign in ›</span></a>`;
 document.getElementById('list').innerHTML=h;
 </script>
 </body>
