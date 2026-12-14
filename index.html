@@ -225,6 +225,28 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 @keyframes sabIn{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes sabPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 @media (prefers-reduced-motion:reduce){.sab,.sab .si{animation:none}}
+/* Christmas: night-sky strip with Santa's sleigh flying across, on the countdown card (December only, up to the shutdown). Own SVG drawing. */
+.alert.xmas{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;padding-top:0;overflow:hidden}
+.alert.xmas .sky{position:relative;grid-column:1/-1;margin:0 -16px 10px -22px;height:118px;background:radial-gradient(circle at 85% 30%,#3A4690 0 6%,transparent 6.5%),linear-gradient(#0F1438,#1E2761);overflow:hidden;border-radius:12px 12px 0 0}
+.alert.xmas .sky .moon{position:absolute;right:22px;top:12px;width:30px;height:30px;border-radius:50%;background:#FFF4D6;box-shadow:0 0 18px 4px rgba(255,244,214,.5)}
+.alert.xmas .sky .moon::after{content:'';position:absolute;left:9px;top:-3px;width:30px;height:30px;border-radius:50%;background:#1A2257}
+.alert.xmas .sky .st{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.2s ease-in-out infinite}
+.alert.xmas .sky .hills{position:absolute;left:0;right:0;bottom:0;height:22px}
+.alert.xmas .sky .msg{position:absolute;left:20px;bottom:22px;font:700 17px Lora,serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.alert.xmas .sky .msg em{font-style:normal;color:var(--or)}
+.alert.xmas .sleigh{position:absolute;top:2px;left:0;width:190px;height:52px;animation:fly 9s linear infinite}
+.alert.xmas .sleigh svg{width:100%;height:100%;animation:bob 1.2s ease-in-out infinite}
+.alert.xmas .leg{transform-box:fill-box;transform-origin:top center;animation:gal .45s ease-in-out infinite alternate}
+.alert.xmas .leg.b{animation-delay:-.22s}
+.alert.xmas .nose{animation:tw 1s ease-in-out infinite}
+.alert.xmas .snow{position:absolute;inset:0;pointer-events:none}
+.alert.xmas .snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.85;animation:snow linear infinite}
+@keyframes fly{0%{transform:translate(-200px,16px)}100%{transform:translate(520px,-2px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes gal{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes snow{to{transform:translate(var(--dx,8px),110px);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.alert.xmas .sleigh{animation:none;transform:translate(30px,20px)}.alert.xmas .sleigh svg,.alert.xmas .leg,.alert.xmas .snow,.alert.xmas .st,.alert.xmas .nose{animation:none}}
 </style>
 </head>
 <body>
@@ -445,11 +467,18 @@ function render(){
   if(!standalone&&!hid){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('a2hsHow').innerHTML=ios?'In Safari, tap <b>Share</b> then <b>Add to Home Screen</b>. It opens like an app.':'Tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>. It opens like an app.';$('a2hs').hidden=false}
   document.querySelectorAll('[data-leave]').forEach(a=>{if(LEAVE[a.dataset.leave])a.href='leave.html?b='+a.dataset.leave;else a.closest('.row').remove()});
   const cd=$('countdown');
+  // Christmas touch on the countdown card: December only, up to and including the shutdown day
+  const xm=BANNER.countdown&&today.getMonth()===11&&today<=pd(BANNER.countdown);
+  const XSLEIGH='<div class="sleigh" aria-hidden="true"><svg viewBox="-2 -6 172 50"><g transform="translate(128,0)"><g class="leg"><path d="M6 30 l-2 9" stroke="#C9A27A" stroke-width="2.4" stroke-linecap="round"/></g><g class="leg b"><path d="M11 30 l1 9" stroke="#C9A27A" stroke-width="2.4" stroke-linecap="round"/></g><g class="leg b"><path d="M20 30 l-2 9" stroke="#C9A27A" stroke-width="2.4" stroke-linecap="round"/></g><g class="leg"><path d="M25 30 l2 9" stroke="#C9A27A" stroke-width="2.4" stroke-linecap="round"/></g><ellipse cx="16" cy="26" rx="12" ry="6" fill="#C9A27A"/><path d="M25 24 q4 -8 8 -10" stroke="#C9A27A" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="35" cy="13" rx="5" ry="3.6" fill="#C9A27A"/><path d="M32 10 l-2 -7 M31 6 l-4 -1 M34 10 l1 -7 M35 5 l3 -2" stroke="#F2E2C9" stroke-width="1.6" stroke-linecap="round"/><circle class="nose" cx="40" cy="13.5" r="2.2" fill="#FF3B30"/></g><g transform="translate(86,0)"><g class="leg"><path d="M6 30 l-2 9" stroke="#C9A27A" stroke-width="2.4" stroke-linecap="round"/></g><g class="leg b"><path d="M11 30 l1 9" stroke="#C9A27A" stroke-width="2.4" stroke-linecap="round"/></g><g class="leg b"><path d="M20 30 l-2 9" stroke="#C9A27A" stroke-width="2.4" stroke-linecap="round"/></g><g class="leg"><path d="M25 30 l2 9" stroke="#C9A27A" stroke-width="2.4" stroke-linecap="round"/></g><ellipse cx="16" cy="26" rx="12" ry="6" fill="#C9A27A"/><path d="M25 24 q4 -8 8 -10" stroke="#C9A27A" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="35" cy="13" rx="5" ry="3.6" fill="#C9A27A"/><path d="M32 10 l-2 -7 M31 6 l-4 -1 M34 10 l1 -7 M35 5 l3 -2" stroke="#F2E2C9" stroke-width="1.6" stroke-linecap="round"/><circle cx="40" cy="13.5" r="1.6" fill="#3B2A1A"/></g><path d="M70 12 L100 24 M70 14 L142 24" stroke="#F7901E" stroke-width="1.2" fill="none"/><g transform="translate(0,0)"><path d="M8 18 h50 q8 0 10 -10 l4 0 q-2 18 -16 22 h-44 q-8 0 -4 -12z" fill="#B3261E"/><path d="M4 40 h60 q8 0 10 -6" stroke="#F7901E" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 30 v10 M54 30 v10" stroke="#F7901E" stroke-width="2"/><rect x="44" y="4" width="16" height="14" rx="3" fill="#2E7D32"/><path d="M52 4 v14" stroke="#F7901E" stroke-width="2"/><circle cx="30" cy="10" r="8" fill="#D32F2F"/><circle cx="30" cy="4" r="5.2" fill="#F5D0B5"/><path d="M24.5 5 q5.5 9 11 0 q-5.5 4 -11 0z" fill="#fff"/><path d="M25 1 q5 -9 12 -3 l-1 2 q-5 -3 -11 1z" fill="#D32F2F"/><circle cx="37.5" cy="-1" r="2.2" fill="#fff"/><path d="M24.5 0.8 h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g></svg></div>';
   if(BANNER.countdown){const days=Math.round((pd(BANNER.countdown)-today)/864e5);
     if(days>0){cd.innerHTML=`<b><span class="n">${days}</span>${days===1?'day':'days'}</b><span>${esc(BANNER.text)}</span>`}
     else if(days===0)cd.innerHTML=`<b>Today</b><span>${esc(BANNER.today||BANNER.text)}</span>`;
     else cd.remove();}
   else if(BANNER.text)cd.innerHTML=`<span>${esc(BANNER.text)}</span>`;else cd.remove();
+  if(xm&&cd.isConnected){cd.classList.add('xmas');
+    const stars=Array.from({length:12},(_,k)=>`<i class="st" style="left:${(k*8.3+4)%96}%;top:${(k*37)%55+6}px;animation-delay:-${k*0.3}s"></i>`).join('');
+    const snow=Array.from({length:16},(_,k)=>`<i style="left:${(k*6.7+2)%100}%;width:${2+k%3}px;height:${2+k%3}px;animation-duration:${5+k%4}s;animation-delay:-${(k*0.6)%5}s;--dx:${k%2?10:-8}px"></i>`).join('');
+    cd.insertAdjacentHTML('afterbegin',`<div class="sky" aria-hidden="true"><span class="moon"></span>${stars}${XSLEIGH}<span class="snow">${snow}</span><svg class="hills" viewBox="0 0 400 22" preserveAspectRatio="none"><path d="M0 22 V12 Q60 0 130 10 T260 8 T400 10 V22z" fill="#F2F5FC"/></svg><span class="msg">Merry Christmas <em>from all of us</em></span></div>`)}
   const nx=TALKS.find(t=>pd(t[0])>=today);
   if($('nextTalk'))$('nextTalk').innerHTML=nx?`<p><strong>Next all-staff talk: ${esc(fmt(pd(nx[0]),{weekday:'long',day:'numeric',month:'long'}))}</strong> · ${esc(nx[1])}</p>`:'';
   const docRow=d=>`<li><span class="dn">${DOC}<span>${esc(d[0])}${d[1]?`<small>${esc(d[1])}</small>`:''}</span></span><span class="dl">${d[2].map(f=>`<a class="pdf" href="docs/${f[1]}" target="_blank" rel="noopener"><i>PDF</i>${esc(f[0])}</a>`).join('')}</span></li>`;
