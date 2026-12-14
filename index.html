@@ -472,7 +472,10 @@ function render(){
   $('msMods').innerHTML=mods.map(card).join('');
   // Home safety alert bar: unread Safety alerts only (newest first); goes once they tap "I've read this"
   const sa=als.filter((o,k)=>ALERTS[k][2]==='Safety alert'&&!DONE[o.id]);
-  if(sa.length){const o=sa[0];$('sabWrap').innerHTML=`<details class="sab"><summary><span class="si" aria-hidden="true">⚠</span><span class="st"><small>${sa.length>1?sa.length+' safety alerts':'Safety alert'}</small><b>${esc(o.t)}</b></span><span class="sr">Read now ›</span></summary><div class="sb"><small>${esc(o.d)}</small>${o.msg?`<p>${esc(o.msg)}</p>`:''}<a class="btn" href="${o.h}" data-done="${o.id}">I've read this</a>${sa.length>1?`<p style="margin:12px 0 0"><a href="#mytraining">See all ${sa.length} alerts in My training ›</a></p>`:''}</div></details>`}
+  // Direct link for the 3CX message: mbestaff.github.io/#alert-<id> opens Home with that alert open (read or not)
+  const lk=location.hash.startsWith('#alert-')?als.find(o=>'#alert-'+o.id.slice(2)===location.hash):null;
+  if(lk){const k=sa.indexOf(lk);if(k>-1)sa.splice(k,1);sa.unshift(lk)}
+  if(sa.length){const o=sa[0];$('sabWrap').innerHTML=`<details class="sab"${lk?' open':''}><summary><span class="si" aria-hidden="true">⚠</span><span class="st"><small>${sa.length>1?sa.length+' safety alerts':'Safety alert'}</small><b>${esc(o.t)}</b></span><span class="sr">Read now ›</span></summary><div class="sb"><small>${esc(o.d)}</small>${o.msg?`<p>${esc(o.msg)}</p>`:''}<a class="btn" href="${o.h}" data-done="${o.id}">I've read this</a>${sa.length>1?`<p style="margin:12px 0 0"><a href="#mytraining">See all ${sa.length} alerts in My training ›</a></p>`:''}</div></details>`}
   $('msAlerts').innerHTML=als.length?als.map(card).join(''):'<p class="empty">No alerts or updates right now.</p>';
   const todo=[...als,...mods].filter(o=>!DONE[o.id]);
   $('msTodo').innerHTML=todo.length?todo.map(card).join(''):'<p class="empty">✓ You\'re up to date.</p>';
