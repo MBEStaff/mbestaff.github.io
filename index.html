@@ -235,7 +235,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 .alert.xmas .sky .msg{position:absolute;left:20px;bottom:22px;font:700 17px Lora,serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 .alert.xmas .sky .msg em{font-style:normal;color:var(--or)}
 .alert.xmas .sleigh{position:absolute;top:2px;left:0;width:190px;height:52px;animation:fly 9s linear infinite}
-.alert.xmas .sleigh svg{width:100%;height:100%;animation:bob 1.2s ease-in-out infinite}
+.alert.xmas .sleigh svg{width:100%;height:100%;animation:bob 1.2s ease-in-out infinite}.sleigh canvas{display:none;width:100%;height:100%}.sleigh.lot{top:-6px;width:230px;height:96px}.sleigh.lot svg{display:none}.sleigh.lot canvas{display:block}
 .alert.xmas .leg{transform-box:fill-box;transform-origin:top center;animation:gal .45s ease-in-out infinite alternate}
 .alert.xmas .leg.b{animation-delay:-.22s}
 .alert.xmas .nose{animation:tw 1s ease-in-out infinite}
@@ -553,6 +553,15 @@ window.addEventListener('hashchange',show);
 document.querySelectorAll('.brand a.logo').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),30)));
 render();show();
 }
+</script>
+<script type="module">
+// Christmas: kangaroos pulling the sleigh (free LottieFiles animation by G Bruce, Lottie Simple License). Falls back to our drawn sleigh if it can't load.
+const KROO='https://assets-v2.lottiefiles.com/a/46b51edc-1180-11ee-b62e-27efa5f32952/U9W5P1iF6U.lottie';
+const sl=document.querySelector('.sky .sleigh');
+if(sl){import('./vendor/dotlottie/index.js').then(({DotLottie})=>{DotLottie.setWasmUrl(new URL('vendor/dotlottie/dotlottie-player.wasm',location.href).href);
+ const c=document.createElement('canvas');c.width=460;c.height=192;sl.appendChild(c);
+ const d=new DotLottie({canvas:c,src:KROO,loop:true,autoplay:!matchMedia('(prefers-reduced-motion: reduce)').matches});
+ d.addEventListener('load',()=>sl.classList.add('lot'));}).catch(()=>{})}
 </script>
 </body>
 </html>
