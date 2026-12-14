@@ -225,6 +225,18 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 @keyframes sabIn{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes sabPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 @media (prefers-reduced-motion:reduce){.sab,.sab .si{animation:none}}
+/* Christmas: festive countdown card (only in December, up to the shutdown). Own SVG, brand colours, respects reduced motion. */
+.alert.xmas{position:relative;overflow:hidden;padding-right:84px}
+.alert.xmas .snow{position:absolute;inset:0;pointer-events:none}
+.alert.xmas .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#AFC3EE;opacity:.9;animation:snow linear infinite}
+@keyframes snow{to{transform:translate(var(--dx,10px),140px);opacity:0}}
+.alert.xmas .tree{position:absolute;right:10px;bottom:6px;width:66px;height:84px}
+.alert.xmas .tree .lt{animation:twinkle 1.6s ease-in-out infinite}
+.alert.xmas .tree .lt:nth-of-type(2n){animation-delay:.5s}.alert.xmas .tree .lt:nth-of-type(3n){animation-delay:1s}
+.alert.xmas .tree .star{transform-origin:33px 9px;animation:star 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}@keyframes star{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.alert.xmas .greet{display:block;font-weight:900;color:var(--navy);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.alert.xmas .snow{display:none}.alert.xmas .tree .lt,.alert.xmas .tree .star{animation:none}}
 </style>
 </head>
 <body>
@@ -445,11 +457,16 @@ function render(){
   if(!standalone&&!hid){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);$('a2hsHow').innerHTML=ios?'In Safari, tap <b>Share</b> then <b>Add to Home Screen</b>. It opens like an app.':'Tap the <b>&#8942;</b> menu, then <b>Add to Home screen</b>. It opens like an app.';$('a2hs').hidden=false}
   document.querySelectorAll('[data-leave]').forEach(a=>{if(LEAVE[a.dataset.leave])a.href='leave.html?b='+a.dataset.leave;else a.closest('.row').remove()});
   const cd=$('countdown');
+  // Christmas touch on the countdown card: December only, up to and including the shutdown day
+  const xm=BANNER.countdown&&today.getMonth()===11&&today<=pd(BANNER.countdown);
+  const XTREE='<svg class="tree" viewBox="0 0 66 84" aria-hidden="true"><rect x="29" y="70" width="8" height="12" rx="2" fill="#8B5A2B"/><path d="M33 10 L8 46 H20 L4 70 H62 L46 46 H58 Z" fill="#2E7D32"/><path class="star" d="M33 2l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#F7901E"/><circle class="lt" cx="26" cy="34" r="3" fill="#F7901E"/><circle class="lt" cx="40" cy="40" r="3" fill="#fff"/><circle class="lt" cx="20" cy="58" r="3" fill="#B3261E"/><circle class="lt" cx="34" cy="54" r="3" fill="#F7901E"/><circle class="lt" cx="47" cy="62" r="3" fill="#fff"/><circle class="lt" cx="30" cy="66" r="3" fill="#F7901E"/></svg>';
   if(BANNER.countdown){const days=Math.round((pd(BANNER.countdown)-today)/864e5);
     if(days>0){cd.innerHTML=`<b><span class="n">${days}</span>${days===1?'day':'days'}</b><span>${esc(BANNER.text)}</span>`}
     else if(days===0)cd.innerHTML=`<b>Today</b><span>${esc(BANNER.today||BANNER.text)}</span>`;
     else cd.remove();}
   else if(BANNER.text)cd.innerHTML=`<span>${esc(BANNER.text)}</span>`;else cd.remove();
+  if(xm&&cd.isConnected){cd.classList.add('xmas');const sp=cd.querySelector(':scope > span:last-of-type');if(sp)sp.insertAdjacentHTML('beforeend','<span class="greet">Merry Christmas from all of us 🎄</span>');
+    cd.insertAdjacentHTML('beforeend',XTREE+'<span class="snow" aria-hidden="true">'+Array.from({length:14},(_,k)=>`<i style="left:${(k*7.3+3)%100}%;animation-duration:${4+k%5}s;animation-delay:-${(k*0.7)%5}s;--dx:${k%2?12:-10}px;width:${4+k%3*2}px;height:${4+k%3*2}px"></i>`).join('')+'</span>')}
   const nx=TALKS.find(t=>pd(t[0])>=today);
   if($('nextTalk'))$('nextTalk').innerHTML=nx?`<p><strong>Next all-staff talk: ${esc(fmt(pd(nx[0]),{weekday:'long',day:'numeric',month:'long'}))}</strong> · ${esc(nx[1])}</p>`:'';
   const docRow=d=>`<li><span class="dn">${DOC}<span>${esc(d[0])}${d[1]?`<small>${esc(d[1])}</small>`:''}</span></span><span class="dl">${d[2].map(f=>`<a class="pdf" href="docs/${f[1]}" target="_blank" rel="noopener"><i>PDF</i>${esc(f[0])}</a>`).join('')}</span></li>`;
