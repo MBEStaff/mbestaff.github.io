@@ -213,6 +213,18 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 .hot{background:#FDECEA;border-left:5px solid var(--red);border-radius:10px;padding:10px 12px;margin:10px 0 0;color:#5A1410}
 @media(min-width:760px){.rp{grid-template-columns:1fr 1fr}}
 .ackb{flex-basis:100%;display:block;margin:8px 0 2px;padding:10px 12px;border-radius:12px;background:#FFF4E6;border:2px solid #F7901E;color:#141A47;font-weight:900;text-align:center;text-decoration:none}.acka{flex-basis:100%;display:block;margin:6px 0 2px;color:#5A6472}
+/* Safety alert bar (Home): shows unread Safety alerts from ALERTS. Still text, slides in once, icon pulses. */
+.sab{background:var(--red,#B3261E);color:#fff;border-radius:16px;margin:0 0 14px;box-shadow:0 8px 20px rgba(179,38,30,.35);overflow:hidden;animation:sabIn .5s cubic-bezier(.2,.8,.2,1)}
+.sab summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}.sab summary::-webkit-details-marker{display:none}
+.sab .si{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#fff;color:#B3261E;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;animation:sabPulse 1.6s ease-in-out 4}
+.sab .st{flex:1;min-width:0}.sab .st small{display:block;font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}.sab .st b{display:block;font-size:17px;line-height:1.25}
+.sab .sr{flex:0 0 auto;background:#fff;color:#B3261E;font-weight:900;font-size:14px;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.sab[open] .sr{display:none}
+.sab .sb{background:#fff;color:#1F2933;padding:14px 16px 16px}.sab .sb p{margin:0 0 12px;font-size:16px;line-height:1.45}.sab .sb small{display:block;color:#6B7280;margin-bottom:8px}
+.sab .sb .btn{display:flex;align-items:center;justify-content:center;width:100%}
+@keyframes sabIn{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sabPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.sab,.sab .si{animation:none}}
 </style>
 </head>
 <body>
@@ -227,6 +239,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 <main class="wrap">
 
 <section class="view" id="v-home">
+  <div id="sabWrap"></div>
   <div class="alert" id="countdown"></div>
   <div class="tiles">
     <a class="tile" href="sick.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Sick today?</b><span>Text us before your start time</span></a>
@@ -457,6 +470,9 @@ function render(){
   const als=ALERTS.map(a=>({id:'a-'+a[0],t:a[3],d:a[2]+' · '+fd(a[1]),msg:a[4],b:"I've read this",h:'signon.html?ack=read&type='+encodeURIComponent(a[2])+'&item='+encodeURIComponent(a[2]+': '+a[3]),track:1,mark:1}));
   $('msTalks').innerHTML=talks.map(card).join('');
   $('msMods').innerHTML=mods.map(card).join('');
+  // Home safety alert bar: unread Safety alerts only (newest first); goes once they tap "I've read this"
+  const sa=als.filter((o,k)=>ALERTS[k][2]==='Safety alert'&&!DONE[o.id]);
+  if(sa.length){const o=sa[0];$('sabWrap').innerHTML=`<details class="sab"><summary><span class="si" aria-hidden="true">⚠</span><span class="st"><small>${sa.length>1?sa.length+' safety alerts':'Safety alert'}</small><b>${esc(o.t)}</b></span><span class="sr">Read now ›</span></summary><div class="sb"><small>${esc(o.d)}</small>${o.msg?`<p>${esc(o.msg)}</p>`:''}<a class="btn" href="${o.h}" data-done="${o.id}">I've read this</a>${sa.length>1?`<p style="margin:12px 0 0"><a href="#mytraining">See all ${sa.length} alerts in My training ›</a></p>`:''}</div></details>`}
   $('msAlerts').innerHTML=als.length?als.map(card).join(''):'<p class="empty">No alerts or updates right now.</p>';
   const todo=[...als,...mods].filter(o=>!DONE[o.id]);
   $('msTodo').innerHTML=todo.length?todo.map(card).join(''):'<p class="empty">✓ You\'re up to date.</p>';
