@@ -68,7 +68,11 @@ iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fff}
 <script>
 // Microsoft Form "Staff Hub sign-on" (Shan builds it: see Staff hub/2026-12-13_MBE_MS Forms build guide - Sign-on.md).
 // Paste the pre-filled link's parts here: url = the link up to and including id=...; q = the r... parameter names for each question.
-const FORM={url:'',q:{item:'',type:'',name:'',biz:'',conf:''}};
+const FORM={url:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQlFURVZIR0VXNlRZWks2TUhKWFY1RDJMWC4u',
+ q:{item:'r6ae60ac0b4cb49ea9044564db2e5df54',type:'r2b6510057aba45a09e38e7985fcca7a5',name:'r5e5e593cb55e4c319aa9e64e2b7be372',biz:'r6be33c3d6550499c869d93b2e1b566f0',conf:'r6c4d00e6be294170952009ad6ed5b2a7'},
+ choice:{type:1,biz:1,conf:1},
+ // hub value -> the form's exact choice wording
+ map:{'Toolbox talk':'Toolbox Talk','Policy update':'Policy or other update','Security & Fire':'MBE Security & Fire','Signed in':'Signed in or on','Read':'Read and understood'}};
 const P=new URLSearchParams(location.search),ITEM=P.get('item')||'Toolbox talk',ACK=P.get('ack')||'talk';
 const TYPE=ACK==='talk'?'Toolbox talk':ACK==='training'?'Training':ACK==='done'?'2-minute safety':(P.get('type')||'Safety alert');
 const CONF=(ACK==='talk'||ACK==='training')?'Signed in':ACK==='done'?'Completed':'Read';
@@ -77,7 +81,7 @@ if(ACK==='talk'||ACK==='training')document.querySelector('.top a').href='signin.
 $('item').textContent=ITEM;$('kind').textContent=(ACK==='talk'||ACK==='training')?'Signing in to':ACK==='done'?'Completing':'Confirming you\'ve read';$('h').textContent=(ACK==='talk'||ACK==='training')?'Sign in':ACK==='done'?'Mark complete':"I've read this";document.title='Staff Hub: '+$('h').textContent;
 const show=s=>document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));
 const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'},{id:'biz',t:'Which business?',type:'chips',o:['MBElectrical','Security & Fire'],req:1}]);
-function link(me){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k])u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
+function link(me){let u=FORM.url;const add=(k,v)=>{if(!FORM.q[k])return;v=FORM.map[v]||v;u+='&'+FORM.q[k]+'='+encodeURIComponent(FORM.choice[k]?'"'+v+'"':v)};
  add('item',ITEM);add('type',TYPE);add('name',me.name);add('biz',me.biz);add('conf',CONF);return u}
 function go(){const me=HUB.me();if(!FORM.url){show('sSoon');return}if(!me.name||!me.biz){ME.load({name:me.name||'',biz:me.biz?[me.biz]:[]});show('sMe');return}
  const u=link(me);$('fr').src=u+'&embed=true';$('full').href=u;show('sForm')}
