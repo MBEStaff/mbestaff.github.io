@@ -161,6 +161,7 @@ body:not([data-v=home]) .hero .pk,body:not([data-v=home]) .hero .ps{display:bloc
 body:not([data-v=home]) .hero h1{font-size:36px}
 body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 .view>.kicker,.view>h2,.view>.sub{display:none}
+.brand a.logo{display:contents}
 .libintro{margin-bottom:14px}.libintro ul{padding-left:20px;margin:8px 0 0}.libintro li{margin:8px 0}.libintro li ul{padding-left:18px;margin:4px 0 0}.libintro li li{margin:5px 0}
 .card h3[class^=i-]{position:relative;display:flex;align-items:center;min-height:44px;padding-left:56px;margin-bottom:10px}
 .card h3[class^=i-]::before{content:"";position:absolute;left:0;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:var(--navy)}
@@ -215,7 +216,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 </style>
 </head>
 <body>
-<div class="brand"><div class="wrap"><img alt="MBElectrical" src="mbe-logo.png" width="412" height="100"><i class="sep" aria-hidden="true"></i><img alt="MBE Security &amp; Fire" src="sf-logo.png" width="313" height="150"></div></div>
+<div class="brand"><div class="wrap"><a href="#home" class="logo" aria-label="Staff Hub home"><img alt="MBElectrical" src="mbe-logo.png" width="412" height="100"></a><i class="sep" aria-hidden="true"></i><a href="#home" class="logo" aria-label="Staff Hub home"><img alt="MBE Security &amp; Fire" src="sf-logo.png" width="313" height="150"></a></div></div>
 <header class="hero">
   <i class="c1" aria-hidden="true"></i><i class="c2" aria-hidden="true"></i>
   <div class="wrap"><p class="pk" id="pk"></p><h1 id="ph">Staff Hub</h1><p class="hello" id="hello"></p><p class="ps" id="ps"></p></div>
@@ -498,6 +499,7 @@ document.addEventListener('click',e=>{
   if(g){e.preventDefault();const h=g.getAttribute('href');if(location.hash!==h)location.hash=h;else show();setTimeout(()=>goTo(g.dataset.go),80)}
 });
 window.addEventListener('hashchange',show);
+document.querySelectorAll('.brand a.logo').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),30)));
 render();show();
 }
 </script>
