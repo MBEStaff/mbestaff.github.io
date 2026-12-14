@@ -51,17 +51,22 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .scr{display:none}.scr.on{display:block}
 .saved{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0}
 
-.item{font:700 20px/1.3 Lora,Georgia,serif;color:var(--navy);margin:4px 0 0}
-iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fff}
+.item{font:700 19px/1.25 Lora,Georgia,serif;color:var(--navy);margin:0}
+.who{font-size:15px;color:var(--mute);margin:2px 0 0}.who a{color:var(--navy);font-weight:700}
+.top.slim{padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:12px}
+.top.slim h1{font:700 20px Lora,Georgia,serif;margin:0}
+main.slim{padding:8px 8px 24px}
+.head{padding:10px 8px 8px}
+iframe{display:block;width:100%;height:760px;border:0;background:#fff;border-radius:12px}
 </style>
 </head>
 <body>
-<header class="top"><a href="index.html#mytraining">‹ Staff Hub</a><h1 id="h">Sign on</h1><p>No password needed. Takes a few seconds.</p></header>
-<main>
-<div class="card"><span class="hint" id="kind">Signing for</span><p class="item" id="item"></p></div>
-<section class="scr" id="sMe"><div class="card"><div id="fMe"></div><button class="btn or" id="next" style="margin-top:14px">Next</button><p class="err" id="err">Please answer the questions marked in red.</p><p class="saved">Your name is remembered on this phone, so next time it's one tap.</p></div></section>
-<section class="scr" id="sForm"><div class="card" style="padding:8px"><p class="hint" style="margin:6px 8px 10px">Everything is filled in. Tap <b>Submit</b> at the bottom.</p><iframe id="fr" title="Sign-on form"></iframe></div>
- <p class="saved"><a href="#" id="full">Form not showing? Open it full screen</a> · <a href="#" id="notme">Not you? Change name</a></p></section>
+<header class="top slim"><a href="index.html#mytraining">‹ Back</a><h1 id="h">Sign in</h1></header>
+<main class="slim">
+<div class="head"><p class="item" id="item"></p><p class="who" id="who" hidden>Signing in as <b id="whoN"></b> · <a href="#" id="notme">Not you?</a></p></div>
+<section class="scr" id="sMe"><div class="card"><div id="fMe"></div><button class="btn or" id="next" style="margin-top:14px">Next</button><p class="err" id="err">Please answer the questions marked in red.</p><p class="saved">Your name is remembered on this phone, so next time you just tap Submit.</p></div></section>
+<section class="scr" id="sForm"><iframe id="fr" title="Sign-in form"></iframe>
+ <p class="saved"><a href="#" id="full">Form not showing? Open it full screen</a></p></section>
 <section class="scr" id="sSoon"><div class="card"><p><b>This is being set up and opens soon.</b> Nothing to do for now. Thanks for checking in.</p><a class="btn ghost" href="index.html#mytraining">Back to My training</a></div></section>
 </main>
 <script src="flow.js"></script>
@@ -69,25 +74,24 @@ iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fff}
 // Microsoft Form "Staff Hub sign-on" (Shan builds it: see Staff hub/2026-12-13_MBE_MS Forms build guide - Sign-on.md).
 // Paste the pre-filled link's parts here: url = the link up to and including id=...; q = the r... parameter names for each question.
 const FORM={url:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQlFURVZIR0VXNlRZWks2TUhKWFY1RDJMWC4u',
- q:{item:'r6ae60ac0b4cb49ea9044564db2e5df54',type:'r2b6510057aba45a09e38e7985fcca7a5',name:'r5e5e593cb55e4c319aa9e64e2b7be372',biz:'r6be33c3d6550499c869d93b2e1b566f0',conf:'r6c4d00e6be294170952009ad6ed5b2a7'},
- choice:{type:1,biz:1,conf:1},
- // hub value -> the form's exact choice wording
- map:{'Toolbox talk':'Toolbox Talk','Policy update':'Policy or other update','Security & Fire':'MBE Security & Fire','Signed in':'Signed in or on','Read':'Read and understood'}};
+ // 14/12 Shan trimmed the form to 3 questions: Item, Your name, Anything to raise? (business comes from the register's Staff tab)
+ q:{item:'r6ae60ac0b4cb49ea9044564db2e5df54',name:'r5e5e593cb55e4c319aa9e64e2b7be372'}};
 const P=new URLSearchParams(location.search),ITEM=P.get('item')||'Toolbox talk',ACK=P.get('ack')||'talk';
-const TYPE=ACK==='talk'?'Toolbox talk':ACK==='training'?'Training':ACK==='done'?'2-minute safety':(P.get('type')||'Safety alert');
-const CONF=(ACK==='talk'||ACK==='training')?'Signed in':ACK==='done'?'Completed':'Read';
+// The item says what it is, so staff never pick a type.
+const FITEM=ACK==='done'&&!/^(2-minute|Weekly)/i.test(ITEM)?'2-minute safety: '+ITEM:ITEM;
 const $=i=>document.getElementById(i);
 if(ACK==='talk'||ACK==='training')document.querySelector('.top a').href='signin.html';
-$('item').textContent=ITEM;$('kind').textContent=(ACK==='talk'||ACK==='training')?'Signing in to':ACK==='done'?'Completing':'Confirming you\'ve read';$('h').textContent=(ACK==='talk'||ACK==='training')?'Sign in':ACK==='done'?'Mark complete':"I've read this";document.title='Staff Hub: '+$('h').textContent;
+$('item').textContent=FITEM;$('h').textContent=(ACK==='talk'||ACK==='training')?'Sign in':ACK==='done'?'Mark complete':"I've read this";document.title='Staff Hub: '+$('h').textContent;
 const show=s=>document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));
-const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'},{id:'biz',t:'Which business?',type:'chips',o:['MBElectrical','Security & Fire'],req:1}]);
-function link(me){let u=FORM.url;const add=(k,v)=>{if(!FORM.q[k])return;v=FORM.map[v]||v;u+='&'+FORM.q[k]+'='+encodeURIComponent(FORM.choice[k]?'"'+v+'"':v)};
- add('item',ITEM);add('type',TYPE);add('name',me.name);add('biz',me.biz);add('conf',CONF);return u}
-function go(){const me=HUB.me();if(!FORM.url){show('sSoon');return}if(!me.name||!me.biz){ME.load({name:me.name||'',biz:me.biz?[me.biz]:[]});show('sMe');return}
+const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'}]);
+function link(me){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k])u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
+ add('item',FITEM);add('name',me.name);return u}
+function go(){const me=HUB.me();if(!FORM.url){show('sSoon');return}if(!me.name){$('who').hidden=true;ME.load({name:''});show('sMe');return}
+ $('whoN').textContent=me.name;$('who').hidden=false;
  const u=link(me);$('fr').src=u+'&embed=true';$('full').href=u;show('sForm')}
-$('next').onclick=()=>{const ok=ME.validate('x');$('err').style.display=ok?'none':'block';if(!ok)return;const d=ME.dump();HUB.saveMe({name:d.name.trim(),biz:d.biz[0]});go()};
+$('next').onclick=()=>{const ok=ME.validate('x');$('err').style.display=ok?'none':'block';if(!ok)return;const d=ME.dump();HUB.saveMe({name:d.name.trim()});go()};
 $('full').onclick=e=>{e.preventDefault();location.href=$('full').href};
-$('notme').onclick=e=>{e.preventDefault();const me=HUB.me();ME.load({name:me.name||'',biz:me.biz?[me.biz]:[]});show('sMe')};
+$('notme').onclick=e=>{e.preventDefault();const me=HUB.me();$('who').hidden=true;ME.load({name:me.name||''});show('sMe')};
 go();
 </script>
 </body>
