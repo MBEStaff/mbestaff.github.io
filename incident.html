@@ -69,10 +69,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 
 <section class="scr on" id="sA">
  <div class="tip" id="resume" hidden><b>You have an incident to finish.</b><br><a class="btn or" href="#" id="goResume" style="margin-top:10px">Add the details</a></div>
- <div class="hot"><b>Someone hurt or in danger?</b>Follow the <a href="index.html#safety">Emergency or Someone hurt steps</a> first. Then come back to this.<br><br><a class="btn red" href="tel:000">Call 000</a></div>
+ <div class="hot"><b>Anyone hurt? Ring first.</b>Call 000 in an emergency, then ring your supervisor. Send this after the call, as the written record. For a near miss or something minor, just send this.<br><br><a class="btn red" href="tel:000">Call 000</a><a class="btn ghost" href="tel:+61880887933" style="margin-top:10px">Can't reach your supervisor? Call the office</a></div>
  <div class="card"><div id="fA"></div></div>
  <div class="card">
   <div class="tip" style="margin:0 0 14px"><b style="display:block;font-size:18px;color:var(--navy)">📷 Got photos? Add them next</b>When you tap Send as SMS, a text message opens with the alert already written in.<br>1. Tap the <b>camera</b> or <b>+</b> and add your photos.<br>2. Then press <b>Send</b>.</div>
+  <p class="hot" id="ringFirst" hidden style="margin:0 0 12px"><b>Rung your supervisor yet?</b>Someone is hurt, so ring first. Then send this.</p>
   <button class="btn or" data-send="sms" data-for="A">Send as SMS</button>
   <button class="btn ghost" data-send="mail" data-for="A">Or send it by email</button>
   <p class="err" id="errA">Please answer the questions marked in red.</p>
@@ -211,6 +212,7 @@ document.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{
   try{localStorage.removeItem(KEY)}catch(e){}
   show('sD');try{sessionStorage.setItem('incStep','sD')}catch(e){}setTimeout(()=>{location.href=linkC},900)}
 });
+document.addEventListener('click',()=>setTimeout(()=>{const r=$('ringFirst');if(r)r.hidden=!((A.dump().hurt||[]).includes('Yes'))},0));
 </script>
 </body>
 </html>
