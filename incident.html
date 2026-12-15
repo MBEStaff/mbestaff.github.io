@@ -120,10 +120,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 const KIND=['Someone hurt or unwell','Near miss: no one hurt, but could have been','Electric shock (any, even a tingle)','Vehicle accident','Damage to equipment or property','Something else'];
 const BIZ=['MBElectrical','Security & Fire'];
 const QA=[
- {id:'kind',t:'What happened?',hint:'Tap all that fit',type:'multi',o:KIND,req:1,k:'What happened',
+ {id:'name',t:'Your name',hint:'Remembered on this phone for next time',type:'text',req:1,ac:'name',k:'Name'},
+ {id:'hurt',t:'Is anyone hurt?',type:'chips',o:['No','Yes'],req:1,k:'Anyone hurt'},
+ {id:'kind',t:'What happened?',hint:'Tap all that fit',type:'multi',o:KIND,k:'What happened',
   after:'<div class="hot shock" id="shockA"><b>Any electric shock, even a tingle</b>Tell your supervisor now. Don\'t wait for this.</div>'},
- {id:'where',t:'Where?',hint:'Site or job, and the spot',type:'text',req:1,loc:1,k:'Where'},
- {id:'hurt',t:'Is anyone hurt?',type:'chips',o:['No','Yes'],req:1,k:'Anyone hurt'}
+ {id:'where',t:'Where?',hint:'Site or job, and the spot',type:'text',loc:1,k:'Where'}
 ];
 const veh=V=>(V.type||[]).includes('Vehicle accident'),oth=V=>veh(V)&&(V.other||[]).includes('Yes'),hurt=V=>(V.hurt||[]).includes('Yes');
 const QC=[
@@ -180,10 +181,11 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),a:A.du
 function draft(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&Date.now()-d.t<3*864e5?d:null}catch(e){return null}}
 function show(s){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));$('sub').textContent=s==='sC'?'Step 2: the details. Saved as you go.':s==='sD'?'Thanks for reporting it.':'Step 1: a quick alert. About 30 seconds. No sign-in.';$('h').textContent=s==='sC'?'Incident details':'Report an incident';window.scrollTo(0,0)}
 function toC(){const d=C.dump(),a=A.dump(),me=HUB.me();
- if(!(d.type||[]).length&&(a.kind||[]).length)d.type=a.kind;if(!d.where&&a.where)d.where=a.where;if(!d._map&&a._map)d._map=a._map;if(!(d.hurt||[]).length&&(a.hurt||[]).length)d.hurt=a.hurt;
+ if(!(d.type||[]).length&&(a.kind||[]).length)d.type=a.kind;if(!d.where&&a.where)d.where=a.where;if(!d._map&&a._map)d._map=a._map;if(!(d.hurt||[]).length&&(a.hurt||[]).length)d.hurt=a.hurt;if(!d.name&&a.name)d.name=a.name;
  for(const k of ['name','role','phone'])if(!d[k]&&me[k])d[k]=me[k];if(!(d.biz||[]).length&&me.biz)d.biz=[me.biz];
  C.load(d);$('noAlert').hidden=ALERT;show('sC')}
 const dd=draft();if(dd){ALERT=!!dd.alert;A.load(dd.a);C.load(dd.c);$('resume').hidden=false}
+{const nm=HUB.me().name;if(nm&&!A.dump().name)A.set('name',nm)}
 if(new URLSearchParams(location.search).get('full'))toC();
 try{const st=sessionStorage.getItem('incStep');if(st){sessionStorage.removeItem('incStep');show(st)}}catch(e){}
 $('goA').onclick=e=>{e.preventDefault();save();show('sA')};
@@ -196,8 +198,9 @@ $('photosC').onclick=e=>{e.preventDefault();if(photoC)location.href=photoC};
 document.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{
  const via=b.dataset.send,F=b.dataset.for==='A'?A:C,ok=F.validate(via);$('err'+b.dataset.for).style.display=ok?'none':'block';if(!ok)return;
  if(b.dataset.for==='A'){
-  const body='INCIDENT ALERT (Staff Hub) '+HUB.stamp()+'\n'+A.lines()+'Full details to follow.';
-  linkA=via==='mail'?HUB.mail('Incident alert - '+A.val(QA[1]).slice(0,40),body):HUB.sms(body);ALERT=true;save();show('sB');try{sessionStorage.setItem('incStep','sB')}catch(e){}setTimeout(()=>{location.href=linkA},900)}
+  const ad=A.dump();HUB.saveMe({name:ad.name});
+  const body=((ad.hurt||[]).includes('Yes')?'SOMEONE HURT - PLEASE CALL ME\n':'')+'INCIDENT ALERT (Staff Hub) '+HUB.stamp()+'\n'+A.lines()+'Full details to follow.';
+  linkA=via==='mail'?HUB.mail('Incident alert - '+A.val(QA.find(q=>q.id==='where')).slice(0,40),body):HUB.sms(body);ALERT=true;save();show('sB');try{sessionStorage.setItem('incStep','sB')}catch(e){}setTimeout(()=>{location.href=linkA},900)}
  else{
   const body='INCIDENT DETAILS (Staff Hub) '+HUB.stamp()+'\n'+C.lines();const d=C.dump();
   HUB.saveMe({name:d.name,role:d.role,phone:d.phone,biz:(d.biz||[])[0]});
