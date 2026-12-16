@@ -563,5 +563,6 @@ if(sl){import('./vendor/dotlottie/index.js').then(({DotLottie})=>{DotLottie.setW
  const d=new DotLottie({canvas:c,src:KROO,loop:true,autoplay:!matchMedia('(prefers-reduced-motion: reduce)').matches});
  d.addEventListener('load',()=>sl.classList.add('lot'));}).catch(()=>{})}
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
