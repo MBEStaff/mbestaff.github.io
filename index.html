@@ -58,6 +58,7 @@ main{padding:20px 0 24px}
 .tile span{color:var(--sky);font-size:15px;line-height:1.35}
 .tile svg{width:46px;height:46px;padding:11px;border-radius:50%;background:var(--or);color:var(--navy);flex:none}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:auto;background:var(--or)}.tile.wide b{color:var(--navy2)}.tile.wide span{color:var(--navy2);display:block}.tile.wide svg{background:var(--navy);color:#fff}
+.tile.wide.sup{background:var(--navy)}.tile.wide.sup b{color:#fff}.tile.wide.sup span{color:var(--sky)}.tile.wide.sup svg{background:var(--or);color:var(--navy)}
 .tile.sos{background:var(--red)}.tile.sos span{color:#FFE1E1}.tile.sos svg{background:#fff;color:var(--red)}
 /* cards */
 .grid2{display:grid;gap:14px;margin-top:14px}
@@ -269,14 +270,13 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <a class="tile" href="#safety" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Report it</b><span>Hazard, incident or near miss</span></a>
     <a class="tile" href="#safety" data-go="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><b>Quick guides</b><span>Step-by-step cards for the job</span></a>
     <a class="tile wide" href="signin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><div><b>Sign in</b><span>Toolbox talk or training</span></div></a>
+    <a class="tile wide sup" href="supervisors.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Supervisors</b><span>Tickets, licences and site readiness. Access code needed</span></div></a>
   </div>
   <div class="a2hs" id="a2hs" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong><p id="a2hsHow"></p></div>
   <div class="grid2">
     <div class="card news span2"><h3 class="i-news">What's new</h3><div id="news"></div></div>
     <div class="card span2"><h3 class="i-book">Staff Library</h3><p class="note">Our WHS management system, in the same folders as the master.</p>
       <div class="links"><a href="#safety" data-go="guides">Quick guides</a><a href="#library" data-go="w1">Handbook</a><a href="#library" data-go="pols-card">Policies</a><a href="#library" data-go="forms-card">Forms</a><a href="#mytraining">My training</a></div></div>
-    <div class="card span2"><h3 class="i-book">Supervisors &#128274;</h3><p class="note">Who holds which tickets and who's ready for which site. For supervisors and the office: you'll need the access code from Shan.</p>
-      <div class="row"><a class="btn ghost" href="supervisors.html">Open supervisor dashboard</a></div></div>
   </div>
 </section>
 

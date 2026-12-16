@@ -1,4 +1,4 @@
-// MBE Staff Hub service worker: lets phones and computers install the hub as an app.
+// MBE Staff Hub service worker v2 (17/12/2026): lets phones and computers install the hub as an app.
 // Always goes to the network, so staff never see an old page. Nothing is cached.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
