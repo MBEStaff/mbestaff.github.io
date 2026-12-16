@@ -34,6 +34,8 @@ a{color:var(--navy)}
 .hero .wrap{position:relative;padding-top:22px;padding-bottom:26px}
 .hero h1{font-size:44px;color:#fff;margin:0 0 6px}
 .hello{margin:0;color:var(--sky);font:700 17px Lato,sans-serif}.hello b{color:#fff}
+.hero .mgr{position:absolute;right:16px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--or);color:var(--navy2);font:900 14px Lato,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.hero .mgr svg{width:16px;height:16px}
+body:not([data-v=home]) .hero .mgr{display:none}
 .hero .c1,.hero .c2{position:absolute;border-radius:50%;background:var(--navy2);pointer-events:none}
 .hero .c1{width:260px;height:260px;right:-90px;top:-110px}
 .hero .c2{width:150px;height:150px;right:30px;bottom:-95px;background:#2A3577}
@@ -58,7 +60,6 @@ main{padding:20px 0 24px}
 .tile span{color:var(--sky);font-size:15px;line-height:1.35}
 .tile svg{width:46px;height:46px;padding:11px;border-radius:50%;background:var(--or);color:var(--navy);flex:none}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:auto;background:var(--or)}.tile.wide b{color:var(--navy2)}.tile.wide span{color:var(--navy2);display:block}.tile.wide svg{background:var(--navy);color:#fff}
-.tile.wide.sup{background:var(--navy)}.tile.wide.sup b{color:#fff}.tile.wide.sup span{color:var(--sky)}.tile.wide.sup svg{background:var(--or);color:var(--navy)}
 .tile.sos{background:var(--red)}.tile.sos span{color:#FFE1E1}.tile.sos svg{background:#fff;color:var(--red)}
 /* cards */
 .grid2{display:grid;gap:14px;margin-top:14px}
@@ -254,7 +255,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 <div class="brand"><div class="wrap"><a href="#home" class="logo" aria-label="Staff Hub home"><img alt="MBElectrical" src="mbe-logo.png" width="412" height="100"></a><i class="sep" aria-hidden="true"></i><a href="#home" class="logo" aria-label="Staff Hub home"><img alt="MBE Security &amp; Fire" src="sf-logo.png" width="313" height="150"></a></div></div>
 <header class="hero">
   <i class="c1" aria-hidden="true"></i><i class="c2" aria-hidden="true"></i>
-  <div class="wrap"><p class="pk" id="pk"></p><h1 id="ph">Staff Hub</h1><p class="hello" id="hello"></p><p class="ps" id="ps"></p></div>
+  <div class="wrap"><a class="mgr" href="supervisors.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Managers login</a><p class="pk" id="pk"></p><h1 id="ph">Staff Hub</h1><p class="hello" id="hello"></p><p class="ps" id="ps"></p></div>
 </header>
 <!-- DRAFT bar: delete this line on launch day -->
 <div class="draft">Draft for review. Not shared with staff yet.</div>
@@ -270,7 +271,6 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <a class="tile" href="#safety" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Report it</b><span>Hazard, incident or near miss</span></a>
     <a class="tile" href="#safety" data-go="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><b>Quick guides</b><span>Step-by-step cards for the job</span></a>
     <a class="tile wide" href="signin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><div><b>Sign in</b><span>Toolbox talk or training</span></div></a>
-    <a class="tile wide sup" href="supervisors.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Supervisors</b><span>Tickets, licences and site readiness. Access code needed</span></div></a>
   </div>
   <div class="a2hs" id="a2hs" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong><p id="a2hsHow"></p></div>
   <div class="grid2">
