@@ -50,6 +50,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
 .scr{display:none}.scr.on{display:block}
 .saved{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0}
+.who{margin:0 0 10px;font-size:15px;color:var(--mute)}.who a{color:var(--navy);font-weight:700}
+iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-radius:12px}
 </style>
 </head>
 <body>
@@ -76,9 +78,41 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
   <p>Get well soon.</p>
  </div>
 </section>
+<section class="scr" id="sMe">
+ <div class="card"><div id="fMe"></div><button class="btn or" id="next">Next</button><p class="err" id="err2">Please answer the questions marked in red.</p>
+ <p class="saved">Remembered on this phone, so next time it's already filled in.</p></div>
+</section>
+<section class="scr" id="sForm">
+ <p class="who" id="who">Sending as <b id="whoN"></b> · <a href="#" id="notme">Not you?</a></p>
+ <iframe id="fr" title="Sick today form"></iframe>
+ <p class="saved"><a href="#" id="full">Form not showing? Open it full screen</a></p>
+ <div class="card" style="margin-top:12px">
+  <div class="tip" style="margin:0 0 12px"><b>Medical certificate (or stat dec) to hr@mbelectrical.net.au</b><br>Needed for every absence, however short.</div>
+  <a class="btn or" href="#" id="mc2">Email my medical certificate</a>
+  <p class="hint" style="margin:12px 0 0;font-size:15px">Can't send the form? Call your supervisor.</p>
+ </div>
+</section>
 </main>
 <script src="flow.js"></script>
 <script>
+// Microsoft Form "Sick today?" (Shan builds it: Staff hub/2026-12-17_MBE_MS Forms build guide - Sick report.md).
+// Paste the pre-filled link's parts here: url = the link up to and including id=...; q = the r... names for Your name and Business.
+// While url is empty the page keeps the old SMS behaviour below.
+const FORM={url:'',q:{name:'',biz:''}};
+if(FORM.url){
+ const $=i=>document.getElementById(i),show=x=>document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===x));
+ document.querySelector('.top p').textContent='Tell us before your start time, or as soon as you can.';
+ const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'},
+  {id:'biz',t:'Who do you work for?',type:'chips',o:['MBElectrical','MBE Security & Fire'],req:1}]);
+ const go=()=>{const me=HUB.me();if(!me.name||!me.biz){ME.load({name:me.name||''});show('sMe');return}
+  $('whoN').textContent=me.name+', '+me.biz;let u=FORM.url;const add=(k,v)=>{if(FORM.q[k])u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
+  add('name',me.name);add('biz',me.biz);$('fr').src=u+'&embed=true';$('full').href=u;
+  $('mc2').href=HUB.mail('Medical certificate - '+me.name,'Medical certificate attached.\n\nName: '+me.name+'\n\n[Attach your certificate here]');show('sForm');window.scrollTo(0,0)};
+ $('next').onclick=()=>{const ok=ME.validate('x');$('err2').style.display=ok?'none':'block';if(!ok)return;const d=ME.dump();HUB.saveMe({name:d.name.trim(),biz:[].concat(d.biz)[0]});go()};
+ $('notme').onclick=e=>{e.preventDefault();const me=HUB.me();ME.load({name:me.name||''});show('sMe')};
+ $('full').onclick=e=>{e.preventDefault();location.href=$('full').href};
+ go();
+}else{
 const Q=[
  {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
  {id:'type',t:'Sick or carer\'s leave?',type:'chips',o:['Sick leave','Carer\'s leave'],req:1,k:'Leave'},
@@ -99,6 +133,7 @@ $('send').onclick=()=>{const ok=S.validate('sms');$('err').style.display=ok?'non
  document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s2'));window.scrollTo(0,0);try{sessionStorage.setItem('sickDone',$('mc').href)}catch(e){}setTimeout(()=>{location.href=link},900)};
 try{const m=sessionStorage.getItem('sickDone');if(m){sessionStorage.removeItem('sickDone');$('mc').href=m;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s2'))}}catch(e){}
 $('again').onclick=e=>{e.preventDefault();if(link)location.href=link};
+}
 </script>
 </body>
 </html>
