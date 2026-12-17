@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E2761">
+<title>Staff Hub: Sick today? (TEST)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5FC;--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--pale:#FFF4E6;--red:#B3261E;--mute:#5A6472;--line:#DDE4F3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:17px/1.5 Lato,system-ui,sans-serif;color:#1B2033}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 18px 16px;border-bottom:4px solid var(--or)}
+.top a{color:#CADCFC;text-decoration:none;font-weight:700;font-size:15px}
+.top h1{font:700 28px/1.15 Lora,Georgia,serif;margin:8px 0 2px}.top p{margin:0;color:#CADCFC;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 2px 8px rgba(20,26,71,.06)}
+.hot{background:#FDECEA;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#5A1410}
+.hot>b{display:block;font-size:18px;color:var(--red)}.hot li{margin:0 0 4px}
+.tip{background:var(--pale);border-left:6px solid var(--or);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.q{margin:0 0 18px}.q:last-child{margin-bottom:0}
+.q>label,.q>.lb{display:block;font:700 18px/1.3 Lora,Georgia,serif;color:var(--navy);margin:0 0 8px}
+.q .hint{display:block;font:400 14px Lato,sans-serif;color:var(--mute);margin-top:2px}
+.req::after{content:" *";color:var(--red)}
+input[type=text],input[type=tel],input[type=date],input[type=time],textarea{width:100%;font:17px Lato,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:700 16px Lato,sans-serif;padding:11px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;min-height:46px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button[aria-pressed=true]::before{content:"✓ ";color:var(--or)}
+.bad input,.bad textarea,.bad .chips button{border-color:var(--red)}
+.bad>label,.bad>.lb{color:var(--red)}
+.q>label.tick{display:flex;gap:12px;align-items:flex-start;font:700 17px Lato,sans-serif;color:#1B2033}.tick input{width:26px;height:26px;flex:none;accent-color:var(--navy);margin-top:1px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;min-height:58px}
+.btn.or{background:var(--or);color:var(--navy2)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn+.btn{margin-top:10px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.err{color:var(--red);font-weight:700;margin:10px 0 0;display:none}
+.shock,.inj{display:none;margin-top:10px}
+.done{display:none;text-align:center}.done h2{font:700 26px Lora,serif;color:var(--navy);margin:6px 0}
+.done ol{text-align:left;margin:12px 0 16px;padding-left:22px}.done li{margin:0 0 6px}
+.big{font-size:44px;line-height:1}
+.sup a,.hot a:not(.btn),.tip a{color:var(--navy);font-weight:700}
+[hidden]{display:none!important}
+.fh{font:700 21px/1.25 Lora,Georgia,serif;color:var(--navy);margin:26px 0 4px;padding-top:14px;border-top:3px solid var(--or)}.fh:first-child{margin-top:0;padding-top:0;border:0}
+.fnote{margin:0 0 14px;color:var(--mute);font-size:15px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.scr{display:none}.scr.on{display:block}
+.saved{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0}
+.who{margin:0 0 10px;font-size:15px;color:var(--mute)}.who a{color:var(--navy);font-weight:700}
+iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-radius:12px}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html">‹ Staff Hub</a><h1>Sick today? <small style="font:700 14px Lato;background:#F7901E;color:#141A47;padding:2px 8px;border-radius:8px;vertical-align:middle">TEST</small></h1><p>Text us before your start time, or as soon as you can.</p></header>
+<main>
+<section class="scr on" id="s1">
+ <div class="card"><div id="fS"></div></div>
+ <div class="card">
+  <div class="tip" style="margin:0 0 14px"><b>Medical certificates go to the hr@ inbox.</b><br>A medical certificate (or a stat dec if you can't get one) is needed for every absence, however short. Email it to hr@mbelectrical.net.au. Don't text it.</div>
+  <button class="btn or" id="send">Send as SMS</button>
+  <p class="hint" id="sendHint" style="margin:10px 0 0;font-size:15px">This opens a text message already filled in for you. Just press <b>Send</b>.</p>
+  <p class="err" id="err">Please answer the questions marked in red.</p>
+  <a class="btn ghost" href="#" id="alt" hidden style="margin-top:10px">Send as a text instead</a>
+ </div>
+</section>
+<section class="scr" id="s2">
+ <div class="card done" style="display:block">
+  <div class="big">💬</div><h2>Now press Send</h2>
+  <p>Your text is written. Press <b>Send</b> in your messages.</p>
+  <div class="tip" style="text-align:left"><b>Medical certificates go to the hr@ inbox.</b><br>A medical certificate (or a stat dec if you can't get one) is needed for every absence, however short. Email it to hr@mbelectrical.net.au. Don't text it.</div>
+  <p class="hint" style="text-align:left">Certificate only covers one day and you need more time off? Send a text each extra day until you send a new certificate or come back to work.</p>
+  <a class="btn or" href="mailto:hr@mbelectrical.net.au?subject=Medical%20certificate" id="mc">Email my medical certificate</a>
+  <a class="btn ghost" href="#" id="again">Text didn't open? Try again</a>
+  <a class="btn ghost" href="index.html">Back to the Staff Hub</a>
+  <p>Get well soon.</p>
+ </div>
+</section>
+<section class="scr" id="sOk">
+ <div class="card done" style="display:block">
+  <div class="big">✅</div><h2>Sent. The managers have it.</h2>
+  <p style="text-align:left">If you start within the hour, also call your supervisor.</p>
+  <div class="tip" style="text-align:left"><b>Medical certificate (or stat dec) to hr@mbelectrical.net.au</b><br>Needed for every absence, however short.</div>
+  <p class="hint" style="text-align:left">Certificate only covers one day and you need more time off? Send this again each extra day until you send a new certificate or come back to work.</p>
+  <a class="btn or" href="#" id="mc3">Email my medical certificate</a>
+  <a class="btn ghost" href="index.html">Back to the Staff Hub</a>
+  <p>Get well soon.</p>
+ </div>
+</section>
+<section class="scr" id="sForm">
+ <p class="who"><b>Check your answers and press Submit.</b> · <a href="#" id="back">Change something</a></p>
+ <iframe id="fr" title="Sick today form"></iframe>
+ <p class="saved"><a href="#" id="full">Form not showing? Open it full screen</a></p>
+ <div class="card" style="margin-top:12px">
+  <div class="tip" style="margin:0 0 12px"><b>Medical certificate (or stat dec) to hr@mbelectrical.net.au</b><br>Needed for every absence, however short.</div>
+  <a class="btn or" href="#" id="mc2">Email my medical certificate</a>
+  <p class="hint" style="margin:12px 0 0;font-size:15px">Can't send the form? Call your supervisor.</p>
+ </div>
+</section>
+</main>
+<script src="flow.js"></script>
+<script>
+// Microsoft Form "Sick today?" (Shan builds it: Staff hub/2026-12-17_MBE_MS Forms build guide - Sick report.md).
+// Staff answer the hub's own questions; Send pre-fills every answer in the form, staff tap Submit (no hidden sends: a lost sick call must not happen).
+// Paste the pre-filled link's parts here: url = the link up to and including id=...; q = the r... name for each question.
+// While url is empty the page keeps the SMS behaviour.
+const FORM={url:'',q:{name:'',type:'',days:'',note:''}};
+// PREMIUM (Shan 17/12): paste the flow's "HTTP POST URL" here. When set, Send goes straight to the flow (no form shown).
+// Sent as text/plain JSON (no CORS preflight); the flow's Response must return header Access-Control-Allow-Origin: https://mbestaff.github.io
+const FLOW='https://default8c73010a1a5746ea9dc4e6f21511f4.64.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/12/workflows/deaa88d63f384de7a866e7aee9622f5e/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=aCIEgXgt6qRA2ReMVXKKESuL8MES3kkMN0BBHZq4uKQ';
+const Q=[
+ {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
+ {id:'type',t:'Sick or carer\'s leave?',type:'chips',o:['Sick leave','Carer\'s leave'],req:1,k:'Leave'},
+ {id:'days',t:'How long?',type:'chips',o:['1 day','2 days','3 days','4 days','5 days or more','Not sure yet'],req:1,k:'How long'},
+ {id:'note',t:'Anything we need to know?',hint:'Optional. For example, if a job needs covering. No medical details, please.',type:'area',k:'Note'}
+];
+const S=Flow(document.getElementById('fS'),Q),$=i=>document.getElementById(i);let link='';
+const one=v=>[].concat(v||[])[0]||'';
+const me=HUB.me();S.load({name:me.name||''});
+const certMail=()=>{const n=(S.dump().name||'').trim();return HUB.mail('Medical certificate'+(n?' - '+n:''),'Medical certificate attached.\n\nName: '+n+'\n\n[Attach your certificate here]')};
+const show=x=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===x));window.scrollTo(0,0)};
+if(FLOW||FORM.url){document.querySelector('.top p').textContent='Tell us before your start time, or as soon as you can.';$('send').textContent='Send';$('sendHint').textContent=FLOW?'Goes straight to the managers.':'Next you\'ll see your answers filled in. Just press Submit.'}
+$('send').onclick=()=>{$('err').textContent='Please answer the questions marked in red.';$('alt').hidden=true;const ok=S.validate('sms');$('err').style.display=ok?'none':'block';if(!ok)return;
+ const d=S.dump();HUB.saveMe({name:d.name.trim()});
+ const mc=HUB.mail('Medical certificate - '+d.name,'Medical certificate attached.\n\nName: '+d.name+'\n\n[Attach your certificate here]');
+ if(FLOW){const b=$('send');b.disabled=true;b.textContent='Sending…';
+  const body={name:d.name.trim(),type:one(d.type),days:one(d.days),note:(d.note||'').trim(),sent:new Date().toISOString(),page:'sick'};
+  fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;$('mc3').href=mc;show('sOk')})
+   .catch(()=>{b.disabled=false;b.textContent='Send';$('err').textContent="It didn't send. Check your signal and try again, or tap 'Send as a text instead'.";$('err').style.display='block';$('alt').hidden=false});return}
+ if(FORM.url){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k]&&v)u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
+  add('name',d.name.trim());add('type',one(d.type));add('days',one(d.days));add('note',(d.note||'').trim());
+  $('fr').src=u+'&embed=true';$('full').href=u;$('mc2').href=mc;show('sForm');return}
+ link=HUB.sms('SICK LEAVE (Staff Hub) '+HUB.stamp()+'\n'+S.lines().trim());
+ $('mc').href=mc;show('s2');try{sessionStorage.setItem('sickDone',mc)}catch(e){}setTimeout(()=>{location.href=link},900)};
+try{const m=sessionStorage.getItem('sickDone');if(m){sessionStorage.removeItem('sickDone');$('mc').href=m;show('s2')}}catch(e){}
+$('alt').onclick=e=>{e.preventDefault();const d=S.dump();location.href=HUB.sms('SICK LEAVE (Staff Hub) '+HUB.stamp()+'\n'+S.lines().trim())};
+$('again').onclick=e=>{e.preventDefault();if(link)location.href=link};
+$('back').onclick=e=>{e.preventDefault();show('s1')};
+$('full').onclick=e=>{e.preventDefault();location.href=$('full').href};
+</script>
+</body>
+</html>
