@@ -51,6 +51,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
 .scr{display:none}.scr.on{display:block}
 .saved{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0}
 .who{margin:0 0 10px;font-size:15px;color:var(--mute)}.who a{color:var(--navy);font-weight:700}
+#certBox{margin:-6px 0 18px;padding:14px;border:2px dashed var(--or);border-radius:14px;background:var(--pale)}
+#certBox .btn{margin:0}#certPrev{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}#certPrev img{width:84px;height:110px;object-fit:cover;border-radius:8px;border:2px solid var(--line)}#certPrev span{font-weight:700;color:var(--navy)}
+#certBox.bad{border-color:var(--red)}
 iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-radius:12px}
 </style>
 </head>
@@ -60,7 +63,7 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
 <section class="scr on" id="s1">
  <div class="card"><div id="fS"></div></div>
  <div class="card">
-  <div class="tip" style="margin:0 0 14px"><b>Medical certificates go to the hr@ inbox.</b><br>A medical certificate (or a stat dec if you can't get one) is needed for every absence, however short. Email it to hr@mbelectrical.net.au. Don't text it.</div>
+  <div class="tip" id="certTip" style="margin:0 0 14px"><b>Medical certificates go to the hr@ inbox.</b><br>A medical certificate (or a stat dec if you can't get one) is needed for every absence, however short. Email it to hr@mbelectrical.net.au. Don't text it.</div>
   <button class="btn or" id="send">Send as SMS</button>
   <p class="hint" id="sendHint" style="margin:10px 0 0;font-size:15px">This opens a text message already filled in for you. Just press <b>Send</b>.</p>
   <p class="err" id="err">Please answer the questions marked in red.</p>
@@ -83,9 +86,10 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
  <div class="card done" style="display:block">
   <div class="big">✅</div><h2>Sent. The managers have it.</h2>
   <p style="text-align:left">If you start within the hour, also call your supervisor.</p>
-  <div class="tip" style="text-align:left"><b>Medical certificate (or stat dec) to hr@mbelectrical.net.au</b><br>Needed for every absence, however short.</div>
+  <div class="tip" style="text-align:left" id="okCert"><b>Your medical certificate went with it.</b> Nothing more to do.</div>
+  <div id="okNoCert"><div class="tip" style="text-align:left"><b>Got your certificate later?</b> Email it (or a stat dec) to hr@mbelectrical.net.au. It's needed for every absence, however short.</div>
+  <a class="btn or" href="#" id="mc3">Email my medical certificate</a></div>
   <p class="hint" style="text-align:left">Certificate only covers one day and you need more time off? Send this again each extra day until you send a new certificate or come back to work.</p>
-  <a class="btn or" href="#" id="mc3">Email my medical certificate</a>
   <a class="btn ghost" href="index.html">Back to the Staff Hub</a>
   <p>Get well soon.</p>
  </div>
@@ -115,20 +119,43 @@ const Q=[
  {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
  {id:'type',t:'Sick or carer\'s leave?',type:'chips',o:['Sick leave','Carer\'s leave'],req:1,k:'Leave'},
  {id:'days',t:'How long?',type:'chips',o:['1 day','2 days','3 days','4 days','5 days or more','Not sure yet'],req:1,k:'How long'},
+ ...(FLOW?[{id:'cert',t:'Have you got a medical certificate?',type:'chips',o:['Yes, add a photo','Not yet'],req:1,k:'Medical certificate',
+  after:'<div id="certBox" hidden><label class="btn ghost" for="certIn">📷 Add a photo of your certificate</label><input type="file" id="certIn" accept="image/*,application/pdf" multiple hidden><p class="hint" style="margin:8px 0 0;font-size:15px">Take a photo, or pick one (or a PDF) from your phone. Two pages? Add both.</p><div id="certPrev"></div></div>'}]:[]),
  {id:'note',t:'Anything we need to know?',hint:'Optional. For example, if a job needs covering. No medical details, please.',type:'area',k:'Note'}
 ];
 const S=Flow(document.getElementById('fS'),Q),$=i=>document.getElementById(i);let link='';
 const one=v=>[].concat(v||[])[0]||'';
+// Certificate photo (FLOW only): photos are shrunk and joined into one JPEG; a PDF goes as it is. Sent with the report; the flow saves it to HR CONFIDENTIAL.
+let CERT=null;const wantCert=()=>one(S.V.cert).startsWith('Yes');
+S.onChange(()=>{const b=$('certBox');if(b)b.hidden=!wantCert()});
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function makeCert(files){
+ const pdf=files.find(f=>f.type==='application/pdf');
+ if(pdf){if(pdf.size>15e6)throw 'big';return{ext:'pdf',data:(await readURL(pdf)).split(',')[1],label:'📄 '+pdf.name}}
+ const imgs=[];for(const f of files.slice(0,4))imgs.push(await loadImg(await readURL(f)));
+ const W=1400,sc=imgs.map(i=>Math.min(1,W/i.naturalWidth)),w=Math.round(Math.max(...imgs.map((i,k)=>i.naturalWidth*sc[k]))),h=Math.round(imgs.reduce((a,i,k)=>a+i.naturalHeight*sc[k],0));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);let y=0;
+ imgs.forEach((i,k)=>{const iw=i.naturalWidth*sc[k],ih=i.naturalHeight*sc[k];x.drawImage(i,0,y,iw,ih);y+=ih});
+ const u=c.toDataURL('image/jpeg',0.8);return{ext:'jpg',data:u.split(',')[1],thumbs:imgs.map(i=>i.src)}}
+document.addEventListener('change',async e=>{if(e.target.id!=='certIn')return;const fs=[...e.target.files];const pv=$('certPrev');if(!fs.length)return;
+ pv.innerHTML='<span>Getting it ready…</span>';$('certBox').classList.remove('bad');
+ try{CERT=await makeCert(fs);pv.innerHTML=CERT.thumbs?CERT.thumbs.map(t=>'<img alt="" src="'+t+'">').join('')+'<span style="align-self:center">✓ Added</span>':'<span>✓ '+HUB.esc(CERT.label)+'</span>';
+  document.querySelector('label[for=certIn]').textContent='📷 Change photo';$('err').style.display='none'}
+ catch(err){CERT=null;pv.innerHTML='<span style="color:var(--red)">'+(err==='big'?'That file is too big. Take a photo of it instead.':'That didn\'t work. Try taking a photo instead.')+'</span>'}});
+const certFile=n=>{const d=new Date(),z=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'_'+n.replace(/[^A-Za-z0-9 '-]/g,'').trim()+'_Medical certificate_'+z(d.getHours())+z(d.getMinutes())+'.'+CERT.ext};
 const me=HUB.me();S.load({name:me.name||''});
 const certMail=()=>{const n=(S.dump().name||'').trim();return HUB.mail('Medical certificate'+(n?' - '+n:''),'Medical certificate attached.\n\nName: '+n+'\n\n[Attach your certificate here]')};
 const show=x=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===x));window.scrollTo(0,0)};
-if(FLOW||FORM.url){document.querySelector('.top p').textContent='Tell us before your start time, or as soon as you can.';$('send').textContent='Send';$('sendHint').textContent=FLOW?'Goes straight to the managers.':'Next you\'ll see your answers filled in. Just press Submit.'}
-$('send').onclick=()=>{$('err').textContent='Please answer the questions marked in red.';$('alt').hidden=true;const ok=S.validate('sms');$('err').style.display=ok?'none':'block';if(!ok)return;
+if(FLOW||FORM.url){document.querySelector('.top p').textContent='Tell us before your start time, or as soon as you can.';$('send').textContent='Send';if(FLOW)$('certTip').hidden=true;$('sendHint').textContent=FLOW?'Goes straight to the managers.':'Next you\'ll see your answers filled in. Just press Submit.'}
+$('send').onclick=()=>{$('err').textContent='Please answer the questions marked in red.';$('alt').hidden=true;let ok=S.validate('sms');if(ok&&FLOW&&wantCert()&&!CERT){ok=false;$('certBox').classList.add('bad');$('err').textContent='Add a photo of your certificate, or choose Not yet.';$('certBox').scrollIntoView({behavior:'smooth',block:'center'})}
+ $('err').style.display=ok?'none':'block';if(!ok)return;
  const d=S.dump();HUB.saveMe({name:d.name.trim()});
  const mc=HUB.mail('Medical certificate - '+d.name,'Medical certificate attached.\n\nName: '+d.name+'\n\n[Attach your certificate here]');
  if(FLOW){const b=$('send');b.disabled=true;b.textContent='Sending…';
-  const body={name:d.name.trim(),type:one(d.type),days:one(d.days),note:(d.note||'').trim(),sent:new Date().toISOString(),page:'sick'};
-  fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;$('mc3').href=mc;show('sOk')})
+  const att=wantCert()&&CERT;
+  const body={name:d.name.trim(),type:one(d.type),days:one(d.days),note:(d.note||'').trim(),cert:att?'Attached':'Not yet',certName:att?certFile(d.name):'',certData:att?CERT.data:'',sent:new Date().toISOString(),page:'sick'};
+  fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;$('mc3').href=mc;$('okCert').hidden=!att;$('okNoCert').hidden=!!att;show('sOk')})
    .catch(()=>{b.disabled=false;b.textContent='Send';$('err').textContent="It didn't send. Check your signal and try again, or tap 'Send as a text instead'.";$('err').style.display='block';$('alt').hidden=false});return}
  if(FORM.url){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k]&&v)u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
   add('name',d.name.trim());add('type',one(d.type));add('days',one(d.days));add('note',(d.note||'').trim());
