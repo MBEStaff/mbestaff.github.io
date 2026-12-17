@@ -62,7 +62,7 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
  <div class="card">
   <div class="tip" style="margin:0 0 14px"><b>Medical certificates go to the hr@ inbox.</b><br>A medical certificate (or a stat dec if you can't get one) is needed for every absence, however short. Email it to hr@mbelectrical.net.au. Don't text it.</div>
   <button class="btn or" id="send">Send as SMS</button>
-  <p class="hint" style="margin:10px 0 0;font-size:15px">This opens a text message already filled in for you. Just press <b>Send</b>.</p>
+  <p class="hint" id="sendHint" style="margin:10px 0 0;font-size:15px">This opens a text message already filled in for you. Just press <b>Send</b>.</p>
   <p class="err" id="err">Please answer the questions marked in red.</p>
  </div>
 </section>
@@ -78,12 +78,8 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
   <p>Get well soon.</p>
  </div>
 </section>
-<section class="scr" id="sMe">
- <div class="card"><div id="fMe"></div><button class="btn or" id="next">Next</button><p class="err" id="err2">Please answer the questions marked in red.</p>
- <p class="saved">Remembered on this phone, so next time it's already filled in.</p></div>
-</section>
 <section class="scr" id="sForm">
- <p class="who" id="who">Sending as <b id="whoN"></b> · <a href="#" id="notme">Not you?</a></p>
+ <p class="who"><b>Check your answers and press Submit.</b> · <a href="#" id="back">Change something</a></p>
  <iframe id="fr" title="Sick today form"></iframe>
  <p class="saved"><a href="#" id="full">Form not showing? Open it full screen</a></p>
  <div class="card" style="margin-top:12px">
@@ -96,44 +92,40 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
 <script src="flow.js"></script>
 <script>
 // Microsoft Form "Sick today?" (Shan builds it: Staff hub/2026-12-17_MBE_MS Forms build guide - Sick report.md).
-// Paste the pre-filled link's parts here: url = the link up to and including id=...; q = the r... names for Your name and Business.
-// While url is empty the page keeps the old SMS behaviour below.
-const FORM={url:'',q:{name:'',biz:''}};
-if(FORM.url){
- const $=i=>document.getElementById(i),show=x=>document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===x));
- document.querySelector('.top p').textContent='Tell us before your start time, or as soon as you can.';
- const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'},
-  {id:'biz',t:'Who do you work for?',type:'chips',o:['MBElectrical','MBE Security & Fire'],req:1}]);
- const go=()=>{const me=HUB.me();if(!me.name||!me.biz){ME.load({name:me.name||''});show('sMe');return}
-  $('whoN').textContent=me.name+', '+me.biz;let u=FORM.url;const add=(k,v)=>{if(FORM.q[k])u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
-  add('name',me.name);add('biz',me.biz);$('fr').src=u+'&embed=true';$('full').href=u;
-  $('mc2').href=HUB.mail('Medical certificate - '+me.name,'Medical certificate attached.\n\nName: '+me.name+'\n\n[Attach your certificate here]');show('sForm');window.scrollTo(0,0)};
- $('next').onclick=()=>{const ok=ME.validate('x');$('err2').style.display=ok?'none':'block';if(!ok)return;const d=ME.dump();HUB.saveMe({name:d.name.trim(),biz:[].concat(d.biz)[0]});go()};
- $('notme').onclick=e=>{e.preventDefault();const me=HUB.me();ME.load({name:me.name||''});show('sMe')};
- $('full').onclick=e=>{e.preventDefault();location.href=$('full').href};
- go();
-}else{
+// Staff answer the hub's own questions; Send pre-fills every answer in the form, staff tap Submit (no hidden sends: a lost sick call must not happen).
+// Paste the pre-filled link's parts here: url = the link up to and including id=...; q = the r... name for each question.
+// While url is empty the page keeps the SMS behaviour.
+const FORM={url:'',q:{name:'',biz:'',type:'',days:'',cert:'',note:''}};
+const CERTY="Yes, I'll email it to HR";
 const Q=[
  {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
+ {id:'biz',t:'Who do you work for?',type:'chips',o:['MBElectrical','MBE Security & Fire'],req:1,k:'Business'},
  {id:'type',t:'Sick or carer\'s leave?',type:'chips',o:['Sick leave','Carer\'s leave'],req:1,k:'Leave'},
- {id:'days',t:'How long?',type:'chips',o:['1 day','More than one day','Unsure'],req:1,k:'How long'},
- {id:'ndays',t:'How many days?',type:'chips',o:['2 days','3 days','4 days','5 or more days'],req:1,show:['days','More than one day'],k:'Number of days'},
- {id:'cert',t:'Medical certificate?',type:'chips',o:['Yes','No','To be provided'],req:1,k:'Medical certificate',
-  after:'<div id="mcNow" hidden style="margin:-6px 0 4px"><a class="btn or" href="#" id="mcBtn">Email my certificate to HR now</a><p class="hint" style="margin:8px 0 0;font-size:15px">Attach a photo of it and press Send. Then come back here and press <b>Send as SMS</b>.</p></div><p class="hint" id="mcLater" hidden style="margin:-6px 0 4px;font-size:15px">Email it to hr@mbelectrical.net.au as soon as you have it. There\'s a button on the next screen.</p>'}
+ {id:'days',t:'How long?',type:'chips',o:['1 day','2 days','3 days','4 days','5 days or more','Not sure yet'],req:1,k:'How long'},
+ {id:'cert',t:'Medical certificate?',type:'chips',o:[CERTY,'Getting one','I\'ll send a stat dec'],req:1,k:'Medical certificate',
+  after:'<div id="mcNow" hidden style="margin:-6px 0 4px"><a class="btn or" href="#" id="mcBtn">Email my certificate to HR now</a><p class="hint" style="margin:8px 0 0;font-size:15px">Attach a photo of it and press Send. Then come back here and finish.</p></div><p class="hint" id="mcLater" hidden style="margin:-6px 0 4px;font-size:15px">Email it to hr@mbelectrical.net.au as soon as you have it. There\'s a button on the next screen.</p>'},
+ {id:'note',t:'Anything we need to know?',hint:'Optional. For example, if a job needs covering. No medical details, please.',type:'area',k:'Note'}
 ];
 const S=Flow(document.getElementById('fS'),Q),$=i=>document.getElementById(i);let link='';
-const me=HUB.me();if(me.name)S.load({name:me.name});
+const one=v=>[].concat(v||[])[0]||'';
+const me=HUB.me();S.load({name:me.name||'',biz:me.biz?[me.biz]:[]});
 const certMail=()=>{const n=(S.dump().name||'').trim();return HUB.mail('Medical certificate'+(n?' - '+n:''),'Medical certificate attached.\n\nName: '+n+'\n\n[Attach your certificate here]')};
-S.onChange(V=>{const c=V.cert||[];$('mcNow').hidden=!c.includes('Yes');$('mcLater').hidden=!c.includes('To be provided');$('mcBtn').href=certMail()});
+S.onChange(V=>{const c=V.cert||[];$('mcNow').hidden=!c.includes(CERTY);$('mcLater').hidden=!c.length||c.includes(CERTY);$('mcBtn').href=certMail()});
 $('mcBtn').onclick=()=>{$('mcBtn').href=certMail()};
+const show=x=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===x));window.scrollTo(0,0)};
+if(FORM.url){document.querySelector('.top p').textContent='Tell us before your start time, or as soon as you can.';$('send').textContent='Send';$('sendHint').textContent='Next you\'ll see your answers filled in. Just press Submit.'}
 $('send').onclick=()=>{const ok=S.validate('sms');$('err').style.display=ok?'none':'block';if(!ok)return;
- const d=S.dump();HUB.saveMe({name:d.name});
+ const d=S.dump();HUB.saveMe({name:d.name.trim(),biz:one(d.biz)});
+ const mc=HUB.mail('Medical certificate - '+d.name,'Medical certificate attached.\n\nName: '+d.name+'\n\n[Attach your certificate here]');
+ if(FORM.url){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k]&&v)u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
+  add('name',d.name.trim());add('biz',one(d.biz));add('type',one(d.type));add('days',one(d.days));add('cert',one(d.cert));add('note',(d.note||'').trim());
+  $('fr').src=u+'&embed=true';$('full').href=u;$('mc2').href=mc;show('sForm');return}
  link=HUB.sms('SICK LEAVE (Staff Hub) '+HUB.stamp()+'\n'+S.lines().trim());
- $('mc').href=HUB.mail('Medical certificate - '+d.name,'Medical certificate attached.\n\nName: '+d.name+'\n\n[Attach your certificate here]');
- document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s2'));window.scrollTo(0,0);try{sessionStorage.setItem('sickDone',$('mc').href)}catch(e){}setTimeout(()=>{location.href=link},900)};
-try{const m=sessionStorage.getItem('sickDone');if(m){sessionStorage.removeItem('sickDone');$('mc').href=m;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id==='s2'))}}catch(e){}
+ $('mc').href=mc;show('s2');try{sessionStorage.setItem('sickDone',mc)}catch(e){}setTimeout(()=>{location.href=link},900)};
+try{const m=sessionStorage.getItem('sickDone');if(m){sessionStorage.removeItem('sickDone');$('mc').href=m;show('s2')}}catch(e){}
 $('again').onclick=e=>{e.preventDefault();if(link)location.href=link};
-}
+$('back').onclick=e=>{e.preventDefault();show('s1')};
+$('full').onclick=e=>{e.preventDefault();location.href=$('full').href};
 </script>
 </body>
 </html>
