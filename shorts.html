@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#141A47">
+<title>Staff Hub: Safety Shorts</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Barlow+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--red:#C0392B;--pale:#F2F5FC;--line:#DDE4F3;--green:#2E7D32}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:#fff;font:17px/1.45 Lato,system-ui,sans-serif;overscroll-behavior:none}
+.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:linear-gradient(#000a,#0000)}
+.top a,.top button{color:#fff;text-decoration:none;font:700 16px Lato;background:#0006;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.top h1{flex:1;margin:0;font:900 22px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;text-align:center}
+.top h1 b{color:var(--or)}
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.short{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;background:#000;overflow:hidden;padding-top:calc(env(safe-area-inset-top) + 56px)}
+.short .vw{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.short video{max-width:100%;max-height:100%;width:auto;height:100%;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:14px}
+.tapsnd{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#000b;border-radius:999px;padding:8px 16px;font:900 15px Lato;pointer-events:none}
+.pp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pp i{width:84px;height:84px;border-radius:50%;background:#0009;display:none;align-items:center;justify-content:center;font-style:normal;font-size:38px}
+.short.paused .pp i{display:flex}
+.info{padding:10px 16px calc(env(safe-area-inset-bottom) + 12px);background:#000}
+.meta{font:700 14px Lato;color:#CADCFC;margin-bottom:2px}
+.meta .new{background:var(--red);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px;font-weight:900}
+.meta .pv{background:#FFE8CC;color:#7A3E00;border-radius:6px;padding:1px 7px;margin-right:6px;font-weight:900}
+.info h2{margin:0 0 8px;font:900 26px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.bar{height:5px;background:#ffffff33;border-radius:3px;margin-bottom:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--or)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato;padding:15px;border-radius:14px;border:0;background:var(--or);color:var(--navy2);text-decoration:none;cursor:pointer;min-height:56px}
+.btn[disabled]{background:#ffffff22;color:#ffffffaa;cursor:default}
+.btn.done{background:var(--green);color:#fff}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+.btn.navy{background:var(--navy);color:#fff}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;color:#1B2033;border-radius:22px 22px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(110%);transition:transform .3s;max-height:88vh;overflow:auto;box-shadow:0 -10px 40px #0008}
+.sheet.on{transform:none}
+.scrim{position:fixed;inset:0;z-index:25;background:#0008;display:none}.scrim.on{display:block}
+.sheet h3{margin:0 0 4px;font:900 26px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--navy)}
+.sheet p{margin:0 0 14px;color:#5A6472}
+.opt{display:block;width:100%;text-align:left;font:700 18px Lato;padding:16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--navy);margin:0 0 10px;cursor:pointer}
+.opt.right{border-color:var(--green);background:#E8F5E9}.opt.wrong{border-color:var(--red);background:#FDECEA}
+.fb{font:700 17px Lato;margin:4px 0 14px}.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:-8px auto 14px}
+table{width:100%;border-collapse:collapse;margin:0 0 14px}
+td{padding:10px 6px;border-bottom:1px solid var(--line);font-weight:700}
+td.r{width:40px;font:900 22px 'Barlow Condensed';color:var(--or)}td.p{text-align:right;color:var(--navy)}
+tr.me td{background:#FFF4E5}
+.how{background:var(--pale);border-left:6px solid var(--or);border-radius:12px;padding:12px 14px;font-size:15px;color:#1B2033;margin:0 0 14px}
+.empty{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(160deg,var(--navy),var(--navy2))}
+.empty h2{font:900 40px/1 'Barlow Condensed';text-transform:uppercase;margin:0 0 10px}.empty h2 b{color:var(--or)}
+.empty p{color:#CADCFC;max-width:340px}
+.hint{position:absolute;right:10px;bottom:20px;text-shadow:0 1px 4px #000;font:900 13px Lato;color:#fffc;text-align:center;animation:nudge 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes nudge{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}.sheet{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html#safety">‹ Hub</a><h1>Safety <b>Shorts</b></h1><button id="lb" aria-label="Leaderboard">🏆</button></header>
+<main id="feed"></main>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
+<script src="flow.js"></script>
+<script>
+// ===== Content (Claude keeps this up to date) =====
+// One Safety Short a week. drop = the Monday it goes live (shows from 7am Broken Hill time).
+// due = sign off by this date (the Friday). Add the newest at the TOP.
+// A push alert (hub alerts, once set up) should open shorts.html#<id>.
+const SHORTS=[
+ {id:'ladder',n:2,title:'Ladders: set it right',src:'shorts/ladder.mp4',poster:'shorts/ladder.jpg',sec:39,drop:'2027-02-01',due:'2027-02-05',
+  q:'Sparky work nearby. Which ladder?',a:['Non-conductive, industrial rated',"Whatever's closest to the ute"],ok:0,why:'No metal ladders near electrical hazards. Non-conductive, industrial rated (120 kg or more).'},
+ {id:'heat',n:3,title:'Heat: know the signs',src:'shorts/heat.mp4',poster:'shorts/heat.jpg',sec:38,drop:'2027-01-11',due:'2027-01-15',
+  q:"Your mate's confused, with hot dry skin. What do you do?",a:['Call 000 and cool them down',"Chuck 'em an energy drink"],ok:0,why:"That's heat stroke, a medical emergency. Call 000 and cool them down while you wait."},
+ {id:'isolation',n:1,title:'Test before you touch',src:'shorts/isolation.mp4',poster:'shorts/isolation.jpg',sec:38,drop:'2027-01-04',due:'2027-01-08',
+  q:'When do you prove your tester?',a:['Before AND after you test dead',"Only if it's acting dodgy"],ok:0,why:'Prove it on a known live source before you test, and again after. A faulty tester reads dead on a live circuit.'}
+];
+// Leaderboard: updated each Monday from the sign-on register. [display name (first name + surname initial), points, weeks in a row]
+// 1 point for each Safety Short signed off by its Friday. Leave someone off if they ask.
+const BOARD=[];
+const BOARD_UPDATED='';
+const LAUNCH='2027-01-04';
+// ===== End of content =====
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.search),PREVIEW=P.has('preview');
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+// Broken Hill time (same as Adelaide), so drops land at 7am there wherever the phone is.
+function bhNow(){const f=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Broken_Hill',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>+f.find(p=>p.type===t).value;return{d:new Date(g('year'),g('month')-1,g('day')),h:g('hour')%24}}
+const NOW=bhNow();
+const live=s=>{const d=pd(s.drop);return NOW.d>d||(+NOW.d===+d&&NOW.h>=7)};
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=s=>{const d=pd(s);return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]};
+const ST=JSON.parse(localStorage.getItem('hubShorts')||'{}');const save=()=>localStorage.setItem('hubShorts',JSON.stringify(ST));
+const st=id=>ST[id]||(ST[id]={});
+
+const list=SHORTS.filter(s=>PREVIEW||live(s)).sort((a,b)=>PREVIEW?a.n-b.n:b.drop.localeCompare(a.drop));
+const feed=$('feed');
+if(!list.length){feed.innerHTML=`<section class="empty"><h2>Safety <b>Shorts</b></h2><p>Short, sharp safety videos. Under a minute, one a week.</p><p><b style="color:#fff">The first one drops ${fmt(LAUNCH).replace('Mon','Monday')}, 7am.</b></p><a class="btn" style="max-width:300px;margin-top:10px" href="index.html#safety">Back to the hub</a></section>`}
+else feed.innerHTML=list.map((s,i)=>{const x=st(s.id),isNew=live(s)&&!x.signed&&(NOW.d-pd(s.drop))<7*864e5;
+ return `<section class="short" id="${s.id}" data-id="${s.id}">
+ <div class="vw"><video playsinline muted preload="${i<2?'auto':'metadata'}" poster="${s.poster}" src="${s.src}"></video>
+ <div class="tapsnd">🔇 Tap for sound</div><div class="pp"><i>▶</i></div>
+ ${i===0&&list.length>1?'<div class="hint">▲<br>Swipe up<br>for more</div>':''}</div>
+ <div class="info"><div class="meta">${PREVIEW&&!live(s)?'<span class="pv">PREVIEW</span>':''}${isNew?'<span class="new">NEW</span>':''}#${s.n} · ${s.sec} sec · Sign off by ${fmt(s.due)}</div>
+ <h2>${esc(s.title)}</h2><div class="bar"><i></i></div><button class="btn" data-sign></button></div></section>`}).join('');
+
+function paintBtn(sec){const s=SHORTS.find(x=>x.id===sec.dataset.id),x=st(s.id),b=sec.querySelector('[data-sign]');
+ b.className='btn';b.disabled=false;
+ if(x.signed){b.classList.add('done');b.textContent='✓ Signed off. Good stuff.'}
+ else if(x.watched){b.textContent='Sign off ✓'}
+ else{b.disabled=true;b.textContent='🔒 Watch it through to sign off'}}
+
+let soundOn=false;
+document.querySelectorAll('.short').forEach(sec=>{const v=sec.querySelector('video'),s=SHORTS.find(x=>x.id===sec.dataset.id),x=st(s.id);let last=0,seen=x.seen||0;
+ paintBtn(sec);
+ v.addEventListener('timeupdate',()=>{const t=v.currentTime,d=t-last;if(d>0&&d<1.2)seen+=d;last=t;
+  sec.querySelector('.bar i').style.width=(v.duration?t/v.duration*100:0)+'%';
+  // Counts real watching (not skipping): 90% of the run time actually played.
+  if(!x.watched&&v.duration&&seen>=v.duration*0.9){x.watched=1;save();paintBtn(sec)}});
+ v.addEventListener('seeking',()=>{last=v.currentTime});
+ v.addEventListener('ended',()=>{x.seen=seen;save();sec.classList.add('paused');if(!x.watched){/* skipped bits: play again */}});
+ v.addEventListener('pause',()=>sec.classList.add('paused'));v.addEventListener('play',()=>sec.classList.remove('paused'));
+ sec.querySelector('.vw').addEventListener('click',e=>{
+  if(!soundOn){soundOn=true;document.querySelectorAll('video').forEach(z=>z.muted=false);document.querySelectorAll('.tapsnd').forEach(z=>z.remove());if(v.paused)v.play();return}
+  if(v.ended){v.currentTime=0;last=0}v.paused?v.play():v.pause()});
+ sec.querySelector('[data-sign]').onclick=()=>{if(x.signed||!x.watched)return;quiz(s,sec)};
+});
+// Play the one on screen, pause the rest.
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>.6){v.play().catch(()=>{e.target.classList.add('paused')})}else{v.pause()}}),{threshold:[0,.6,1]});
+document.querySelectorAll('.short').forEach(s=>io.observe(s));
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('short'))t.scrollIntoView()}
+
+const sheet=$('sheet'),scrim=$('scrim');
+const open=h=>{sheet.innerHTML='<div class="grab"></div>'+h;sheet.classList.add('on');scrim.classList.add('on')};
+const close=()=>{sheet.classList.remove('on');scrim.classList.remove('on')};scrim.onclick=close;
+
+function quiz(s,sec){open(`<h3>Quick one before you sign off</h3><p>${esc(s.q)}</p>${s.a.map((a,i)=>`<button class="opt" data-i="${i}">${esc(a)}</button>`).join('')}<div class="fb" id="fb"></div><div id="go"></div>`);
+ sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sheet.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+  if(i===s.ok){b.classList.add('right');$('fb').className='fb ok';$('fb').textContent='Spot on. '+s.why;
+   const url='signon.html?item='+encodeURIComponent('Safety Short #'+s.n+': '+s.title)+'&ack=done';
+   $('go').innerHTML=`<a class="btn navy" id="sg" href="${url}">Sign off now ✓</a><p style="margin:10px 0 0;font-size:14px">Opens the sign-off with your name ready to go. Just tap Submit.</p>`;
+   $('sg').onclick=()=>{const x=st(s.id);x.signed=new Date().toISOString().slice(0,10);save()}}
+  else{b.classList.add('wrong');$('fb').className='fb no';$('fb').textContent='Not quite, mate. Have another go.';$('go').innerHTML=''}})}
+
+$('lb').onclick=()=>{const me=(HUB.me().name||'').trim().toLowerCase(),mine=me?me.split(/\s+/)[0]:'';
+ const rows=BOARD.slice().sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+ const done=SHORTS.filter(s=>st(s.id).signed).length;
+ open(`<h3>🏆 Leaderboard</h3><p>${rows.length?`Updated ${esc(BOARD_UPDATED)}`:'Starts when the first Safety Short drops.'}</p>
+ ${rows.length?`<table>${rows.slice(0,15).map((r,i)=>`<tr class="${mine&&r[0].toLowerCase().startsWith(mine)?'me':''}"><td class="r">${i+1}</td><td>${esc(r[0])}${r[2]>1?` <span title="weeks in a row">🔥${r[2]}</span>`:''}</td><td class="p">${r[1]} pts</td></tr>`).join('')}</table>`:''}
+ <div class="how"><b>How it works</b><br>1 point for every Safety Short you sign off by the Friday. 🔥 = weeks in a row.<br>Winners are announced at the monthly catch-up.</div>
+ <p style="margin:0 0 14px">On this phone you've signed off <b>${done}</b>.</p><button class="btn navy" id="cl">Close</button>`);$('cl').onclick=close};
+</script>
+</body>
+</html>
