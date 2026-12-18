@@ -268,7 +268,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
   <div id="sabWrap"></div>
   <div class="alert" id="countdown"></div>
   <div class="tiles">
-    <a class="tile shorts" href="shorts.html" id="shortsTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><div><b>Safety Shorts</b><span id="shortsSub">A new safety video every Monday. Watch and sign off.</span></div></a>
+    <a class="tile shorts" href="safety-shorts.html" id="shortsTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><div><b>Safety Shorts</b><span id="shortsSub">A new safety video every Monday. Watch and sign off.</span></div></a>
     <a class="tile" href="sick.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Sick today?</b><span>Tell us before your start time</span></a>
     <a class="tile" href="#hr" data-go="leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Request leave</b><span>At least 2 weeks' notice</span></a>
     <a class="tile" href="#safety" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Report it</b><span>Hazard, incident or near miss</span></a>
@@ -307,7 +307,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
       <p>Sign in to toolbox talks, do your 2-minute safety modules, and read safety alerts and policy updates in <strong>My training</strong>.</p>
       <div class="row"><a class="btn" href="#mytraining">Open My training</a></div>
       <p style="margin-top:14px"><strong>Safety Shorts.</strong> A new safety video every Monday, under a minute. Watch it, answer one quick question, sign off.</p>
-      <div class="row"><a class="btn" href="shorts.html">▶ Watch Safety Shorts</a></div>
+      <div class="row"><a class="btn" href="safety-shorts.html">▶ Safety Shorts</a></div>
       <p class="note">Safety forms are in the Staff Library.</p>
       <div class="row"><a class="btn ghost" href="#library" data-go="forms-card">Safety forms</a></div></div>
     <div class="card span2" id="hammertech"><h3 class="i-hat">HammerTech site inductions</h3><p>Some builders use the HammerTech app for inductions and signing in on site. Your supervisor will tell you if your site does.</p>
@@ -575,7 +575,7 @@ if(sl){import('./vendor/dotlottie/index.js').then(({DotLottie})=>{DotLottie.setW
 (function(){try{const L=typeof SHORTS!=='undefined'?SHORTS:[];const n=new Date();const pd=d=>new Date(d+'T07:00:00+10:30');
 const cur=L.filter(x=>{const d=pd(x.drop);return n>=d&&(n-d)<7*864e5})[0];if(!cur)return;
 const done=JSON.parse(localStorage.getItem('hubDone')||'{}')['s-'+cur.id];const t=document.getElementById('shortsTile');
-t.href='shorts.html#'+cur.id;document.getElementById('shortsSub').textContent='This week: '+cur.title+(done?' · signed off ✓':' · '+cur.sec+' sec · sign off by '+new Date(cur.due+'T12:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}));
+document.getElementById('shortsSub').textContent='This week: '+cur.title+(done?' · signed off ✓':' · '+cur.sec+' sec · sign off by '+new Date(cur.due+'T12:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}));
 if(!done){const b=document.createElement('i');b.className='new';b.textContent='NEW';t.appendChild(b)}}catch(e){}})();
 </script>
 </body>
