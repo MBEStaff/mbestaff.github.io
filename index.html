@@ -303,6 +303,8 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <div class="card span2" id="tbx"><h3 class="i-people">Toolbox talks and 2-minute safety</h3>
       <p>Sign in to toolbox talks, do your 2-minute safety modules, and read safety alerts and policy updates in <strong>My training</strong>.</p>
       <div class="row"><a class="btn" href="#mytraining">Open My training</a></div>
+      <p style="margin-top:14px"><strong>Safety Shorts.</strong> A new safety video every Monday, under a minute. Watch it, answer one quick question, sign off.</p>
+      <div class="row"><a class="btn" href="shorts.html">▶ Watch Safety Shorts</a></div>
       <p class="note">Safety forms are in the Staff Library.</p>
       <div class="row"><a class="btn ghost" href="#library" data-go="forms-card">Safety forms</a></div></div>
     <div class="card span2" id="hammertech"><h3 class="i-hat">HammerTech site inductions</h3><p>Some builders use the HammerTech app for inductions and signing in on site. Your supervisor will tell you if your site does.</p>
@@ -399,6 +401,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="flow.js"></script>
+<script src="shorts/shorts.js"></script>
 <script>
 {
 // ===== Content updated by HR =====
@@ -496,7 +499,9 @@ function render(){
   const tday=new Date();tday.setHours(0,0,0,0);
   const talks=[{id:'tbx',t:nxt&&pd(nxt[0]).getTime()===tday.getTime()?nxt[1]:'Toolbox talk',d:nxt?'Next: '+fd(nxt[0])+' · '+nxt[1]:'Sign in to a toolbox talk or training',b:'Sign in',h:'signin.html'}];
   const wk=WEEKLY.filter(w=>pd(w[0])<=today&&today<new Date(pd(w[0]).getTime()+7*864e5)).map(w=>{const gd=GUIDES.find(x=>x[0]===w[1]);return gd?{id:'w-'+w[0],t:"This week: "+gd[1],d:'Week of '+fd(w[0])+' · Quick guide, about 2 minutes',b:DONE['w-'+w[0]]?'Open again':'Start',h:'guide.html?g='+gd[0]+'&wk=w-'+w[0],track:1}:null}).filter(Boolean);
-  const mods=[...wk,...PTALKS.map(t=>({id:'m-'+t[0],t:t[1],d:fd(PDATE[t[0]]||'2026-12-12')+' · '+t[2],b:DONE['m-'+t[0]]?'Open again':'Start',h:'module.html?m='+t[0],track:1}))];
+  // Safety Short of the week (from shorts/shorts.js): shows from its Monday 7am drop until a week later, then lives in the Shorts library.
+  const sh=(typeof SHORTS!=='undefined'?SHORTS:[]).filter(x=>{const d=pd(x.drop),n=new Date();return (n-d)>=7*3600e3&&(n-d)<7*864e5}).map(x=>({id:'s-'+x.id,t:'Safety Short: '+x.title,d:'Out '+fd(x.drop)+' · '+x.sec+' sec video · sign off by '+fd(x.due),b:DONE['s-'+x.id]?'Watch again':'Watch',h:'shorts.html#'+x.id,track:1}));
+  const mods=[...sh,...wk,...PTALKS.map(t=>({id:'m-'+t[0],t:t[1],d:fd(PDATE[t[0]]||'2026-12-12')+' · '+t[2],b:DONE['m-'+t[0]]?'Open again':'Start',h:'module.html?m='+t[0],track:1}))];
   const als=ALERTS.map(a=>({id:'a-'+a[0],t:a[3],d:a[2]+' · '+fd(a[1]),msg:a[4],b:"I've read this",h:'signon.html?ack=read&type='+encodeURIComponent(a[2])+'&item='+encodeURIComponent(a[2]+': '+a[3]),track:1,mark:1}));
   $('msTalks').innerHTML=talks.map(card).join('');
   $('msMods').innerHTML=mods.map(card).join('');
@@ -514,7 +519,7 @@ function render(){
   $('clist').innerHTML=CONTACTS.map(c=>`<div class="contact"><span class="ci ${c[2]==='000'?'r':''}">${c[2]==='mailto'?MAIL:PHONE}</span><div><strong>${esc(c[0])}</strong><small>${esc(c[3])}</small></div><div class="row"><span class="num">${esc(c[1])}</span>${c[2]==='mailto'?`<a class="btn" href="mailto:${esc(c[1])}">Email</a>`:/^Sick/.test(c[0])?`<a class="btn" href="sms:${esc(c[2])}">Text</a>`:`<a class="btn ${c[2]==='000'?'red':''}" href="tel:${esc(c[2])}">Call</a>`}</div></div>`).join('');
 }
 // ===== Search: [label, extra words, page, section id] =====
-const IDX=[['Sick or carer\'s leave','sick crook unwell carer off today medical certificate photo','hr','sick'],['Request leave','annual holiday holidays leave form time off rdo','hr','leave'],['What leave you get','entitlements annual personal compassionate parental long service jury nes','hr','ent'],['Family and domestic violence leave','fdv domestic violence','hr','leave'],['Your pay','pay payslip wages myob thursday','hr','pay'],['Super and bank details','super superannuation bank account fund','hr','super'],['Your Award and contract','award ma000025 clerks contract hours overtime lunch apprentice rate','hr','award'],['Keep us up to date','licence ticket card white card first aid cpr lvr address phone emergency contact name','hr','update'],['Need to talk','mental health support counselling mates lifeline beyond blue tiacs stress','hr','talk'],['Bullying or harassment','bullying harassment grievance complaint','hr','talk'],['Emergency','000 ambulance fire police emergency+ app location','safety','emergency'],['Report an incident or hazard','report hazard incident near miss accident injury unsafe email photo text sms','safety','report'],['Someone hurt at work','injury injured hurt first aid doctor workers compensation certificate of capacity hospital','safety','injured'],['Toolbox talks','toolbox talk module heat eyes isolation fitness heights video','safety','tbx'],['HammerTech','hammertech induction app site sign in','safety','hammertech'],['3CX','3cx phone chat app','contacts','clist'],['Have your say','idea feedback suggestion','contacts','clist']];
+const IDX=[['Sick or carer\'s leave','sick crook unwell carer off today medical certificate photo','hr','sick'],['Request leave','annual holiday holidays leave form time off rdo','hr','leave'],['What leave you get','entitlements annual personal compassionate parental long service jury nes','hr','ent'],['Family and domestic violence leave','fdv domestic violence','hr','leave'],['Your pay','pay payslip wages myob thursday','hr','pay'],['Super and bank details','super superannuation bank account fund','hr','super'],['Your Award and contract','award ma000025 clerks contract hours overtime lunch apprentice rate','hr','award'],['Keep us up to date','licence ticket card white card first aid cpr lvr address phone emergency contact name','hr','update'],['Need to talk','mental health support counselling mates lifeline beyond blue tiacs stress','hr','talk'],['Bullying or harassment','bullying harassment grievance complaint','hr','talk'],['Emergency','000 ambulance fire police emergency+ app location','safety','emergency'],['Report an incident or hazard','report hazard incident near miss accident injury unsafe email photo text sms','safety','report'],['Someone hurt at work','injury injured hurt first aid doctor workers compensation certificate of capacity hospital','safety','injured'],['Toolbox talks','toolbox talk module heat eyes isolation fitness heights video','safety','tbx'],['Safety Shorts','safety shorts video videos weekly reel sign off leaderboard','safety','tbx'],['HammerTech','hammertech induction app site sign in','safety','hammertech'],['3CX','3cx phone chat app','contacts','clist'],['Have your say','idea feedback suggestion','contacts','clist']];
 function searchAll(q){
   const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return[];
   const hit=s=>w.every(x=>s.toLowerCase().includes(x));const out=[];
