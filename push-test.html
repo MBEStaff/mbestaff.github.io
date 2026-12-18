@@ -42,7 +42,7 @@ iPhones only allow alerts from apps on the Home Screen.</div>
 <script>
 // Push alerts test (Shan 18/12/2026). OneSignal web push, worker in push/onesignal/ with its own scope so the hub's root sw.js is untouched.
 // APP_ID = the OneSignal App ID (public). The REST API key never goes in this page; it lives only in the Power Automate flow.
-const APP_ID='';
+const APP_ID='5e20e642-92f8-4701-99ba-7e3b6213fbbc';
 const $=id=>document.getElementById(id), st=(t,c)=>{$('st').textContent=t;$('st').className=c||''};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), home=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 if(ios&&!home)$('iosTip').hidden=false;
