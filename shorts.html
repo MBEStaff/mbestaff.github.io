@@ -70,11 +70,11 @@ tr.me td{background:#FFF4E5}
 // due = sign off by this date (the Friday). Add the newest at the TOP.
 // A push alert (hub alerts, once set up) should open shorts.html#<id>.
 const SHORTS=[
- {id:'ladder',n:2,title:'Ladders: set it right',src:'shorts/ladder.mp4',poster:'shorts/ladder.jpg',sec:39,drop:'2027-02-01',due:'2027-02-05',
+ {id:'ladder',n:2,title:'Ladders: set it right',src:'shorts/ladder.mp4',poster:'shorts/ladder.jpg',sec:47,drop:'2027-02-01',due:'2027-02-05',
   q:'Sparky work nearby. Which ladder?',a:['Non-conductive, industrial rated',"Whatever's closest to the ute"],ok:0,why:'No metal ladders near electrical hazards. Non-conductive, industrial rated (120 kg or more).'},
- {id:'heat',n:3,title:'Heat: know the signs',src:'shorts/heat.mp4',poster:'shorts/heat.jpg',sec:38,drop:'2027-01-11',due:'2027-01-15',
+ {id:'heat',n:3,title:'Heat: know the signs',src:'shorts/heat.mp4',poster:'shorts/heat.jpg',sec:47,drop:'2027-01-11',due:'2027-01-15',
   q:"Your mate's confused, with hot dry skin. What do you do?",a:['Call 000 and cool them down',"Chuck 'em an energy drink"],ok:0,why:"That's heat stroke, a medical emergency. Call 000 and cool them down while you wait."},
- {id:'isolation',n:1,title:'Test before you touch',src:'shorts/isolation.mp4',poster:'shorts/isolation.jpg',sec:38,drop:'2027-01-04',due:'2027-01-08',
+ {id:'isolation',n:1,title:'Test before you touch',src:'shorts/isolation.mp4',poster:'shorts/isolation.jpg',sec:47,drop:'2027-01-04',due:'2027-01-08',
   q:'When do you prove your tester?',a:['Before AND after you test dead',"Only if it's acting dodgy"],ok:0,why:'Prove it on a known live source before you test, and again after. A faulty tester reads dead on a live circuit.'}
 ];
 // Leaderboard: updated each Monday from the sign-on register. [display name (first name + surname initial), points, weeks in a row]
@@ -98,7 +98,7 @@ const st=id=>ST[id]||(ST[id]={});
 
 const list=SHORTS.filter(s=>PREVIEW||live(s)).sort((a,b)=>PREVIEW?a.n-b.n:b.drop.localeCompare(a.drop));
 const feed=$('feed');
-if(!list.length){feed.innerHTML=`<section class="empty"><h2>Safety <b>Shorts</b></h2><p>Short, sharp safety videos. Under a minute, one a week.</p><p><b style="color:#fff">The first one drops ${fmt(LAUNCH).replace('Mon','Monday')}, 7am.</b></p><a class="btn" style="max-width:300px;margin-top:10px" href="index.html#safety">Back to the hub</a></section>`}
+if(!list.length){feed.innerHTML=`<section class="empty"><h2>Safety <b>Shorts</b></h2><p>Short, sharp safety videos. Under a minute, one a week. Made for the crew, not the office.</p><p><b style="color:#fff">The first one drops ${fmt(LAUNCH).replace('Mon','Monday')}, 7am.</b></p><a class="btn" style="max-width:300px;margin-top:10px" href="index.html#safety">Back to the hub</a></section>`}
 else feed.innerHTML=list.map((s,i)=>{const x=st(s.id),isNew=live(s)&&!x.signed&&(NOW.d-pd(s.drop))<7*864e5;
  return `<section class="short" id="${s.id}" data-id="${s.id}">
  <div class="vw"><video playsinline muted preload="${i<2?'auto':'metadata'}" poster="${s.poster}" src="${s.src}"></video>
