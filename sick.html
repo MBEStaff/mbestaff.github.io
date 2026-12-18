@@ -114,7 +114,7 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
 const FORM={url:'',q:{name:'',type:'',days:'',note:''}};
 // PREMIUM (Shan 17/12): paste the flow's "HTTP POST URL" here. When set, Send goes straight to the flow (no form shown).
 // Sent as text/plain JSON (no CORS preflight); the flow's Response must return header Access-Control-Allow-Origin: https://mbestaff.github.io
-const FLOW='';
+const FLOW='https://default8c73010a1a5746ea9dc4e6f21511f4.64.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/12/workflows/deaa88d63f384de7a866e7aee9622f5e/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=aCIEgXgt6qRA2ReMVXKKESuL8MES3kkMN0BBHZq4uKQ';
 const Q=[
  {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
  {id:'type',t:'Sick or carer\'s leave?',type:'chips',o:['Sick leave','Carer\'s leave'],req:1,k:'Leave'},
