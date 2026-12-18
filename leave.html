@@ -94,7 +94,6 @@ const TYPES=['Annual leave','Long service leave','Unpaid leave','Sick / personal
 const Q=[
  {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
  {id:'email',t:'Your email',hint:'The answer is sent here.',type:'text',req:1,ac:'email',k:'Email'},
- {id:'position',t:'Your job',hint:'For example: Electrician, 2nd year apprentice, Fire technician.',type:'text',req:1,k:'Position'},
  {id:'biz',t:'Who do you work for?',type:'chips',o:['MBElectrical','MBE Security & Fire'],req:1,k:'Business'},
  {id:'types',t:'What leave?',hint:'Pick more than one if you need to.',type:'multi',o:TYPES,req:1,k:'Leave type'},
  {id:'last',t:'Last day at work',type:'date',req:1,k:'Last day at work'},
@@ -107,7 +106,7 @@ const Q=[
 ];
 const S=Flow(document.getElementById('fL'),Q),$=i=>document.getElementById(i),one=v=>[].concat(v||[])[0]||'';
 $('fL-email').inputMode='email';$('fL-email').autocapitalize='off';
-const me=HUB.me();S.load({name:me.name||'',email:me.email||'',position:me.position||'',biz:me.biz?[me.biz]:[]});
+const me=HUB.me();S.load({name:me.name||'',email:me.email||'',biz:me.biz?[me.biz]:[]});
 const show=x=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===x));window.scrollTo(0,0)};
 if(!FLOW){$('oldLink').href=OLD;show('sOld')}
 // Work days between last day at work and back at work (Mon-Fri, not counting public holidays).
@@ -123,8 +122,8 @@ $('send').onclick=()=>{let ok=S.validate('x');const l=$('fL-last').value,b=$('fL
  if(ok&&b<=l){ok=false;$('err').textContent='The date back at work must be after your last day at work.'}
  if(ok&&!/^\S+@\S+\.\S+$/.test($('fL-email').value.trim())){ok=false;$('err').textContent='Check your email address.'}
  $('err').style.display=ok?'none':'block';if(!ok)return;
- const d=S.dump();HUB.saveMe({name:d.name.trim(),email:d.email.trim(),position:d.position.trim(),biz:one(d.biz)});
-  const body={name:d.name.trim(),email:d.email.trim(),position:d.position.trim(),business:one(d.biz),types:(d.types||[]).join(', '),last:fmt(l),back:fmt(b),lastISO:l,backISO:b,days:d.days.trim(),hours:d.hours.trim(),split:(d.split||'').trim(),comment:(d.comment||'').trim(),sent:new Date().toISOString(),page:'leave'};
+ const d=S.dump();HUB.saveMe({name:d.name.trim(),email:d.email.trim(),biz:one(d.biz)});
+  const body={name:d.name.trim(),email:d.email.trim(),position:'',business:one(d.biz),types:(d.types||[]).join(', '),last:fmt(l),back:fmt(b),lastISO:l,backISO:b,days:d.days.trim(),hours:d.hours.trim(),split:(d.split||'').trim(),comment:(d.comment||'').trim(),sent:new Date().toISOString(),page:'leave'};
  const btn=$('send');btn.disabled=true;btn.textContent='Sending…';
  fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;show('sOk')})
   .catch(()=>{btn.disabled=false;btn.textContent='Send for approval';$('err').textContent="It didn't send. Check your signal and try again. Still not working? Tell your supervisor.";$('err').style.display='block'})};
