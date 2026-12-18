@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E2761">
+<title>Staff Hub: Request leave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5FC;--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--pale:#FFF4E6;--red:#B3261E;--mute:#5A6472;--line:#DDE4F3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:17px/1.5 Lato,system-ui,sans-serif;color:#1B2033}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 18px 16px;border-bottom:4px solid var(--or)}
+.top a{color:#CADCFC;text-decoration:none;font-weight:700;font-size:15px}
+.top h1{font:700 28px/1.15 Lora,Georgia,serif;margin:8px 0 2px}.top p{margin:0;color:#CADCFC;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 2px 8px rgba(20,26,71,.06)}
+.hot{background:#FDECEA;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#5A1410}
+.hot>b{display:block;font-size:18px;color:var(--red)}.hot li{margin:0 0 4px}
+.tip{background:var(--pale);border-left:6px solid var(--or);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.q{margin:0 0 18px}.q:last-child{margin-bottom:0}
+.q>label,.q>.lb{display:block;font:700 18px/1.3 Lora,Georgia,serif;color:var(--navy);margin:0 0 8px}
+.q .hint{display:block;font:400 14px Lato,sans-serif;color:var(--mute);margin-top:2px}
+.req::after{content:" *";color:var(--red)}
+input[type=text],input[type=tel],input[type=date],input[type=time],textarea{width:100%;font:17px Lato,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:700 16px Lato,sans-serif;padding:11px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;min-height:46px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button[aria-pressed=true]::before{content:"✓ ";color:var(--or)}
+.bad input,.bad textarea,.bad .chips button{border-color:var(--red)}
+.bad>label,.bad>.lb{color:var(--red)}
+.q>label.tick{display:flex;gap:12px;align-items:flex-start;font:700 17px Lato,sans-serif;color:#1B2033}.tick input{width:26px;height:26px;flex:none;accent-color:var(--navy);margin-top:1px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;min-height:58px}
+.btn.or{background:var(--or);color:var(--navy2)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn+.btn{margin-top:10px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.err{color:var(--red);font-weight:700;margin:10px 0 0;display:none}
+.shock,.inj{display:none;margin-top:10px}
+.done{display:none;text-align:center}.done h2{font:700 26px Lora,serif;color:var(--navy);margin:6px 0}
+.done ol{text-align:left;margin:12px 0 16px;padding-left:22px}.done li{margin:0 0 6px}
+.big{font-size:44px;line-height:1}
+.sup a,.hot a:not(.btn),.tip a{color:var(--navy);font-weight:700}
+[hidden]{display:none!important}
+.fh{font:700 21px/1.25 Lora,Georgia,serif;color:var(--navy);margin:26px 0 4px;padding-top:14px;border-top:3px solid var(--or)}.fh:first-child{margin-top:0;padding-top:0;border:0}
+.fnote{margin:0 0 14px;color:var(--mute);font-size:15px}
+.loc{margin-top:10px;font-size:17px;min-height:50px;padding:12px}.locok{color:#1B6B2F;font-weight:700;margin:8px 0 0;display:none}
+.scr{display:none}.scr.on{display:block}
+.saved{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0}
+.who{margin:0 0 10px;font-size:15px;color:var(--mute)}.who a{color:var(--navy);font-weight:700}
+#certBox{margin:-6px 0 18px;padding:14px;border:2px dashed var(--or);border-radius:14px;background:var(--pale)}
+#certBox .btn{margin:0}#certPrev{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}#certPrev img{width:84px;height:110px;object-fit:cover;border-radius:8px;border:2px solid var(--line)}#certPrev span{font-weight:700;color:var(--navy)}
+#certBox.bad{border-color:var(--red)}
+iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-radius:12px}
+
+.decl ul{margin:6px 0 0;padding-left:20px;font-size:15px;color:#1B2033}.decl li{margin:0 0 6px}
+.calc{font-size:15px;color:#1B6B2F;font-weight:700;margin:-8px 0 16px}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html#hr">‹ Staff Hub</a><h1>Request leave</h1><p>About 2 minutes. Give at least 2 weeks' notice.</p></header>
+<main>
+<section class="scr on" id="s1">
+ <div class="card"><div id="fL"></div></div>
+ <div class="card">
+  <button class="btn or" id="send">Send for approval</button>
+  <p class="hint" id="sendHint" style="margin:10px 0 0;font-size:15px">Goes to your supervisor to approve. You'll get the answer by email.</p>
+  <p class="err" id="err">Please answer the questions marked in red.</p>
+ </div>
+</section>
+<section class="scr" id="sOk">
+ <div class="card done" style="display:block">
+  <div class="big">📨</div><h2>Sent for approval</h2>
+  <p id="okWho">Your supervisor has it.</p>
+  <p style="text-align:left">You'll get an email with the answer. Please don't book anything you can't change until it's approved.</p>
+  <a class="btn ghost" href="index.html">Back to the Staff Hub</a>
+ </div>
+</section>
+<section class="scr" id="sOld">
+ <div class="card"><p>Online leave requests are being set up. For now, use the current form.</p><a class="btn" id="oldLink" href="#">Open the leave form</a><p class="hint" style="margin-top:10px">Security &amp; Fire: ask your manager or the office for a leave form.</p></div>
+</section>
+</main>
+<script src="flow.js"></script>
+<script>
+// Leave request (Shan 18/12/2026): hub-styled form, sent straight to the Power Automate flow "STAFF HUB LEAVE REQUEST" (Premium HTTP trigger).
+// The flow asks Grif (MBElectrical) or Liam (MBE Security & Fire) to approve in Teams/Outlook, then emails the outcome, adds approved leave to the Staff Leave calendar, tells Teagan and logs it.
+// Paste the flow's HTTP POST URL in FLOW. While FLOW is empty the page offers the old Microsoft form (OLD).
+const FLOW='';
+const OLD='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQzhERlQ5Mlo1VVY3RkNLWUQzQVhRTkkwMy4u';
+const TYPES=['Annual leave','Long service leave','Unpaid leave','Sick / personal leave (planned)','Carer\'s leave (planned)','Compassionate leave','Community service / jury duty','Other (say below)'];
+const Q=[
+ {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
+ {id:'email',t:'Your email',hint:'The answer is sent here.',type:'text',req:1,ac:'email',k:'Email'},
+ {id:'position',t:'Your job',hint:'For example: Electrician, 2nd year apprentice, Fire technician.',type:'text',req:1,k:'Position'},
+ {id:'biz',t:'Who do you work for?',type:'chips',o:['MBElectrical','MBE Security & Fire'],req:1,k:'Business'},
+ {id:'types',t:'What leave?',hint:'Pick more than one if you need to.',type:'multi',o:TYPES,req:1,k:'Leave type'},
+ {id:'last',t:'Last day at work',type:'date',req:1,k:'Last day at work'},
+ {id:'back',t:'Date back at work',type:'date',req:1,k:'Back at work'},
+ {id:'days',t:'Number of days',hint:'Work days only, not Saturday or Sunday. We work it out from your dates; change it if it\'s wrong.',type:'text',req:1,k:'Days'},
+ {id:'hours',t:'Total hours',hint:'7.6 hours for each full day.',type:'text',req:1,k:'Hours'},
+ {id:'split',t:'Hours for each leave type',hint:'For example: Annual leave 30.4, Unpaid leave 7.6',type:'area',req:1,show:V=>(V.types||[]).length>1,k:'Hours each'},
+ {id:'comment',t:'Anything else?',hint:'Optional. Family and domestic violence leave: please speak to Shan directly, not on this form.',type:'area',k:'Comment',after:'<div class="decl tip"><b>Please read</b><ul><li>Give at least 2 weeks\' notice for any leave.</li><li>All leave needs your supervisor\'s approval. They may decline it based on the type of leave and the work on at the time. Requests for the same dates are considered in order of sending, workload and the reason for leave.</li><li>Sick or carer\'s leave on the day: use <b>Sick today?</b> on the hub before your start time.</li><li>Planned sick or carer\'s leave needs a medical certificate (or stat dec) emailed to hr@mbelectrical.net.au.</li><li>Leaving work during work hours outside your lunch break? Tell your supervisor.</li></ul></div>'},
+ {id:'ok',t:'I have read the points above and the details are correct.',type:'tick',req:1,k:'Declaration'}
+];
+const S=Flow(document.getElementById('fL'),Q),$=i=>document.getElementById(i),one=v=>[].concat(v||[])[0]||'';
+$('fL-email').inputMode='email';$('fL-email').autocapitalize='off';
+const me=HUB.me();S.load({name:me.name||'',email:me.email||'',position:me.position||'',biz:me.biz?[me.biz]:[]});
+const show=x=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===x));window.scrollTo(0,0)};
+if(!FLOW){$('oldLink').href=OLD;show('sOld')}
+// Work days between last day at work and back at work (Mon-Fri, not counting public holidays).
+let auto={days:'',hours:''};
+S.onChange(()=>{const l=$('fL-last').value,b=$('fL-back').value;if(!l||!b)return;
+ const a=new Date(l+'T12:00'),z=new Date(b+'T12:00');let n=0;for(let d=new Date(a.getTime()+864e5);d<z;d=new Date(d.getTime()+864e5)){const w=d.getDay();if(w&&w<6)n++}
+ if(z<=a)return;const dEl=$('fL-days'),hEl=$('fL-hours');
+ if(!dEl.value||dEl.value===auto.days){dEl.value=auto.days=String(n)}
+ if(!hEl.value||hEl.value===auto.hours){hEl.value=auto.hours=String(Math.round(n*7.6*10)/10)}});
+const fmt=v=>{if(!v)return'';const [y,m,d]=v.split('-');return d+'/'+m+'/'+y};
+$('send').onclick=()=>{let ok=S.validate('x');const l=$('fL-last').value,b=$('fL-back').value;
+ $('err').textContent='Please answer the questions marked in red.';
+ if(ok&&b<=l){ok=false;$('err').textContent='The date back at work must be after your last day at work.'}
+ if(ok&&!/^\S+@\S+\.\S+$/.test($('fL-email').value.trim())){ok=false;$('err').textContent='Check your email address.'}
+ $('err').style.display=ok?'none':'block';if(!ok)return;
+ const d=S.dump();HUB.saveMe({name:d.name.trim(),email:d.email.trim(),position:d.position.trim(),biz:one(d.biz)});
+ const sf=one(d.biz).includes('Security');
+ const body={name:d.name.trim(),email:d.email.trim(),position:d.position.trim(),business:one(d.biz),types:(d.types||[]).join(', '),last:fmt(l),back:fmt(b),lastISO:l,backISO:b,days:d.days.trim(),hours:d.hours.trim(),split:(d.split||'').trim(),comment:(d.comment||'').trim(),sent:new Date().toISOString(),page:'leave'};
+ const btn=$('send');btn.disabled=true;btn.textContent='Sending…';
+ fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;$('okWho').textContent=(sf?'Liam':'Grif')+' has it to approve.';show('sOk')})
+  .catch(()=>{btn.disabled=false;btn.textContent='Send for approval';$('err').textContent="It didn't send. Check your signal and try again. Still not working? Tell your supervisor.";$('err').style.display='block'})};
+</script>
+</body>
+</html>
