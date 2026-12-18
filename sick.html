@@ -154,7 +154,7 @@ $('send').onclick=()=>{$('err').textContent='Please answer the questions marked 
  const mc=HUB.mail('Medical certificate - '+d.name,'Medical certificate attached.\n\nName: '+d.name+'\n\n[Attach your certificate here]');
  if(FLOW){const b=$('send');b.disabled=true;b.textContent='Sending…';
   const att=wantCert()&&CERT;
-  const body={name:d.name.trim(),type:one(d.type),days:one(d.days),note:(d.note||'').trim(),cert:att?'Attached':'Not yet',certName:att?certFile(d.name):'',certData:att?CERT.data:'',sent:new Date().toISOString(),page:'sick'};
+  const body={name:d.name.trim(),type:one(d.type),days:one(d.days),note:(d.note||'').trim(),cert:att?'Sent to HR':'Not yet',certName:att?certFile(d.name):'',certData:att?CERT.data:'',sent:new Date().toISOString(),page:'sick'};
   fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;$('mc3').href=mc;$('okCert').hidden=!att;$('okNoCert').hidden=!!att;show('sOk')})
    .catch(()=>{b.disabled=false;b.textContent='Send';$('err').textContent="It didn't send. Check your signal and try again, or tap 'Send as a text instead'.";$('err').style.display='block';$('alt').hidden=false});return}
  if(FORM.url){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k]&&v)u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
