@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E2761">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alerts test">
+<link rel="manifest" href="push-test-manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Staff Hub: Alerts test</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5FC;--navy:#1E2761;--navy2:#141A47;--or:#F7901E;--pale:#FFF4E6;--red:#B3261E;--mute:#5A6472;--green:#1B6B2F}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:17px/1.5 Lato,system-ui,sans-serif;color:#1B2033}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 18px 16px;border-bottom:4px solid var(--or)}
+.top h1{font:700 28px/1.15 Lora,Georgia,serif;margin:8px 0 2px}.top p{margin:0;color:#CADCFC;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 2px 8px rgba(20,26,71,.06)}
+.tip{background:var(--pale);border-left:6px solid var(--or);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.btn{display:block;width:100%;text-align:center;background:var(--or);color:#fff;font:900 19px Lato,sans-serif;border:0;border-radius:14px;padding:16px;cursor:pointer}
+.btn:disabled{opacity:.5}
+#st{font-weight:700}.ok{color:var(--green)}.bad{color:var(--red)}
+ol{padding-left:22px}li{margin:0 0 6px}small{color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><h1>Alerts test</h1><p>Test page for Shan only. Not linked from the hub.</p></header>
+<main>
+<div class="tip" id="iosTip" hidden><b>iPhone: open this from your Home Screen first.</b>
+<ol><li>In Safari, tap the Share button (square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Close Safari and open <b>Alerts test</b> from your Home Screen.</li></ol>
+iPhones only allow alerts from apps on the Home Screen.</div>
+<div class="card">
+<p>Tap the button, then tap <b>Allow</b> when your phone asks.</p>
+<button class="btn" id="go" disabled>Turn on alerts</button>
+<p id="st" style="margin:12px 0 0">Loading…</p>
+<p><small id="sid"></small></p>
+</div>
+<div class="card"><small>Alerts on this test go only to phones that turned them on here (tag: tester). Nothing personal is stored on this page.</small></div>
+</main>
+<script>
+// Push alerts test (Shan 18/12/2026). OneSignal web push, worker in push/onesignal/ with its own scope so the hub's root sw.js is untouched.
+// APP_ID = the OneSignal App ID (public). The REST API key never goes in this page; it lives only in the Power Automate flow.
+const APP_ID='';
+const $=id=>document.getElementById(id), st=(t,c)=>{$('st').textContent=t;$('st').className=c||''};
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), home=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+if(ios&&!home)$('iosTip').hidden=false;
+if(!APP_ID){st('Not set up yet (waiting for the OneSignal App ID).','bad')}
+else{
+ const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;document.head.appendChild(s);
+ window.OneSignalDeferred=window.OneSignalDeferred||[];
+ OneSignalDeferred.push(async OneSignal=>{
+  try{
+   await OneSignal.init({appId:APP_ID,serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'},allowLocalhostAsSecureOrigin:true});
+   const show=()=>{const on=OneSignal.User.PushSubscription.optedIn;
+    if(on){st('Alerts are ON for this phone.','ok');$('go').textContent='Alerts are on';$('go').disabled=true;$('sid').textContent='Subscription: '+(OneSignal.User.PushSubscription.id||'')}
+    else if(ios&&!home){st('Open this page from your Home Screen first (see the orange box).','bad');$('go').disabled=true}
+    else{st('Alerts are off.','');$('go').disabled=false}};
+   OneSignal.User.PushSubscription.addEventListener('change',()=>{OneSignal.User.addTag('role','tester');show()});
+   $('go').onclick=async()=>{$('go').disabled=true;st('Asking your phone…');
+    try{await OneSignal.Notifications.requestPermission();await OneSignal.User.PushSubscription.optIn();OneSignal.User.addTag('role','tester')}catch(e){}
+    setTimeout(show,1500)};
+   show();
+  }catch(e){st('Could not start alerts: '+(e&&e.message||e),'bad')}
+ });
+}
+</script>
+</body>
+</html>
