@@ -74,7 +74,7 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
 <section class="scr" id="sOk">
  <div class="card done" style="display:block">
   <div class="big">📨</div><h2>Sent for approval</h2>
-  <p id="okWho">Your supervisor has it.</p>
+  <p id="okWho">Your manager has it to approve.</p>
   <p style="text-align:left">You'll get an email with the answer. Please don't book anything you can't change until it's approved.</p>
   <a class="btn ghost" href="index.html">Back to the Staff Hub</a>
  </div>
@@ -86,7 +86,7 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
 <script src="flow.js"></script>
 <script>
 // Leave request (Shan 18/12/2026): hub-styled form, sent straight to the Power Automate flow "STAFF HUB LEAVE REQUEST" (Premium HTTP trigger).
-// The flow asks Grif (MBElectrical) or Liam (MBE Security & Fire) to approve in Teams/Outlook, then emails the outcome, adds approved leave to the Staff Leave calendar, tells Teagan and logs it.
+// The flow sends Approve/Reject to the right managers (first to respond), emails the outcome, adds approved leave to the Approved Leave group calendar, tells Teagan, accounts, security and Mat, logs it and copies Shan.
 // Paste the flow's HTTP POST URL in FLOW. While FLOW is empty the page offers the old Microsoft form (OLD).
 const FLOW='';
 const OLD='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQzhERlQ5Mlo1VVY3RkNLWUQzQVhRTkkwMy4u';
@@ -124,10 +124,9 @@ $('send').onclick=()=>{let ok=S.validate('x');const l=$('fL-last').value,b=$('fL
  if(ok&&!/^\S+@\S+\.\S+$/.test($('fL-email').value.trim())){ok=false;$('err').textContent='Check your email address.'}
  $('err').style.display=ok?'none':'block';if(!ok)return;
  const d=S.dump();HUB.saveMe({name:d.name.trim(),email:d.email.trim(),position:d.position.trim(),biz:one(d.biz)});
- const sf=one(d.biz).includes('Security');
- const body={name:d.name.trim(),email:d.email.trim(),position:d.position.trim(),business:one(d.biz),types:(d.types||[]).join(', '),last:fmt(l),back:fmt(b),lastISO:l,backISO:b,days:d.days.trim(),hours:d.hours.trim(),split:(d.split||'').trim(),comment:(d.comment||'').trim(),sent:new Date().toISOString(),page:'leave'};
+  const body={name:d.name.trim(),email:d.email.trim(),position:d.position.trim(),business:one(d.biz),types:(d.types||[]).join(', '),last:fmt(l),back:fmt(b),lastISO:l,backISO:b,days:d.days.trim(),hours:d.hours.trim(),split:(d.split||'').trim(),comment:(d.comment||'').trim(),sent:new Date().toISOString(),page:'leave'};
  const btn=$('send');btn.disabled=true;btn.textContent='Sending…';
- fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;$('okWho').textContent=(sf?'Liam':'Grif')+' has it to approve.';show('sOk')})
+ fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;show('sOk')})
   .catch(()=>{btn.disabled=false;btn.textContent='Send for approval';$('err').textContent="It didn't send. Check your signal and try again. Still not working? Tell your supervisor.";$('err').style.display='block'})};
 </script>
 </body>
