@@ -21,7 +21,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font:17px/1.45 Lato,sy
 .short{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;background:#000;overflow:hidden;padding-top:calc(env(safe-area-inset-top) + 56px)}
 .short .vw{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .short video{max-width:100%;max-height:100%;width:auto;height:100%;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:14px}
-.tapsnd{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#000b;border-radius:999px;padding:8px 16px;font:900 15px Lato;pointer-events:none}
+.tapsnd{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--or);color:var(--navy2);border-radius:999px;padding:10px 20px;font:900 17px Lato;pointer-events:none;box-shadow:0 4px 14px #0008;white-space:nowrap}
 .pp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .pp i{width:84px;height:84px;border-radius:50%;background:#0009;display:none;align-items:center;justify-content:center;font-style:normal;font-size:38px}
 .short.paused .pp i{display:flex}
@@ -65,7 +65,7 @@ tr.me td{background:#FFF4E5}
 </style>
 </head>
 <body>
-<header class="top"><a href="index.html#safety">‹ Hub</a><h1>Safety <b>Shorts</b></h1><button id="lib" aria-label="Library">📚</button><button id="lb" aria-label="Leaderboard">🏆</button></header>
+<header class="top"><a href="safety-shorts.html">‹ Shorts</a><h1>Safety <b>Shorts</b></h1><button id="lib" aria-label="Library">📚</button><button id="lb" aria-label="Leaderboard">🏆</button></header>
 <main id="feed"></main>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
@@ -88,7 +88,7 @@ const st=id=>ST[id]||(ST[id]={});
 
 const list=SHORTS.filter(s=>PREVIEW||live(s)).sort((a,b)=>PREVIEW?a.n-b.n:b.drop.localeCompare(a.drop));
 const feed=$('feed');
-if(!list.length){feed.innerHTML=`<section class="empty"><h2>Safety <b>Shorts</b></h2><p>Short, sharp safety videos. Under a minute, one a week. Made for the crew, not the office.</p><p><b style="color:#fff">The first one drops ${fmt(LAUNCH).replace('Mon','Monday')}, 7am.</b></p><a class="btn" style="max-width:300px;margin-top:10px" href="index.html#safety">Back to the hub</a></section>`}
+if(!list.length){feed.innerHTML=`<section class="empty"><h2>Safety <b>Shorts</b></h2><p>Short, sharp safety videos. Under a minute, one a week. Made for the crew, not the office.</p><p><b style="color:#fff">The first one drops ${fmt(LAUNCH).replace('Mon','Monday')}, 7am.</b></p><a class="btn" style="max-width:300px;margin-top:10px" href="safety-shorts.html">Back to Safety Shorts</a></section>`}
 else feed.innerHTML=list.map((s,i)=>{const x=st(s.id),isNew=live(s)&&!x.signed&&(NOW.d-pd(s.drop))<7*864e5;
  return `<section class="short" id="${s.id}" data-id="${s.id}">
  <div class="vw"><video playsinline muted preload="${i<2?'auto':'metadata'}" poster="${s.poster}" src="${s.src}"></video>
@@ -122,7 +122,10 @@ document.querySelectorAll('.short').forEach(sec=>{const v=sec.querySelector('vid
 // Play the one on screen, pause the rest.
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>.6){v.play().catch(()=>{e.target.classList.add('paused')})}else{v.pause()}}),{threshold:[0,.6,1]});
 document.querySelectorAll('.short').forEach(s=>io.observe(s));
-if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('short'))t.scrollIntoView()}
+// Opened from an alert (shorts.html#id): jump to it and start playing straight away.
+// Phones only allow sound after a tap, so try with sound, else play muted with "Tap for sound".
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('short')){t.scrollIntoView();
+ const v=t.querySelector('video');v.muted=false;v.play().then(()=>{soundOn=true;document.querySelectorAll('video').forEach(z=>z.muted=false);document.querySelectorAll('.tapsnd').forEach(z=>z.remove())}).catch(()=>{v.muted=true;v.play().catch(()=>t.classList.add('paused'))})}}
 
 const sheet=$('sheet'),scrim=$('scrim');
 const open=h=>{sheet.innerHTML='<div class="grab"></div>'+h;sheet.classList.add('on');scrim.classList.add('on')};
