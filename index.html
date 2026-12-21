@@ -305,19 +305,28 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 @keyframes snow{to{transform:translate(var(--dx,8px),110px);opacity:.2}}
 @media (prefers-reduced-motion:reduce){.alert.xmas .sleigh{animation:none;transform:translate(30px,20px)}.alert.xmas .sleigh svg,.alert.xmas .leg,.alert.xmas .snow,.alert.xmas .st,.alert.xmas .nose{animation:none}}
 
-/* Hub tour (Shan 21/12/2026) */
-#tour{position:fixed;inset:0;z-index:9000}#tour .tsh{position:fixed;inset:0}
-#tour .spot{position:fixed;border-radius:16px;box-shadow:0 0 0 3px var(--or),0 0 0 9999px rgba(10,14,40,.74);transition:all .25s ease;pointer-events:none}
-#tour .tc{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:top .25s ease}
-#tour .tc .tn{display:flex;justify-content:space-between;align-items:center;font:900 12px Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
-#tour .tc .tn button{all:unset;white-space:nowrap;margin-left:8px;cursor:pointer;color:var(--mute);font:800 14px Lato,sans-serif;letter-spacing:0;text-transform:none;padding:4px 2px}
-#tour .tc h4{font:700 21px/1.2 Lora,serif;color:var(--navy);margin:6px 0 4px}#tour .tc p{margin:0;font-size:16px;line-height:1.45;color:var(--ink)}
-#tour .tdots{display:flex;gap:4px;margin:12px 0 0}#tour .tdots i{flex:1;height:4px;border-radius:2px;background:var(--line)}#tour .tdots i.on{background:var(--or)}
-#tour .tb{display:flex;gap:8px;margin-top:12px}#tour .tb button,#tour .tb a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font:900 16px Lato,sans-serif;cursor:pointer;text-decoration:none;border:0}
-#tour .tb .nx{background:var(--navy);color:#fff}#tour .tb .bk{background:var(--bg);color:var(--navy);flex:0 0 76px}#tour .tb .pr{background:var(--or);color:var(--navy2)}
-#tour .tm{all:unset;cursor:pointer;display:inline-block;margin-top:8px;color:var(--navy);font:900 15px Lato,sans-serif;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:3px;padding:4px 0}#tour .tmore{background:var(--orp);border-radius:12px;padding:10px 12px!important;margin-top:6px!important;font-size:15px!important}
-#tour .tc.mid{top:50%!important;transform:translateY(-50%)}#tour .tc .big{font-size:44px;line-height:1;margin-bottom:6px}
-@media (prefers-reduced-motion:reduce){#tour .spot,#tour .tc{transition:none}}
+/* Hub tour (Shan 21/12/2026): full-screen slides */
+#tour{position:fixed;inset:0;z-index:9000;background:var(--bg);display:flex;flex-direction:column;font-family:Lato,sans-serif}
+#tour .thd{background:linear-gradient(150deg,#141A47,#1E2761);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 14px;border-bottom:4px solid var(--or)}
+#tour .thd .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#tour .thd .pt{font:900 13px Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+#tour .thd button{all:unset;cursor:pointer;white-space:nowrap;color:#CADCFC;font:800 15px Lato,sans-serif;padding:6px 2px}
+#tour .tdots{display:flex;gap:4px;margin-top:10px}#tour .tdots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.2)}#tour .tdots i.on{background:var(--or)}
+#tour .tbody{flex:1;overflow:auto;padding:18px 18px 12px;display:flex;flex-direction:column;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+#tour .tpic{background:#E4EAF8;border-radius:22px;padding:18px;display:flex;align-items:center;justify-content:center;min-height:150px;position:relative;overflow:hidden}
+#tour .tpic>*{pointer-events:none;width:100%;max-width:340px;margin:0!important}
+#tour .tpic .tap{position:absolute;right:14px;bottom:10px;width:auto;background:var(--or);color:var(--navy2);font:900 12px Lato,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+#tour .tpic .emo{font-size:84px;line-height:1;text-align:center;width:auto}
+#tour .tpic nav.tabs{position:static;border-radius:16px;padding-bottom:0}#tour .tpic nav.tabs.one{display:flex;justify-content:center;max-width:120px}#tour .tpic nav.tabs.one a{flex:1}
+#tour h2{font:700 30px/1.15 Lora,serif;color:var(--navy);margin:20px 0 8px}#tour .tx{margin:0;font-size:19px;line-height:1.45;color:var(--ink)}
+#tour .tm{all:unset;cursor:pointer;margin-top:12px;color:var(--navy);font:900 17px Lato,sans-serif;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:4px;padding:4px 0;align-self:flex-start}
+#tour .tmore{background:var(--orp);border-radius:14px;padding:12px 14px;margin:8px 0 0;font-size:17px;line-height:1.45}
+#tour .tsk{all:unset;cursor:pointer;margin-top:10px;color:var(--mute);font:800 15px Lato,sans-serif;align-self:flex-start;padding:4px 0}
+#tour .tft{padding:10px 16px calc(env(safe-area-inset-bottom) + 14px);background:#fff;box-shadow:0 -6px 20px rgba(20,26,71,.08)}
+#tour .tft .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:10px}
+#tour .tft button,#tour .tft a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;font:900 18px Lato,sans-serif;cursor:pointer;text-decoration:none;border:0}
+#tour .tft .nx{background:var(--navy);color:#fff;grid-column:2}#tour .tft .bk{background:var(--bg);color:var(--navy);padding:0 18px;grid-column:1}#tour .tft .pr{background:var(--or);color:var(--navy2);grid-column:1/-1}
+#tour .tft .nx:only-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -798,27 +807,29 @@ const TOUR_LIVE=false;
   {p:3,s:'a.tile[href="signin.html"]',t:'Sign in, no paper',x:'At a toolbox talk or training? Tap Sign in, pick the talk, one tap. Done.'},
   {p:3,s:'nav.tabs',t:'Everything else is down here',x:'Safety, HR, Library and Contacts. Tap any time.',m:"Library: handbook, policies, forms and SWMS on your phone. Contacts: everyone's number, tap to call. Need to talk? Free, confidential support is on the HR tab, or call Shan."},
   {p:3,t:"That's it. Easy.",big:'👍',x:'Want another look? Tap Show me around at the bottom of Home any time.'}];
- let i=0,box,spot,card;
+ let i=0,box;
  const end=()=>{if(box)box.remove();box=null;document.documentElement.style.overflow='';try{sessionStorage.removeItem('tourStep');localStorage.setItem('tourDone','1')}catch(e){}};
- const place=()=>{const st=S[i],el=st.s&&document.querySelector(st.s);
-  if(!el||el.offsetParent===null&&getComputedStyle(el).position!=='fixed'){spot.style.cssText='left:50%;top:50%;width:0;height:0';card.classList.add('mid');card.style.top='';return}
-  card.classList.remove('mid');const r=el.getBoundingClientRect(),pad=6;
-  spot.style.cssText='left:'+(r.left-pad)+'px;top:'+(r.top-pad)+'px;width:'+(r.width+pad*2)+'px;height:'+(r.height+pad*2)+'px';
-  const ch=card.offsetHeight,vh=innerHeight;let top=r.bottom+16;if(top+ch>vh-8)top=r.top-ch-16;if(top<8)top=8;card.style.top=top+'px'};
- const go=n=>{i=n;const st=S[i];
-  if(st.s&&st.s.indexOf('nav.tabs')<0){if(location.hash&&location.hash!=='#home')location.hash='home';const el=document.querySelector(st.s);if(el)el.scrollIntoView({block:st.s==='#safetyAlert'?'start':'center'})}
-  card.innerHTML='<div class="tn"><span>'+(st.p?'Part '+st.p+' of 3 · '+P[st.p]:'Welcome')+(prev?' · Preview':'')+'</span>'+(i<S.length-1?'<button type="button" data-k="skip">Skip tour</button>':'')+'</div>'+
-   (st.big?'<div class="big">'+st.big+'</div>':'')+'<h4>'+st.t+'</h4><p>'+st.x+'</p>'+(st.m?'<button type="button" class="tm" data-k="more">Show me more ▾</button><p class="tmore" hidden>'+st.m+'</p>':'')+
-   '<div class="tdots">'+S.map((_,j)=>'<i class="'+(j<=i?'on':'')+'"></i>').join('')+'</div>'+
-   (st.p&&S[i+1]&&S[i+1].p===st.p?'<button type="button" class="tm" data-k="part" style="color:var(--mute)">Skip this part ›</button>':'')+'<div class="tb">'+(i?'<button type="button" class="bk" data-k="back">Back</button>':'')+(st.pr?'<a class="pr" href="'+st.pr+'" data-k="prac">Have a practice</a>':'')+
-   '<button type="button" class="nx" data-k="next">'+(i===S.length-1?'Done':'Next')+'</button></div>';
-  requestAnimationFrame(()=>{place();setTimeout(place,350)})};
- const start=n=>{if(box)return;document.documentElement.style.overflow='hidden';box=document.createElement('div');box.id='tour';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Hub tour');
-  box.innerHTML='<div class="tsh"></div><div class="spot"></div><div class="tc"></div>';document.body.appendChild(box);spot=box.querySelector('.spot');card=box.querySelector('.tc');
-  card.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const a=k.dataset.k;
-   if(a==='more'){const m=card.querySelector('.tmore');m.hidden=!m.hidden;k.textContent=m.hidden?'Show me more ▾':'Show less ▴';place()}else if(a==='skip')end();else if(a==='part'){let j=i;while(S[j+1]&&S[j+1].p===S[i].p)j++;go(Math.min(j+1,S.length-1))}else if(a==='back')go(i-1);else if(a==='next'){if(i===S.length-1)end();else go(i+1)}else if(a==='prac'){try{sessionStorage.setItem('tourStep',i+1)}catch(x){}}});
+ // Picture = a copy of the real button from the page, so workers see exactly what to look for.
+ const pic=st=>{const w=document.createElement('div');w.className='tpic';const el=st.s&&document.querySelector(st.s);
+  if(!el){w.innerHTML='<div class="emo">'+(st.big||'👋')+'</div>';return w}
+  let c=el.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.hidden=false;c.style.display='';c.removeAttribute('href');c.querySelectorAll('[href]').forEach(x=>x.removeAttribute('href'));
+  if(el.closest('nav.tabs')&&el.tagName==='A'){const n=document.createElement('nav');n.className='tabs one';n.appendChild(c);c=n}
+  w.appendChild(c);if(st.s!=='nav.tabs'&&st.s!=='#alertsCard'&&st.s!=='#safetyAlert'){const t=document.createElement('span');t.className='tap';t.textContent='On Home';w.appendChild(t)}return w};
+ const go=n=>{i=n;const st=S[i],last=i===S.length-1;
+  box.innerHTML='<div class="thd"><div class="r"><span class="pt">'+(st.p?'Part '+st.p+' of 3 · '+P[st.p]:'Welcome')+(prev?' · Preview':'')+'</span>'+(last?'':'<button type="button" data-k="skip">Skip tour</button>')+'</div>'+
+   '<div class="tdots">'+S.map((_,j)=>'<i class="'+(j<=i?'on':'')+'"></i>').join('')+'</div></div>'+
+   '<div class="tbody"><div class="pw"></div><h2>'+st.t+'</h2><p class="tx">'+st.x+'</p>'+
+   (st.m?'<button type="button" class="tm" data-k="more">Show me more ▾</button><p class="tmore" hidden>'+st.m+'</p>':'')+
+   (st.p&&S[i+1]&&S[i+1].p===st.p?'<button type="button" class="tsk" data-k="part">Skip this part ›</button>':'')+'</div>'+
+   '<div class="tft"><div class="in">'+(st.pr?'<a class="pr" href="'+st.pr+'" data-k="prac">Have a practice (nothing is sent)</a>':'')+
+   (i?'<button type="button" class="bk" data-k="back">Back</button>':'')+'<button type="button" class="nx" data-k="next">'+(last?'Done':i?'Next':"Let's go")+'</button></div></div>';
+  box.querySelector('.pw').replaceWith(pic(st));box.querySelector('.tbody').scrollTop=0};
+ const start=n=>{if(box)return;document.documentElement.style.overflow='hidden';box=document.createElement('div');box.id='tour';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Hub tour');document.body.appendChild(box);
+  box.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const a=k.dataset.k;
+   if(a==='more'){const m=box.querySelector('.tmore');m.hidden=!m.hidden;k.textContent=m.hidden?'Show me more ▾':'Show less ▴'}
+   else if(a==='skip')end();else if(a==='part'){let j=i;while(S[j+1]&&S[j+1].p===S[i].p)j++;go(Math.min(j+1,S.length-1))}
+   else if(a==='back')go(i-1);else if(a==='next'){if(i===S.length-1)end();else go(i+1)}else if(a==='prac'){try{sessionStorage.setItem('tourStep',i+1)}catch(x){}}});
   go(n||0)};
- addEventListener('resize',()=>{if(box)place()});
  btn.onclick=()=>{location.hash='home';window.scrollTo(0,0);start(0)};
  let n=0;try{n=+sessionStorage.getItem('tourStep')||0}catch(e){}
  if(prev||!localStorage.getItem('tourDone'))setTimeout(()=>start(n),500);
