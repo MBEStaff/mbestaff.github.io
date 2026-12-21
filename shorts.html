@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#141A47">
-<title>Staff Hub: Safety Shorts</title>
+<title>Staff Hub: Toolbox Shorts</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Barlow+Condensed:wght@800;900&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 html,body{margin:0;height:100%;background:#000;color:#fff;font:17px/1.45 Lato,system-ui,sans-serif;overscroll-behavior:none}
 .top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:linear-gradient(#000a,#0000)}
 .top a,.top button{color:#fff;text-decoration:none;font:700 16px Lato;background:#0006;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
-.top h1{flex:1;font-size:20px!important;margin:0;font:900 22px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;text-align:center}
+.top h1{flex:1;white-space:nowrap;font-size:20px!important;margin:0;font:900 22px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase;text-align:center}
 .top h1 b{color:var(--or)}
 #feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
 .short{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;background:#000;overflow:hidden;padding-top:calc(env(safe-area-inset-top) + 56px)}
@@ -31,6 +31,11 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font:17px/1.45 Lato,sy
 .meta .pv{background:#FFE8CC;color:#7A3E00;border-radius:6px;padding:1px 7px;margin-right:6px;font-weight:900}
 .info h2{margin:0 0 8px;font:900 26px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .ctl{display:flex;gap:8px;margin:0 0 10px}.ctl button{flex:1;min-height:48px;border:0;border-radius:12px;background:#ffffff1f;color:#fff;font:800 14px Lato,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}.ctl button b{font-size:20px;line-height:1}.ctl button:active{background:#ffffff40}
+.rcard{width:min(92%,420px);max-height:100%;overflow:auto;background:linear-gradient(160deg,var(--navy),var(--navy2));border:2px solid #ffffff22;border-radius:22px;padding:22px 20px;position:relative}
+.rcard .rtag,.meta .tg{display:inline-block;background:var(--or);color:var(--navy2);border-radius:6px;padding:1px 8px;font:900 13px Lato;margin-right:6px;text-transform:uppercase;letter-spacing:.5px}
+.rcard .rk{font:900 13px Lato;color:#CADCFC;text-transform:uppercase;letter-spacing:1px}
+.rcard h3{font:900 34px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:12px 0 14px;color:#fff}
+.rcard ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}.rcard li{background:#ffffff14;border-left:5px solid var(--or);border-radius:10px;padding:12px 14px;font-size:18px;line-height:1.4}
 .bar{height:5px;background:#ffffff33;border-radius:3px;margin-bottom:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--or)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato;padding:15px;border-radius:14px;border:0;background:var(--or);color:var(--navy2);text-decoration:none;cursor:pointer;min-height:56px}
 .btn[disabled]{background:#ffffff22;color:#ffffffaa;cursor:default}
@@ -66,7 +71,7 @@ tr.me td{background:#FFF4E5}
 </style>
 </head>
 <body>
-<header class="top"><a href="safety-shorts.html">‹ Shorts</a><h1>Safety <b>Shorts</b></h1><button id="lib" aria-label="Library">📚</button><button id="lb" aria-label="Leaderboard">🏆</button></header>
+<header class="top"><a href="safety-shorts.html">‹ Shorts</a><h1>Toolbox <b>Shorts</b></h1><button id="lib" aria-label="Library">📚</button><button id="lb" aria-label="Leaderboard">🏆</button></header>
 <main id="feed"></main>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
@@ -87,26 +92,35 @@ const fmt=s=>{const d=pd(s);return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMo
 const ST=JSON.parse(localStorage.getItem('hubShorts')||'{}');const save=()=>localStorage.setItem('hubShorts',JSON.stringify(ST));
 const st=id=>ST[id]||(ST[id]={});
 
+// Preview only (?preview=1): an example quick-read card, so Shan can see the format. Never shown to staff.
+if(PREVIEW&&!SHORTS.some(x=>x.id==='sample-read'))SHORTS.push({id:'sample-read',n:99,tag:'HR',title:'Leave over Easter? Get in early',sec:15,drop:'2027-03-01',due:'2027-03-05',
+ read:['Easter books out fast. Put your leave in by Friday 5 March.','Use Request leave on the hub. Your manager approves it, you get the answer by email.','Not sure how much leave you have? Check your last payslip from MYOB.'],
+ q:'How do you book leave now?',a:['Request leave on the hub','Leave a note on the ute dash'],ok:0,why:'Request leave on the hub. It goes straight to your manager and you get the answer by email.'});
 const list=SHORTS.filter(s=>PREVIEW||live(s)).sort((a,b)=>PREVIEW?a.n-b.n:b.drop.localeCompare(a.drop));
 const feed=$('feed');
-if(!list.length){feed.innerHTML=`<section class="empty"><h2>Safety <b>Shorts</b></h2><p>Short, sharp safety videos. Under a minute, one a week. Made for the crew, not the office.</p><p><b style="color:#fff">The first one drops ${fmt(LAUNCH).replace('Mon','Monday')}, 7am.</b></p><a class="btn" style="max-width:300px;margin-top:10px" href="safety-shorts.html">Back to Safety Shorts</a></section>`}
+if(!list.length){feed.innerHTML=`<section class="empty"><h2>Toolbox <b>Shorts</b></h2><p>Short, sharp toolbox talks. Under a minute, one a week: safety, HR, wellbeing or news. Made for the crew, not the office.</p><p><b style="color:#fff">The first one drops ${fmt(LAUNCH).replace('Mon','Monday')}, 7am.</b></p><a class="btn" style="max-width:300px;margin-top:10px" href="safety-shorts.html">Back to Safety Shorts</a></section>`}
 else feed.innerHTML=list.map((s,i)=>{const x=st(s.id),isNew=live(s)&&!x.signed&&(NOW.d-pd(s.drop))<7*864e5;
  return `<section class="short" id="${s.id}" data-id="${s.id}">
- <div class="vw"><video playsinline muted preload="${i<2?'auto':'metadata'}" poster="${s.poster}" src="${s.src}"></video>
- <div class="tapsnd">🔇 Tap for sound</div><div class="pp"><i>▶</i></div>
+ <div class="vw">${s.read?`<div class="rcard"><span class="rtag">${esc(s.tag||'')}</span><span class="rk">Quick read</span><h3>${esc(s.title)}</h3><ul>${s.read.map(l=>'<li>'+esc(l)+'</li>').join('')}</ul></div>`:`<video playsinline muted preload="${i<2?'auto':'metadata'}" poster="${s.poster}" src="${s.src}"></video>
+ <div class="tapsnd">🔇 Tap for sound</div><div class="pp"><i>▶</i></div>`}
  ${i===0&&list.length>1?'<div class="hint">▲<br>Swipe up<br>for more</div>':''}</div>
- <div class="info"><div class="meta">${PREVIEW&&!live(s)?'<span class="pv">PREVIEW</span>':''}${isNew?'<span class="new">NEW</span>':''}#${s.n} · ${s.sec} sec · Sign off by ${fmt(s.due)}</div>
- <h2>${esc(s.title)}</h2><div class="ctl"><button type="button" data-c="restart" aria-label="Start again"><b>⏮</b>Start again</button><button type="button" data-c="back" aria-label="Back 10 seconds"><b>↺</b>Back 10s</button><button type="button" data-c="play" aria-label="Play or pause"><b>⏸</b>Pause</button><button type="button" data-c="snd" aria-label="Sound on or off"><b>🔇</b>Sound</button></div><div class="bar"><i></i></div><div class="acts"><button class="btn" data-sign></button><button class="btn ghost ask" data-ask aria-label="Ask a question">💬</button></div></div></section>`}).join('');
+ <div class="info"><div class="meta">${PREVIEW&&!live(s)?'<span class="pv">PREVIEW</span>':''}${isNew?'<span class="new">NEW</span>':''}<span class="tg">${esc(s.tag||'Safety')}</span>#${s.n} · ${s.read?'Quick read':s.sec+' sec'} · Sign off by ${fmt(s.due)}</div>
+ <h2>${esc(s.title)}</h2>${s.read?'':`<div class="ctl"><button type="button" data-c="restart" aria-label="Start again"><b>⏮</b>Start again</button><button type="button" data-c="back" aria-label="Back 10 seconds"><b>↺</b>Back 10s</button><button type="button" data-c="play" aria-label="Play or pause"><b>⏸</b>Pause</button><button type="button" data-c="snd" aria-label="Sound on or off"><b>🔇</b>Sound</button></div>`}<div class="bar"><i></i></div><div class="acts"><button class="btn" data-sign></button><button class="btn ghost ask" data-ask aria-label="Ask a question">💬</button></div></div></section>`}).join('');
 
 function paintBtn(sec){const s=SHORTS.find(x=>x.id===sec.dataset.id),x=st(s.id),b=sec.querySelector('[data-sign]');
  b.className='btn';b.disabled=false;
  if(x.signed){b.classList.add('done');b.textContent='✓ Signed off. Good stuff.'}
  else if(x.watched){b.textContent='Sign off ✓'}
- else{b.disabled=true;b.textContent='🔒 Watch it through to sign off'}}
+ else{b.disabled=true;b.textContent=s.read?'🔒 Read it through to sign off':'🔒 Watch it through to sign off'}}
 
 let soundOn=false;
 document.querySelectorAll('.short').forEach(sec=>{const v=sec.querySelector('video'),s=SHORTS.find(x=>x.id===sec.dataset.id),x=st(s.id);let last=0,seen=x.seen||0;
  paintBtn(sec);
+ if(!v){ // Quick-read card: sign off unlocks after s.sec seconds on screen (time actually spent reading, not scrolled past).
+  let t=x.seen||0;const need=s.sec||15;const tick=setInterval(()=>{if(x.watched){clearInterval(tick);return}if(document.hidden||!sec.classList.contains('onscr'))return;t+=1;x.seen=t;
+   sec.querySelector('.bar i').style.width=Math.min(100,t/need*100)+'%';if(t>=need){x.watched=1;save();paintBtn(sec)}},1000);
+  if(x.watched)sec.querySelector('.bar i').style.width='100%';
+  sec.querySelector('[data-sign]').onclick=()=>{if(x.signed||!x.watched)return;quiz(s,sec)};sec.querySelector('[data-ask]').onclick=()=>ask(s);return}
  v.addEventListener('timeupdate',()=>{const t=v.currentTime,d=t-last;if(d>0&&d<1.2)seen+=d;last=t;
   sec.querySelector('.bar i').style.width=(v.duration?t/v.duration*100:0)+'%';
   // Counts real watching (not skipping): 90% of the run time actually played.
@@ -129,12 +143,12 @@ document.querySelectorAll('.short').forEach(sec=>{const v=sec.querySelector('vid
  sec.querySelector('[data-ask]').onclick=()=>ask(s);
 });
 // Play the one on screen, pause the rest.
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&e.intersectionRatio>.6){v.play().catch(()=>{e.target.classList.add('paused')})}else{v.pause()}}),{threshold:[0,.6,1]});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.target.classList.toggle('onscr',e.isIntersecting&&e.intersectionRatio>.6);if(!v)return;if(e.isIntersecting&&e.intersectionRatio>.6){v.play().catch(()=>{e.target.classList.add('paused')})}else{v.pause()}}),{threshold:[0,.6,1]});
 document.querySelectorAll('.short').forEach(s=>io.observe(s));
 // Opened from an alert (shorts.html#id): jump to it and start playing straight away.
 // Phones only allow sound after a tap, so try with sound, else play muted with "Tap for sound".
 if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('short')){t.scrollIntoView();
- const v=t.querySelector('video');v.muted=false;v.play().then(()=>{soundOn=true;document.querySelectorAll('video').forEach(z=>z.muted=false);document.querySelectorAll('.tapsnd').forEach(z=>z.remove())}).catch(()=>{v.muted=true;v.play().catch(()=>t.classList.add('paused'))})}}
+ const v=t.querySelector('video');if(v){v.muted=false;v.play().then(()=>{soundOn=true;document.querySelectorAll('video').forEach(z=>z.muted=false);document.querySelectorAll('.tapsnd').forEach(z=>z.remove())}).catch(()=>{v.muted=true;v.play().catch(()=>t.classList.add('paused'))})}}}
 
 const sheet=$('sheet'),scrim=$('scrim');
 const open=h=>{sheet.innerHTML='<div class="grab"></div>'+h;sheet.classList.add('on');scrim.classList.add('on')};
@@ -143,17 +157,17 @@ const close=()=>{sheet.classList.remove('on');scrim.classList.remove('on')};scri
 function quiz(s,sec){open(`<h3>Quick one before you sign off</h3><p>${esc(s.q)}</p>${s.a.map((a,i)=>`<button class="opt" data-i="${i}">${esc(a)}</button>`).join('')}<div class="fb" id="fb"></div><div id="go"></div>`);
  sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sheet.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
   if(i===s.ok){b.classList.add('right');$('fb').className='fb ok';$('fb').textContent='Spot on. '+s.why;
-   const url='signon.html?item='+encodeURIComponent('Safety Short #'+s.n+': '+s.title)+'&ack=done';
+   const url='signon.html?item='+encodeURIComponent('Toolbox Short #'+s.n+': '+s.title)+'&ack=done';
    $('go').innerHTML=`<a class="btn navy" id="sg" href="${url}">Sign off now ✓</a><p style="margin:10px 0 0;font-size:14px">Opens the sign-off with your name ready to go. Just tap Submit.</p>`;
    $('sg').onclick=()=>{const x=st(s.id);x.signed=new Date().toISOString().slice(0,10);save();try{const D=JSON.parse(localStorage.getItem('hubDone')||'{}');D['s-'+s.id]=1;localStorage.setItem('hubDone',JSON.stringify(D))}catch(e){}}}
   else{b.classList.add('wrong');$('fb').className='fb no';$('fb').textContent='Not quite, mate. Have another go.';$('go').innerHTML=''}})}
 
 
 function ask(s){const me=HUB.me().name||'';open(`<h3>💬 Ask a question</h3><p>Not sure about something in this one? Got a better way, or something on your site that doesn't fit? Ask. It goes straight to Shan, and the good ones get answered for everyone at the monthly catch-up.</p>
- <a class="btn navy" href="${HUB.mail('Safety Short question: #'+s.n+' '+s.title,'Name: '+me+'\n\nMy question or idea:\n\n')}">Write my question</a><p style="margin:10px 0 0;font-size:14px">Opens an email to HR with the video name filled in.</p><button class="btn ghost" style="margin-top:12px;color:var(--navy);border-color:var(--navy)" id="cl">Close</button>`);$('cl').onclick=close}
+ <a class="btn navy" href="${HUB.mail('Toolbox Short question: #'+s.n+' '+s.title,'Name: '+me+'\n\nMy question or idea:\n\n')}">Write my question</a><p style="margin:10px 0 0;font-size:14px">Opens an email to HR with the video name filled in.</p><button class="btn ghost" style="margin-top:12px;color:var(--navy);border-color:var(--navy)" id="cl">Close</button>`);$('cl').onclick=close}
 function jump(id){close();const t=document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth'})}
 $('lib').onclick=()=>{const L=SHORTS.filter(s=>PREVIEW||live(s));const card=s=>{const x=st(s.id);return `<button class="lcard" data-j="${s.id}"><img src="${s.poster}" alt=""><span><b>${esc(s.title)}</b><small>#${s.n} · ${s.sec} sec · ${esc(s.topic||'')}</small><br>${x.signed?'<span class="ok">✓ Signed off</span>':'<small>Not signed off yet</small>'}</span></button>`};
- if(!L.length){open(`<h3>📚 Library</h3><p>Every Safety Short lands here after it drops, so you can watch it again any time.</p><button class="btn navy" id="cl">Close</button>`);$('cl').onclick=close;return}
+ if(!L.length){open(`<h3>📚 Library</h3><p>Every Toolbox Short lands here after it drops, so you can watch it again any time.</p><button class="btn navy" id="cl">Close</button>`);$('cl').onclick=close;return}
  const st0=STARTER.map(id=>L.find(s=>s.id===id)).filter(Boolean),topics=[...new Set(L.map(s=>s.topic||'Other'))].sort();
  open(`<h3>📚 Library</h3><p>Watch any of them again, any time.</p>${st0.length?`<div class="grp">New starter pack</div><p style="margin:0 0 8px;font-size:15px">New to the crew? Watch these in your first week.</p>${st0.map(card).join('')}`:''}${topics.map(t=>`<div class="grp">${esc(t)}</div>`+L.filter(s=>(s.topic||'Other')===t).sort((a,b)=>a.n-b.n).map(card).join('')).join('')}<button class="btn navy" id="cl" style="margin-top:8px">Close</button>`);
  $('cl').onclick=close;sheet.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>jump(b.dataset.j))};
@@ -161,9 +175,9 @@ $('lib').onclick=()=>{const L=SHORTS.filter(s=>PREVIEW||live(s));const card=s=>{
 $('lb').onclick=()=>{const me=(HUB.me().name||'').trim().toLowerCase(),mine=me?me.split(/\s+/)[0]:'';
  const rows=BOARD.slice().sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
  const done=SHORTS.filter(s=>st(s.id).signed).length;
- open(`<h3>🏆 Leaderboard</h3><p>${rows.length?`Updated ${esc(BOARD_UPDATED)}`:'Starts when the first Safety Short drops.'}</p>
+ open(`<h3>🏆 Leaderboard</h3><p>${rows.length?`Updated ${esc(BOARD_UPDATED)}`:'Starts when the first Toolbox Short drops.'}</p>
  ${rows.length?`<table>${rows.slice(0,15).map((r,i)=>`<tr class="${mine&&r[0].toLowerCase().startsWith(mine)?'me':''}"><td class="r">${i+1}</td><td>${esc(r[0])}${r[2]>1?` <span title="weeks in a row">🔥${r[2]}</span>`:''}</td><td class="p">${r[1]} pts</td></tr>`).join('')}</table>`:''}
- <div class="how"><b>How it works</b><br>1 point for every Safety Short you sign off by the Friday. 🔥 = weeks in a row.<br>Winners are announced at the monthly catch-up.</div>
+ <div class="how"><b>How it works</b><br>1 point for every Toolbox Short you sign off by the Friday. 🔥 = weeks in a row.<br>Winners are announced at the monthly catch-up.</div>
  <p style="margin:0 0 14px">On this phone you've signed off <b>${done}</b>.</p><button class="btn navy" id="cl">Close</button>`);$('cl').onclick=close};
 </script>
 <script src="ptr.js"></script>

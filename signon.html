@@ -78,10 +78,10 @@ iframe{display:block;width:100%;height:760px;border:0;background:#fff;border-rad
 </main>
 <script src="flow.js"></script>
 <script>
-// Sign-off page (Shan 21/12/2026): hub buttons only, never a Microsoft form. Toolbox talks, training, 2-minute modules, Safety Shorts
+// Sign-off page (Shan 21/12/2026): hub buttons only, never a Microsoft form. Toolbox talks, training, 2-minute modules, Toolbox Shorts
 // and safety alerts all land here. It sends name + item (+ anything to raise) to the one sign-on flow (HUB.SIGNON_FLOW in flow.js).
 const P=new URLSearchParams(location.search),ITEM=P.get('item')||'Toolbox talk',ACK=P.get('ack')||'talk';
-const FITEM=ACK==='done'&&!/^(2-minute|Weekly|Safety Short)/i.test(ITEM)?'2-minute safety: '+ITEM:ITEM;
+const FITEM=ACK==='done'&&!/^(2-minute|Weekly|Safety Short|Toolbox Short)/i.test(ITEM)?'2-minute safety: '+ITEM:ITEM;
 const $=i=>document.getElementById(i);
 const IN=ACK==='talk'||ACK==='training';
 if(IN){document.querySelector('.top a').href='signin.html';$('back').href='index.html'}

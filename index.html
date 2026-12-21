@@ -346,7 +346,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
   <div class="tiles">
     <div class="salert" id="safetyAlert" hidden></div>
     <div class="consult" id="consult" hidden></div>
-    <a class="tile wide shorts" href="safety-shorts.html" id="shortsTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><div><b>Safety Shorts</b><span id="shortsSub">A new safety video every Monday. Watch and sign off.</span></div></a>
+    <a class="tile wide shorts" href="safety-shorts.html" id="shortsTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><div><b>Toolbox Shorts</b><span id="shortsSub">A new Short every Monday. Watch or read, then sign off.</span></div></a>
     <a class="tile" href="sick.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Sick today?</b><span>Tell us before your start time</span></a>
     <a class="tile" href="#hr" data-go="leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Request leave</b><span>At least 2 weeks' notice</span></a>
     <a class="tile" href="#safety" data-go="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><b>Report it</b><span>Hazard, incident or near miss</span></a>
@@ -355,7 +355,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
   </div>
   <div class="a2hs" id="a2hs" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong><p id="a2hsHow"></p></div>
   <div class="card" id="alertsCard" style="margin-top:14px"><h3 class="i-news">Safety alerts on your phone</h3>
-    <p class="note" id="alertsNote">Get a pop-up when there's a safety alert or important news. No personal details are ever sent.</p>
+    <p class="note" id="alertsNote">Get a pop-up for urgent safety alerts (extreme weather, a serious incident, a recall) and each Monday's new Toolbox Short. No personal details are ever sent.</p>
     <button class="btn" id="alertsBtn" disabled>Turn on alerts</button>
     <p id="alertsSt" style="margin:10px 0 0;font-weight:700"></p>
     <p class="note" id="alertsIos" hidden>iPhone: add the hub to your Home Screen first (see the tip above), then open it from there to turn on alerts.</p>
@@ -391,8 +391,8 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <div class="card span2" id="tbx"><h3 class="i-people">Toolbox talks and 2-minute safety</h3>
       <p>Sign in to toolbox talks, do your 2-minute safety modules, and read safety alerts and policy updates in <strong>My training</strong>.</p>
       <div class="row"><a class="btn" href="#mytraining">Open My training</a></div>
-      <p style="margin-top:14px"><strong>Safety Shorts.</strong> A new safety video every Monday, under a minute. Watch it, answer one quick question, sign off.</p>
-      <div class="row"><a class="btn" href="safety-shorts.html">▶ Safety Shorts</a></div>
+      <p style="margin-top:14px"><strong>Toolbox Shorts.</strong> A new Short every Monday, under a minute: safety, HR, wellbeing or news. Watch or read it, answer one quick question, sign off. That's your toolbox sign-on.</p>
+      <div class="row"><a class="btn" href="safety-shorts.html">▶ Toolbox Shorts</a></div>
       <p class="note">Safety forms are in the Staff Library.</p>
       <div class="row"><a class="btn ghost" href="#library" data-go="forms-card">Safety forms</a></div></div>
     <div class="card span2" id="hammertech"><h3 class="i-hat">HammerTech site inductions</h3><p>Some builders use the HammerTech app for inductions and signing in on site. Your supervisor will tell you if your site does.</p>
@@ -587,8 +587,8 @@ function render(){
   const tday=new Date();tday.setHours(0,0,0,0);
   const talks=[{id:'tbx',t:nxt&&pd(nxt[0]).getTime()===tday.getTime()?nxt[1]:'Toolbox talk',d:nxt?'Next: '+fd(nxt[0])+' · '+nxt[1]:'Sign in to a toolbox talk or training',b:'Sign in',h:'signin.html'}];
   const wk=WEEKLY.filter(w=>pd(w[0])<=today&&today<new Date(pd(w[0]).getTime()+7*864e5)).map(w=>{const gd=GUIDES.find(x=>x[0]===w[1]);return gd?{id:'w-'+w[0],t:"This week: "+gd[1],d:'Week of '+fd(w[0])+' · Quick guide, about 2 minutes',b:DONE['w-'+w[0]]?'Open again':'Start',h:'guide.html?g='+gd[0]+'&wk=w-'+w[0],track:1}:null}).filter(Boolean);
-  // Safety Short of the week (from shorts/shorts.js): shows from its Monday 7am drop until a week later, then lives in the Shorts library.
-  const sh=(typeof SHORTS!=='undefined'?SHORTS:[]).filter(x=>{const d=pd(x.drop),n=new Date();return (n-d)>=7*3600e3&&(n-d)<7*864e5}).map(x=>({id:'s-'+x.id,t:'Safety Short: '+x.title,d:'Out '+fd(x.drop)+' · '+x.sec+' sec video · sign off by '+fd(x.due),b:DONE['s-'+x.id]?'Watch again':'Watch',h:'shorts.html#'+x.id,track:1}));
+  // Toolbox Short of the week (from shorts/shorts.js): shows from its Monday 7am drop until a week later, then lives in the Shorts library.
+  const sh=(typeof SHORTS!=='undefined'?SHORTS:[]).filter(x=>{const d=pd(x.drop),n=new Date();return (n-d)>=7*3600e3&&(n-d)<7*864e5}).map(x=>({id:'s-'+x.id,t:'Toolbox Short: '+x.title,d:'Out '+fd(x.drop)+' · '+x.sec+' sec video · sign off by '+fd(x.due),b:DONE['s-'+x.id]?'Watch again':'Watch',h:'shorts.html#'+x.id,track:1}));
   const mods=[...sh,...wk,...PTALKS.map(t=>({id:'m-'+t[0],t:t[1],d:fd(PDATE[t[0]]||'2026-12-12')+' · '+t[2],b:DONE['m-'+t[0]]?'Open again':'Start',h:'module.html?m='+t[0],track:1}))];
   const als=ALERTS.map(a=>({id:'a-'+a[0],t:a[3],d:a[2]+' · '+fd(a[1]),msg:a[4],b:"I've read this",h:'signon.html?ack=read&type='+encodeURIComponent(a[2])+'&item='+encodeURIComponent(a[2]+': '+a[3]),track:1,mark:1}));
   $('msTalks').innerHTML=talks.map(card).join('');
@@ -607,7 +607,7 @@ function render(){
   $('clist').innerHTML=CONTACTS.map(c=>`<div class="contact"><span class="ci ${c[2]==='000'?'r':''}">${c[2]==='mailto'?MAIL:PHONE}</span><div><strong>${esc(c[0])}</strong><small>${esc(c[3])}</small></div><div class="row"><span class="num">${esc(c[1])}</span>${c[2]==='mailto'?`<a class="btn" href="mailto:${esc(c[1])}">Email</a>`:/^Sick/.test(c[0])?`<a class="btn" href="sms:${esc(c[2])}">Text</a>`:`<a class="btn ${c[2]==='000'?'red':''}" href="tel:${esc(c[2])}">Call</a>`}</div></div>`).join('');
 }
 // ===== Search: [label, extra words, page, section id] =====
-const IDX=[['Sick or carer\'s leave','sick crook unwell carer off today medical certificate photo','hr','sick'],['Request leave','annual holiday holidays leave form time off rdo','hr','leave'],['What leave you get','entitlements annual personal compassionate parental long service jury nes','hr','ent'],['Family and domestic violence leave','fdv domestic violence','hr','leave'],['Your pay','pay payslip wages myob thursday','hr','pay'],['Super and bank details','super superannuation bank account fund','hr','super'],['Your Award and contract','award ma000025 clerks contract hours overtime lunch apprentice rate','hr','award'],['Keep us up to date','licence ticket card white card first aid cpr lvr address phone emergency contact name','hr','update'],['Need to talk','mental health support counselling mates lifeline beyond blue tiacs stress','hr','talk'],['Bullying or harassment','bullying harassment grievance complaint','hr','talk'],['Emergency','000 ambulance fire police emergency+ app location','safety','emergency'],['Report an incident or hazard','report hazard incident near miss accident injury unsafe email photo text sms','safety','report'],['Someone hurt at work','injury injured hurt first aid doctor workers compensation certificate of capacity hospital','safety','injured'],['Toolbox talks','toolbox talk module heat eyes isolation fitness heights video','safety','tbx'],['Safety Shorts','safety shorts video videos weekly reel sign off leaderboard','safety','tbx'],['HammerTech','hammertech induction app site sign in','safety','hammertech'],['3CX','3cx phone chat app','contacts','clist'],['Have your say','idea feedback suggestion','contacts','clist']];
+const IDX=[['Sick or carer\'s leave','sick crook unwell carer off today medical certificate photo','hr','sick'],['Request leave','annual holiday holidays leave form time off rdo','hr','leave'],['What leave you get','entitlements annual personal compassionate parental long service jury nes','hr','ent'],['Family and domestic violence leave','fdv domestic violence','hr','leave'],['Your pay','pay payslip wages myob thursday','hr','pay'],['Super and bank details','super superannuation bank account fund','hr','super'],['Your Award and contract','award ma000025 clerks contract hours overtime lunch apprentice rate','hr','award'],['Keep us up to date','licence ticket card white card first aid cpr lvr address phone emergency contact name','hr','update'],['Need to talk','mental health support counselling mates lifeline beyond blue tiacs stress','hr','talk'],['Bullying or harassment','bullying harassment grievance complaint','hr','talk'],['Emergency','000 ambulance fire police emergency+ app location','safety','emergency'],['Report an incident or hazard','report hazard incident near miss accident injury unsafe email photo text sms','safety','report'],['Someone hurt at work','injury injured hurt first aid doctor workers compensation certificate of capacity hospital','safety','injured'],['Toolbox talks','toolbox talk module heat eyes isolation fitness heights video','safety','tbx'],['Toolbox Shorts','toolbox safety shorts video videos weekly reel sign off leaderboard','safety','tbx'],['HammerTech','hammertech induction app site sign in','safety','hammertech'],['3CX','3cx phone chat app','contacts','clist'],['Have your say','idea feedback suggestion','contacts','clist']];
 function searchAll(q){
   const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return[];
   const hit=s=>w.every(x=>s.toLowerCase().includes(x));const out=[];
@@ -656,17 +656,17 @@ if(sl){import('./vendor/dotlottie/index.js').then(({DotLottie})=>{DotLottie.setW
  d.addEventListener('load',()=>sl.classList.add('lot'));}).catch(()=>{})}
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-/* Safety Shorts Home tile: show this week's Short + NEW badge until signed off */
+/* Toolbox Shorts Home tile: show this week's Short + NEW badge until signed off */
 (function(){try{const L=typeof SHORTS!=='undefined'?SHORTS:[];const n=new Date();const pd=d=>new Date(d+'T07:00:00+10:30');
 const cur=L.filter(x=>{const d=pd(x.drop);return n>=d&&(n-d)<7*864e5})[0];if(!cur)return;
 const done=JSON.parse(localStorage.getItem('hubDone')||'{}')['s-'+cur.id];const t=document.getElementById('shortsTile');
-document.getElementById('shortsSub').textContent='This week: '+cur.title+(done?' · signed off ✓':' · '+cur.sec+' sec · sign off by '+new Date(cur.due+'T12:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}));
+document.getElementById('shortsSub').textContent=(done?'This week: ':'This week\'s Toolbox Short is ready: ')+cur.title+(done?' · signed off ✓':' · '+cur.sec+' sec · sign off by '+new Date(cur.due+'T12:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}));
 if(!done){const b=document.createElement('i');b.className='new';b.textContent='NEW';t.appendChild(b)}}catch(e){}})();
 </script>
 <script>
 /* SAFETY ALERT banner (Shan 21/12/2026). In-hub version of a safety alert: a still red banner at the top of Home that
-   temporarily replaces the Safety Shorts tile. To switch ON: set on:true and fill in the alert. To switch OFF: set on:false
-   (Safety Shorts comes back). Preview without staff seeing it: https://mbestaff.github.io/?alert=preview (shows SAMPLE).
+   temporarily replaces the Toolbox Shorts tile. URGENT ONLY (Shan 21/12): extreme weather, serious incident, recall, site hazard. Everything else is a Toolbox Short. To switch ON: set on:true and fill in the alert. To switch OFF: set on:false
+   (Toolbox Shorts comes back). Preview without staff seeing it: https://mbestaff.github.io/?alert=preview (shows SAMPLE).
    No names, medical or pay details. Send the matching phone alert from OneSignal (segment All staff, launch URL the hub). */
 const SAFETY_ALERT={on:false,date:'',title:'',summary:'',points:[],note:''};
 const SAMPLE_ALERT={on:true,date:'4 Jan 2027',title:'Extreme heat today: water, shade, rest',summary:'Example alert for testing. Forecast 44°C in Broken Hill today. Heat illness can hit fast, even on fit, experienced workers.',
@@ -794,16 +794,16 @@ const TOUR_LIVE=false;
  const S=[
   {t:"G'day. Here's your new hub",big:'👋',x:'Three quick parts, about two minutes all up:<br><b>1.</b> Set it up on your phone<br><b>2.</b> What\'s changing from January<br><b>3.</b> How it works<br>Skip any part you like.'},
   {p:1,t:'Put it on your phone',big:'📲',x:'iPhone: open it in Safari, tap Share, then <b>Add to Home Screen</b>.<br>Android: tap the ⋮ menu, then <b>Add to Home screen</b>.<br>Then always open it from the icon.'},
-  {p:1,s:'#alertsCard',t:'Turn on alerts',x:"Tap <b>Turn on alerts</b> on Home. You'll get a pop-up for safety alerts and important news. No personal details, ever."},
+  {p:1,s:'#alertsCard',t:'Turn on alerts',x:"Tap <b>Turn on alerts</b> on Home. You'll get a pop-up for urgent safety alerts and each Monday's new Toolbox Short. No personal details, ever."},
   {p:1,t:'Your name, once',big:'✍️',x:"The first time you send something, type your name. Your phone remembers it, so after that it's one tap."},
   {p:1,t:'Pull down to refresh',big:'⬇️',x:'Pull down on any page to get the latest. Tap the MBE logo to get back Home.'},
   {p:2,s:'a.tile[href="sick.html"]',t:'Crook? No more texting',x:"Sick or carer's leave: tell us here before your start time. The managers get it straight away. Got a medical certificate? Add a photo.",pr:'sick.html?practice=1'},
   {p:2,s:'a.tile[data-go="leave"]',t:'Leave: no more paper forms',x:'Request leave here. Your manager approves it and you get the answer by email.'},
   {p:2,s:'a.tile[data-go="report"]',t:'Report it from your phone',x:'Hazard, near miss or incident? Report it here, same day. Someone hurt or in danger? Call 000 first.',pr:'report.html?practice=1'},
-  {p:2,s:'#shortsTile',t:'Toolbox talks are changing',x:"A monthly face-to-face toolbox with everyone, site talks with your supervisor, and one Safety Short a week. Watch it through (no skipping ahead), then sign off."},
-  {p:2,s:'#safetyAlert',t:'Safety alerts: read it, one tap',x:"Alerts pop up on your phone and show on Home in red. Read it, then tap <b>I've read and understood</b>. When we change how we work, a Have your say card shows up here too."},
+  {p:2,s:'#shortsTile',t:'Toolbox Shorts: one a week',x:"Monthly face-to-face toolbox, site talks with your supervisor, and a Toolbox Short every Monday: safety, HR, wellbeing or news. Your phone pings: \"This week's Toolbox Short is ready\". Watch or read it, then sign off. That's your toolbox sign-on."},
+  {p:2,s:'#safetyAlert',t:'Safety alerts: urgent only',x:"Red means urgent: extreme weather, a serious incident, a recall or a site hazard. It pops up on your phone and shows on Home in red. Read it, then tap <b>I've read and understood</b>. When we change how we work, a Have your say card shows up here too."},
   {p:2,t:'3CX stays',big:'📞',x:"Keep using 3CX for calls and chat. The hub is for everything else: one place, nothing else to learn."},
-  {p:3,s:'nav.tabs a[data-v="mytraining"]',t:'My training',x:"Everything you need to do or sign lives here: your weekly Short, alerts and sign-ins. The number shows what's left."},
+  {p:3,s:'nav.tabs a[data-v="mytraining"]',t:'My training',x:"Everything you need to do or sign lives here: your weekly Toolbox Short, alerts and sign-ins. The number shows what's left."},
   {p:3,s:'a.tile[href="signin.html"]',t:'Sign in, no paper',x:'At a toolbox talk or training? Tap Sign in, pick the talk, one tap. Done.'},
   {p:3,s:'nav.tabs',t:'Everything else is down here',x:"Safety, HR (pay, leave, super), Library (handbook, policies, forms, SWMS) and Contacts. Need to talk? Free, confidential support is on the HR tab."},
   {p:3,t:"That's it. Easy.",big:'👍',x:'Want another look? Tap Show me around at the bottom of Home any time.'}];
