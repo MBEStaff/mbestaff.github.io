@@ -80,14 +80,14 @@ iframe{display:block;width:100%;height:760px;border:0;background:#fff;border-rad
 <script>
 // Sign-off page (Shan 21/12/2026): hub buttons only, never a Microsoft form. Toolbox talks, training, 2-minute modules, Toolbox Shorts
 // and safety alerts all land here. It sends name + item (+ anything to raise) to the one sign-on flow (HUB.SIGNON_FLOW in flow.js).
-const P=new URLSearchParams(location.search),ITEM=P.get('item')||'Toolbox talk',ACK=P.get('ack')||'talk';
+const P=new URLSearchParams(location.search),ITEM=P.get('item')||'Toolbox talk',ACK=P.get('ack')||'talk',CHK=(P.get('check')||'').slice(0,120);
 const FITEM=ACK==='done'&&!/^(2-minute|Weekly|Safety Short|Toolbox Short)/i.test(ITEM)?'2-minute safety: '+ITEM:ITEM;
 const $=i=>document.getElementById(i);
 const IN=ACK==='talk'||ACK==='training';
 if(IN){document.querySelector('.top a').href='signin.html';$('back').href='index.html'}
 const H=IN?'Sign in':ACK==='done'?'Mark complete':"I've read this";
 $('item').textContent=FITEM;$('h').textContent=H;document.title='Staff Hub: '+H;
-$('go').textContent=IN?'Sign me in':ACK==='done'?"Done, I've watched it":"I've read and understood";
+$('go').textContent=IN?'Sign me in':ACK==='done'?(/^Toolbox Short/i.test(ITEM)?"Done ✓":"Done, I've watched it"):"I've read and understood";
 const show=s=>document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));
 const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'}]);
 const ME0=HUB.me().name||'';ME.load({name:ME0});
@@ -96,7 +96,7 @@ $('notme').onclick=e=>{e.preventDefault();$('who').hidden=true;ME.load({name:''}
 $('rOpen').onclick=e=>{e.preventDefault();$('rBox').hidden=false;$('rOpen').parentNode.hidden=true;$('raise').focus()};
 $('go').onclick=async()=>{const ok=ME.validate('x');$('err').style.display=ok?'none':'block';if(!ok)return;
  const n=ME.dump().name.trim();HUB.saveMe({name:n});$('go').disabled=true;
- const sent=await HUB.signOn({name:n,item:FITEM,raise:$('raise').value.trim()});
+ const sent=await HUB.signOn({name:n,item:FITEM+(CHK?' ('+CHK+')':''),raise:$('raise').value.trim()});
  $('dT').textContent='Thanks '+n.split(' ')[0]+(IN?", you're signed in.":", you're signed off.");
  $('dS').textContent=FITEM;
  if(!HUB.SIGNON_FLOW){$('dN').textContent='Test only: sign-ons are not recorded yet.';$('dN').hidden=false}

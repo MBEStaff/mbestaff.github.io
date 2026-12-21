@@ -99,7 +99,7 @@ const st=id=>ST[id]||(ST[id]={});
 
 const list=SHORTS.filter(s=>PREVIEW||live(s)).sort((a,b)=>PREVIEW?a.n-b.n:b.drop.localeCompare(a.drop));
 const feed=$('feed');
-if(!list.length){feed.innerHTML=`<section class="empty"><h2>Toolbox <b>Shorts</b></h2><p>Short, sharp toolbox talks. Under a minute, one a week: safety, HR, wellbeing or news. Made for the crew, not the office.</p><p><b style="color:#fff">The first one drops ${fmt(LAUNCH).replace('Mon','Monday')}, 7am.</b></p><a class="btn" style="max-width:300px;margin-top:10px" href="safety-shorts.html">Back to Safety Shorts</a></section>`}
+if(!list.length){feed.innerHTML=`<section class="empty"><h2>Toolbox <b>Shorts</b></h2><p>Short, sharp toolbox talks. Under a minute, one a week: safety, HR, wellbeing or news. Made for the crew, not the office.</p><p><b style="color:#fff">The first one drops ${fmt(LAUNCH).replace('Mon','Monday').replace('Wed','Wednesday')}, 7am.</b></p><a class="btn" style="max-width:300px;margin-top:10px" href="safety-shorts.html">Back to Safety Shorts</a></section>`}
 else feed.innerHTML=list.map((s,i)=>{const x=st(s.id),isNew=live(s)&&!x.signed&&(NOW.d-pd(s.drop))<7*864e5;
  return `<section class="short" id="${s.id}" data-id="${s.id}">
  <div class="vw">${s.guide?`<div class="gcard"><span class="rtag">${esc(s.tag||'')}</span><span class="rk">Quick guide · ${s.steps} steps</span><img src="${s.poster}" alt=""><h3>${esc(s.title)}</h3><p>Flip through the cards, about 2 minutes. Sign off at the end.</p><a class="go" href="guide.html?g=${s.guide}&short=${s.id}&n=${s.n}">▶ Open the cards</a></div>`:s.read?`<div class="rcard"><span class="rtag">${esc(s.tag||'')}</span><span class="rk">Quick read</span><h3>${esc(s.title)}</h3><ul>${s.read.map(l=>'<li>'+esc(l)+'</li>').join('')}</ul></div>`:`<video playsinline muted preload="${i<2?'auto':'metadata'}" poster="${s.poster}" src="${s.src}"></video>
@@ -111,6 +111,7 @@ else feed.innerHTML=list.map((s,i)=>{const x=st(s.id),isNew=live(s)&&!x.signed&&
 function paintBtn(sec){const s=SHORTS.find(x=>x.id===sec.dataset.id),x=st(s.id),b=sec.querySelector('[data-sign]');
  b.className='btn';b.disabled=false;
  if(x.signed){b.classList.add('done');b.textContent='✓ Signed off. Good stuff.'}
+ else if(s.guide){b.textContent=x.watched?'Finish and sign off on the last card':'▶ Open the cards (sign off at the end)'}
  else if(x.watched){b.textContent='Sign off ✓'}
  else{b.disabled=true;b.textContent=s.guide?'🔒 Go through the cards to sign off':s.read?'🔒 Read it through to sign off':'🔒 Watch it through to sign off'}}
 
@@ -119,7 +120,7 @@ document.querySelectorAll('.short').forEach(sec=>{const v=sec.querySelector('vid
  paintBtn(sec);
  if(s.guide){ // Quick guide: sign off unlocks once the cards reach the end (guide.html marks it), then one tap.
   if(x.watched)sec.querySelector('.bar i').style.width='100%';
-  sec.querySelector('[data-sign]').onclick=()=>{if(x.signed||!x.watched)return;signNow(s)};sec.querySelector('[data-ask]').onclick=()=>ask(s);return}
+  sec.querySelector('[data-sign]').onclick=()=>{if(x.signed)return;location.href='guide.html?g='+s.guide+'&short='+s.id+'&n='+s.n};sec.querySelector('[data-ask]').onclick=()=>ask(s);return}
  if(!v){ // Quick-read card: sign off unlocks after s.sec seconds on screen (time actually spent reading, not scrolled past).
   let t=x.seen||0;const need=s.sec||15;const tick=setInterval(()=>{if(x.watched){clearInterval(tick);return}if(document.hidden||!sec.classList.contains('onscr'))return;t+=1;x.seen=t;
    sec.querySelector('.bar i').style.width=Math.min(100,t/need*100)+'%';if(t>=need){x.watched=1;save();paintBtn(sec)}},1000);
