@@ -67,7 +67,7 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
   <button class="btn or" id="send">Send as SMS</button>
   <p class="hint" id="sendHint" style="margin:10px 0 0;font-size:15px">This opens a text message already filled in for you. Just press <b>Send</b>.</p>
   <p class="err" id="err">Please answer the questions marked in red.</p>
-  <a class="btn ghost" href="#" id="alt" hidden style="margin-top:10px">Send as a text instead</a>
+  <a class="btn ghost" href="#" id="alt" hidden style="margin-top:10px"></a>
  </div>
 </section>
 <section class="scr" id="s2">
@@ -157,14 +157,14 @@ $('send').onclick=()=>{$('err').textContent='Please answer the questions marked 
   const att=wantCert()&&CERT;
   const body={name:d.name.trim(),type:one(d.type),days:one(d.days),note:(d.note||'').trim(),cert:att?'Sent to HR':'Not yet',certName:att?certFile(d.name):'',certData:att?CERT.data:'',sent:new Date().toISOString(),page:'sick'};
   fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;$('mc3').href=mc;$('okCert').hidden=!att;$('okNoCert').hidden=!!att;show('sOk')})
-   .catch(()=>{b.disabled=false;b.textContent='Send';$('err').textContent="It didn't send. Check your signal and try again, or tap 'Send as a text instead'.";$('err').style.display='block';$('alt').hidden=false});return}
+   .catch(()=>{b.disabled=false;b.textContent='Send';$('err').textContent="It didn't send. Check your signal and tap Send again. Still stuck? Call your supervisor.";$('err').style.display='block'});return}
  if(FORM.url){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k]&&v)u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
   add('name',d.name.trim());add('type',one(d.type));add('days',one(d.days));add('note',(d.note||'').trim());
   $('fr').src=u+'&embed=true';$('full').href=u;$('mc2').href=mc;show('sForm');return}
  link=HUB.sms('SICK LEAVE (Staff Hub) '+HUB.stamp()+'\n'+S.lines().trim());
  $('mc').href=mc;show('s2');try{sessionStorage.setItem('sickDone',mc)}catch(e){}setTimeout(()=>{location.href=link},900)};
 try{const m=sessionStorage.getItem('sickDone');if(m){sessionStorage.removeItem('sickDone');$('mc').href=m;show('s2')}}catch(e){}
-$('alt').onclick=e=>{e.preventDefault();const d=S.dump();location.href=HUB.sms('SICK LEAVE (Staff Hub) '+HUB.stamp()+'\n'+S.lines().trim())};
+// No texts from the hub (Shan 21/12/2026): if the flow fails, try again or ring. The old "Send as a text instead" backup is gone.
 $('again').onclick=e=>{e.preventDefault();if(link)location.href=link};
 $('back').onclick=e=>{e.preventDefault();show('s1')};
 $('full').onclick=e=>{e.preventDefault();location.href=$('full').href};
