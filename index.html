@@ -63,6 +63,49 @@ main{padding:20px 0 24px}
 .tile.shorts{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:auto;position:relative}.tile.shorts span{display:block}
 .tile .new{position:absolute;top:10px;right:12px;background:var(--red);color:#fff;font:800 12px/1 Lato,sans-serif;letter-spacing:.06em;padding:6px 9px;border-radius:999px}
 .tile.sos{background:var(--red)}.tile.sos span{color:#FFE1E1}.tile.sos svg{background:#fff;color:var(--red)}
+.salert [hidden],.consult [hidden]{display:none!important}
+.consult{grid-column:1/-1;display:flex;flex-direction:column;gap:22px;scroll-margin-top:10px}
+.consult .chd{background:linear-gradient(150deg,#141A47,#1E2761 60%,#2B3A8C);color:#fff;border-radius:20px;padding:20px 18px;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(20,26,71,.28)}
+.consult .chd::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(247,144,30,.35),rgba(247,144,30,0) 70%)}
+.consult .kick{display:inline-flex;align-items:center;gap:6px;background:var(--or);color:var(--navy2);font:900 12px/1 Lato,sans-serif;letter-spacing:.09em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.consult .chd h3{font:700 27px/1.15 Lora,serif;margin:12px 0 8px;color:#fff}.consult .chd p{margin:0 0 12px;color:#D9E3FF;font-size:16px;line-height:1.45}
+.consult .meta{display:flex;flex-wrap:wrap;gap:8px}.consult .meta span{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font:800 13px Lato,sans-serif}.consult .meta span.due{border-color:var(--or);color:var(--or)}
+.consult .samp{font-size:13px!important;color:#AEBBE6!important;margin:12px 0 0!important}
+.consult .cc{background:#fff;border-radius:18px;padding:0 16px 16px;overflow:hidden;border:2px solid var(--line);box-shadow:0 6px 18px rgba(30,39,97,.09);position:relative;transition:border-color .2s}
+.consult .cc.ok{border-color:#1E8E3E}.consult .cc.bad{box-shadow:0 0 0 3px var(--red),0 6px 18px rgba(30,39,97,.09)}
+.consult .ch{display:flex;gap:12px;align-items:center;margin:0 -16px 6px;padding:12px 16px;background:var(--navy);border-bottom:4px solid var(--or)}.consult .cc.ok .ch{border-bottom-color:#1E8E3E}
+.consult .num{flex:none;width:52px;height:52px;border-radius:14px;background:var(--or);color:var(--navy2);display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 24px/1 Lato,sans-serif}.consult .num small{font:900 9px Lato,sans-serif;letter-spacing:.08em;color:var(--navy2)!important;margin-bottom:2px}
+.consult .ico{flex:none;width:52px;height:52px;border-radius:16px;background:var(--orp);color:var(--navy);display:grid;place-items:center}.consult .ico svg{width:30px;height:30px}
+.consult .ch .ct{flex:1;min-width:0}.consult .ch .ct>small{display:block;font:900 12px Lato,sans-serif;color:var(--or);letter-spacing:.08em;text-transform:uppercase}
+.consult .ch h4{font:700 20px/1.2 Lora,serif;color:#fff;margin:2px 0 0}.consult .ch .ico{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff}.consult .ch .ico svg{width:24px;height:24px}
+.consult .okb{position:absolute;right:14px;top:22px;width:30px;height:30px;border-radius:50%;background:#1E8E3E;color:#fff;display:none;place-items:center;font:900 16px Lato}.consult .cc.ok .okb{display:grid}.consult .cc.ok .ch .ico{display:none}
+.consult .lab{font:900 12px Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:12px 0 6px}
+.consult .act{margin:0;font-size:16px;color:var(--ink)}
+.consult .ctl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.consult .ctl li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15.5px;line-height:1.4;color:var(--ink)}
+.consult .ctl li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:900 12px Lato;margin-top:1px}
+.consult .pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.consult .pill{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:10px;padding:7px 12px;font:900 14px Lato,sans-serif;text-decoration:none}
+.consult a.pill::after{content:"↗";color:var(--or)}.consult .pill.soon{background:#E3E7EF;color:var(--navy)}
+.consult .match{margin:8px 0 0;font-size:14.5px;color:#14532D;background:#E7F6EC;border-radius:10px;padding:8px 12px}
+.consult .soonn{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.consult .ask{margin-top:14px;border-top:2px dashed var(--line);padding-top:14px}
+.consult .ask .q{font:800 16px Lato,sans-serif;color:var(--navy);margin:0 0 10px}
+.consult .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.consult .opts button{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font:800 15px/1.2 Lato,sans-serif;padding:12px 8px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:background .15s,border-color .15s}
+.consult .opts button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--navy2)}.consult .opts button[aria-pressed=true]::before{content:"✓"}
+.consult .opts button.good[aria-pressed=true]{background:#1E8E3E;border-color:#1E8E3E;color:#fff}
+.consult textarea,.consult input{width:100%;box-sizing:border-box;font:16px Lato,sans-serif;padding:12px 14px;min-height:48px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:#fff}
+.consult textarea:focus,.consult input:focus{outline:none;border-color:var(--or)}.consult .ctx{margin-top:10px;min-height:76px}
+.consult .info{background:#EAF0FF;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}.consult .info .ico{background:#fff;width:44px;height:44px}.consult .info b{display:block;font:700 17px Lora,serif;color:var(--navy)}.consult .info p{margin:2px 0 0;font-size:15px;color:var(--ink)}
+.consult .fin{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(30,39,97,.09)}.consult .fin .lab{margin-top:0}.consult .fin .lab+textarea{min-height:76px}
+.consult .priv{display:flex;gap:8px;align-items:center;margin:8px 0 0;font-size:14px;color:var(--mute)}
+.consult .bar{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:4;background:var(--navy2);border-radius:16px;padding:10px 10px 10px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;box-shadow:0 8px 24px rgba(20,26,71,.35)}
+.consult .prog{grid-column:1;height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.consult .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),#FFB35C);transition:width .3s}
+.consult .pt{grid-column:1;grid-row:2;font:800 13px Lato,sans-serif;color:#fff}.consult .pt span+span{display:none}
+.consult .go{grid-column:2;grid-row:1/3;background:var(--or);color:var(--navy2);border:0;border-radius:12px;font:900 16px Lato,sans-serif;padding:10px 16px;min-height:48px;cursor:pointer}.consult .go.off{background:rgba(255,255,255,.16);color:#C9D2EE}
+.consult .cerr{grid-column:1/-1;color:#FFB4AE;font:700 14px Lato,sans-serif;margin:4px 0 0}
+.consult .cdone{background:#fff;border-radius:18px;padding:22px 18px;text-align:center;border-top:6px solid #1E8E3E;box-shadow:0 6px 18px rgba(30,39,97,.09)}.consult .cdone .tk{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:#1E8E3E;color:#fff;display:grid;place-items:center;font:900 32px Lato}.consult .cdone h4{font:700 22px Lora,serif;color:var(--navy);margin:0 0 6px}.consult .cdone p{margin:0;color:var(--ink)}
 .salert{grid-column:1/-1;background:var(--red);color:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(179,38,30,.25)}
 .salert .sk{display:inline-block;background:#fff;color:var(--red);font:800 12px/1 Lato,sans-serif;letter-spacing:.08em;padding:6px 10px;border-radius:999px;text-transform:uppercase}
 .salert h3{font:700 22px/1.2 Lora,serif;color:#fff;margin:10px 0 4px}.salert p{margin:0 0 8px;color:#FFE1E1;font-size:16px}
@@ -72,21 +115,6 @@ main{padding:20px 0 24px}
 .salert .ssign input{width:100%;box-sizing:border-box;font:16px Lato,sans-serif;padding:12px 14px;min-height:48px;border:2px solid #DDE4F3;border-radius:12px;color:#1F2933;background:#fff}.salert .ssign input:focus{outline:none;border-color:var(--or)}
 .salert .sok{display:block;width:100%;margin-top:10px;background:var(--or);color:var(--navy2);border:0;border-radius:999px;font:900 17px Lato,sans-serif;padding:14px 20px;min-height:52px;cursor:pointer}
 .salert .serr{color:var(--red);font:700 14px Lato,sans-serif;margin:6px 0 0}
-.consult [hidden],.salert [hidden]{display:none!important}
-.consult{grid-column:1/-1;background:#fff;border-radius:16px;border-top:6px solid var(--or);padding:16px;box-shadow:0 6px 18px rgba(30,39,97,.10)}
-.consult .ck{display:inline-block;background:var(--navy);color:#fff;font:800 12px/1 Lato,sans-serif;letter-spacing:.08em;padding:6px 10px;border-radius:999px;text-transform:uppercase}
-.consult h3{font:700 22px/1.2 Lora,serif;color:var(--navy);margin:10px 0 6px}.consult p{margin:0 0 10px;color:var(--ink)}.consult .cl{color:var(--mute);font-size:15px}
-.consult .cblk{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column}.consult .cblk .sws{order:1;margin-bottom:6px}.consult .cblk .cans{order:2}.consult .cblk h4{font:700 18px/1.25 Lora,serif;color:var(--navy);margin:0 0 6px}.consult .cblk p{margin:0 0 6px}.consult .cblk ul{margin:0 0 8px;padding-left:20px}.consult .cblk li{margin:0 0 4px}.consult .cblk li::marker{color:var(--or)}
-.consult .sws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.consult .sws .cl{width:100%;font-size:14px}
-.consult .sw{display:inline-flex;align-items:center;gap:6px;font:800 13px Lato,sans-serif;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px;padding:6px 12px;min-height:36px;text-decoration:none}.consult .sw.soon{border-color:var(--line);color:var(--mute)}
-.consult .cq{font:800 16px Lato,sans-serif;color:var(--navy);margin:14px 0 8px}.consult .chs{display:flex;flex-wrap:wrap;gap:8px}
-.consult .chs button{font:700 15px Lato,sans-serif;padding:10px 14px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}.consult .chs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.consult textarea,.consult input{width:100%;box-sizing:border-box;font:16px Lato,sans-serif;padding:12px 14px;min-height:48px;border:2px solid var(--line);border-radius:12px;margin-top:4px}.consult textarea{min-height:110px}.consult textarea:focus,.consult input:focus{outline:none;border-color:var(--or)}
-.consult .go{display:block;width:100%;margin-top:14px;background:var(--or);color:var(--navy2);border:0;border-radius:999px;font:900 17px Lato,sans-serif;padding:14px;min-height:52px;cursor:pointer}
-.consult .cans{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0 4px}.consult .cans .cq{margin:0 0 8px;font-size:15px}.consult .cans .chs button{font-size:14px;padding:8px 12px;min-height:40px}.consult .ctx{min-height:64px!important;margin-top:8px}.consult .cans.bad{outline:2px solid var(--red)}
-.consult .go.off{background:#E3E7EF;color:#4F5968}
-.consult .cerr{color:var(--red);font:700 14px Lato,sans-serif;margin:8px 0 0}
-.consult .cdone{display:flex;gap:12px;align-items:center;background:#E7F6EC;border:1px solid #9AD3AE;border-radius:12px;padding:14px;color:#14532D;font:800 16px/1.35 Lato,sans-serif}.consult .cdone>b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1E8E3E;color:#fff;font-size:20px}
 .salert .sdone{display:flex;gap:12px;align-items:center;background:#E7F6EC;border:1px solid #9AD3AE;border-radius:12px;padding:14px;margin-top:14px;color:#14532D;font:800 16px/1.3 Lato,sans-serif}.salert .sdone b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1E8E3E;color:#fff;font-size:20px}
 /* cards */
 .grid2{display:grid;gap:14px;margin-top:14px}
@@ -667,50 +695,69 @@ const SAMPLE_ALERT={on:true,date:'4 Jan 2027',title:'Extreme heat today: water, 
 // pdf: {'002':'link',...} = SWMS draft with changes highlighted, watermarked "Draft for consultation - not yet in use" (only when Shan says go). No link = "PDF to come".
 const CONSULT={on:false,title:'',intro:'',closes:'',items:[],pdf:{}};
 const SAMPLE_CONSULT={on:true,title:'SWMS review: proposed changes',closes:'Friday 15 January',
- intro:"We've reviewed all our SWMS. Before they're final, tell us if anything won't work on the job. You do the work, so you know what's practical. (Sample wording: the real text comes from the final drafts.)",
+ intro:"We've reviewed all our SWMS. Before they're final, tell us if anything won't work on the job. You do the work, so you know what's practical.",
  items:[
-  {t:'Silica dust',act:'Cutting, drilling, chasing or grinding concrete, brick, block, tile or stone.',ctl:['Wet cutting, or a tool with dust extraction (H-class vac).','P2 mask at minimum, fit checked, clean shaven where it seals.','No dry sweeping. Vacuum or wet clean-up.','Keep others out of the dust area.'],swms:['002','004','007','008'],note:'The same silica controls now appear in all four, so they all match.'},
-  {t:'Cable strike',act:'Digging, trenching, drilling or driving pegs into the ground.',ctl:['Before You Dig Australia request before work starts.','Locate and mark services on site.','Hand dig (pothole) to expose services near the marks.','Stop and call your supervisor if you hit anything unexpected.'],swms:['002','007']},
-  {t:'Trenches 1.5 m and deeper',act:'Any trench or excavation 1.5 m deep or more.',ctl:['Shored, benched or battered before anyone goes in.','Spoil and plant kept back from the edge.','Safe way in and out (ladder or ramp).','Barricaded when left open.'],swms:['007']},
-  {t:'Live work authorisation',act:'Any work on or near exposed live electrical parts.',ctl:['Live work only with a written reason and sign-off before starting.','Testing live is not live work: test, then isolate and lock out.','Safety observer and correct PPE for live work.'],swms:['005']},
-  {t:'Solar DC stays live in daylight',act:'Installing, maintaining or fault-finding solar panels, strings and inverters.',ctl:['Treat panels and DC cabling as live in daylight, even when isolated.','Isolate at the inverter and DC isolators, then test before touching.','Cover panels or work in low light where you can.','Insulated tools and gloves on DC connectors.'],swms:['008']},
-  {t:'Roof cavity access',act:'Getting into and working in roof spaces and ceiling cavities.',ctl:['Isolate power to the area first, then test before you touch.','Walk on joists or crawl boards only, never the ceiling.','Heat plan: early starts, short stints, water, a mate outside.','Good lighting and a clear way out.'],swms:['001']},
-  {t:'2025 WHS Regulation update',act:'All SWMS now refer to the NSW WHS Regulation 2025. No change to how you work.',ctl:[],swms:['001','002','003','004','005','006','007','008']}],
+  {t:'Silica dust',icon:'dust',act:'Cutting, drilling, chasing or grinding concrete, brick, block, tile or stone.',ctl:['Wet cutting, or a tool with dust extraction (H-class vac).','P2 mask at minimum, fit checked, clean shaven where it seals.','No dry sweeping. Vacuum or wet clean-up.','Keep others out of the dust area.'],swms:['002','004','007','008'],note:'The same silica controls now appear in all four, so they all match.'},
+  {t:'Cable strike',icon:'cable',act:'Digging, trenching, drilling or driving pegs into the ground.',ctl:['Before You Dig Australia request before work starts.','Locate and mark services on site.','Hand dig (pothole) to expose services near the marks.','Stop and call your supervisor if you hit anything unexpected.'],swms:['002','007']},
+  {t:'Trenches 1.5 m and deeper',icon:'trench',act:'Any trench or excavation 1.5 m deep or more.',ctl:['Shored, benched or battered before anyone goes in.','Spoil and plant kept back from the edge.','Safe way in and out (ladder or ramp).','Barricaded when left open.'],swms:['007']},
+  {t:'Live work authorisation',icon:'bolt',act:'Any work on or near exposed live electrical parts.',ctl:['Live work only with a written reason and sign-off before starting.','Testing live is not live work: test, then isolate and lock out.','Safety observer and correct PPE for live work.'],swms:['005']},
+  {t:'Solar DC stays live in daylight',icon:'sun',act:'Installing, maintaining or fault-finding solar panels, strings and inverters.',ctl:['Treat panels and DC cabling as live in daylight, even when isolated.','Isolate at the inverter and DC isolators, then test before touching.','Cover panels or work in low light where you can.','Insulated tools and gloves on DC connectors.'],swms:['008']},
+  {t:'Roof cavity access',icon:'roof',act:'Getting into and working in roof spaces and ceiling cavities.',ctl:['Isolate power to the area first, then test before you touch.','Walk on joists or crawl boards only, never the ceiling.','Heat plan: early starts, short stints, water, a mate outside.','Good lighting and a clear way out.'],swms:['001']},
+  {t:'2025 WHS Regulation update',icon:'info',act:'All SWMS now refer to the NSW WHS Regulation 2025. No change to how you work.',ctl:[],swms:['001','002','003','004','005','006','007','008']}],
  pdf:{}};
 (function(){try{
  const prev=/[?&]consult=preview/.test(location.search),C=prev?SAMPLE_CONSULT:CONSULT;if(!C.on)return;
  const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const el=document.getElementById('consult'),key='consult-'+C.title,me=(()=>{try{return JSON.parse(localStorage.getItem('hubMe')||'{}')}catch(x){return{}}})();
+ const sv=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+ const IC={dust:sv('<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/>'),
+  cable:sv('<path d="M3 17c4 0 4-4 8-4s4 4 8 4"/><path d="M12 3v6"/><path d="M9 6l3 3 3-3"/><path d="M3 21h18"/>'),
+  trench:sv('<path d="M2 8h6v12h8V8h6"/><path d="M8 13h8"/><path d="M12 3v5"/>'),
+  bolt:sv('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+  sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  roof:sv('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>'),
+  info:sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>')};
  const pick=['All good, works for me','One thing won\'t work','I\'ve got a better way','I have a question'];
- el.innerHTML='<span class="ck">💬 Have your say'+(prev?' · PREVIEW':'')+'</span><h3>'+e(C.title)+'</h3><p>'+e(C.intro)+'</p><p class="cl">Replies close '+e(C.closes)+'.</p>'+
-  '<p class="cl">Read the full SWMS before you answer. Changes are highlighted.</p>'+C.items.map(i=>'<div class="cblk"><h4>'+e(i.t)+'</h4>'+
-   '<p><b>Activity:</b> '+e(i.act)+'</p>'+(i.ctl.length?'<p><b>Controls:</b></p><ul>'+i.ctl.map(c=>'<li>'+e(c)+'</li>').join('')+'</ul>':'')+
-   '<p><b>Added to:</b> SWMS '+e(i.swms.join(', ').replace(/, ([^,]*)$/,' and $1'))+(i.note?'. '+e(i.note):'')+'</p>'+
-   (i.ctl.length?'<div class="cans" data-k="'+e(i.t)+'"><p class="cq">What do you reckon? <span style="font-weight:400;color:var(--mute)">(answer every one)</span></p><div class="chs">'+pick.map(x=>'<button type="button" aria-pressed="false">'+e(x)+'</button>').join('')+'</div><textarea class="ctx" placeholder="Tell us why (not needed if all good)"></textarea></div>':'')+(i.ctl.length?'<div class="sws"><span class="cl">See the full SWMS'+(i.swms.some(n=>!(C.pdf||{})[n])?' (PDFs to come)':'')+':</span>'+i.swms.map(n=>(C.pdf||{})[n]?'<a class="sw" href="'+e(C.pdf[n])+'" target="_blank" rel="noopener">📄 '+e(n)+'</a>':'<span class="sw soon">📄 '+e(n)+'</span>').join('')+'</div>':'')+'</div>').join('')+
-  '<div class="cform"><p class="cq">Anything else? <span style="font-weight:400;color:var(--mute)">(optional)</span></p><textarea id="cTxt" placeholder="Anything we missed, or a better way to do it"></textarea>'+
-  '<p class="cq">Your name</p><input id="cName" autocomplete="name" placeholder="First and last name"><p class="cl" style="margin:6px 0 0">Only Shan sees your name. Nobody gets in trouble for speaking up.</p>'+
-  '<p class="cerr" hidden></p><button class="go" type="button">Send my say</button></div><div class="cdone" hidden></div>';
+ const asks=C.items.filter(i=>i.ctl.length),nA=asks.length,join=a=>a.join(', ').replace(/, ([^,]*)$/,' and $1');let k=0;
+ const card=i=>{if(!i.ctl.length)return '<div class="info"><span class="ico">'+(IC[i.icon]||IC.info)+'</span><div><b>'+e(i.t)+'</b><p>'+e(i.act)+'</p></div></div>';k++;
+  const pdf=C.pdf||{},soon=i.swms.some(n=>!pdf[n]);
+  return '<section class="cc" data-k="'+e(i.t)+'"><div class="ch"><span class="num"><small>CHANGE</small>'+k+'</span><div class="ct"><small>'+k+' of '+nA+'</small><h4>'+e(i.t)+'</h4></div><span class="ico">'+(IC[i.icon]||IC.info)+'</span></div><span class="okb" aria-label="Answered">✓</span>'+
+   '<p class="lab">The work</p><p class="act">'+e(i.act)+'</p><p class="lab">The controls</p><ul class="ctl">'+i.ctl.map(c=>'<li>'+e(c)+'</li>').join('')+'</ul>'+
+   '<p class="lab">In these SWMS</p><div class="pills">'+i.swms.map(n=>pdf[n]?'<a class="pill" href="'+e(pdf[n])+'" target="_blank" rel="noopener">SWMS '+e(n)+'</a>':'<span class="pill soon">SWMS '+e(n)+'</span>').join('')+'</div>'+
+   (i.note?'<p class="match">✓ '+e(i.note)+'</p>':'')+(soon?'<p class="soonn">Tap a SWMS to read it in full, changes highlighted (PDFs to come).</p>':'<p class="soonn">Tap a SWMS to read it in full, changes highlighted.</p>')+
+   '<div class="ask"><p class="q">What do you reckon?</p><div class="opts">'+pick.map((x,j)=>'<button type="button" class="'+(j?'':'good')+'" aria-pressed="false">'+e(x)+'</button>').join('')+'</div>'+
+   '<textarea class="ctx" hidden placeholder="Tell us why"></textarea></div></section>'};
+ el.innerHTML='<div class="chd"><span class="kick">💬 Have your say'+(prev?' · Preview':'')+'</span><h3>'+e(C.title)+'</h3><p>'+e(C.intro)+'</p>'+
+  '<div class="meta"><span class="due">⏰ Closes '+e(C.closes)+'</span><span>'+nA+' changes</span><span>About 5 minutes</span></div>'+(prev?'<p class="samp">Sample wording: the real text comes from the final drafts.</p>':'')+'</div>'+
+  C.items.map(card).join('')+
+  '<div class="fin"><p class="lab">Anything else? (optional)</p><textarea id="cTxt" placeholder="Anything we missed, or a better way to do it"></textarea>'+
+  '<p class="lab" style="margin-top:14px">Your name</p><input id="cName" autocomplete="name" placeholder="First and last name"><p class="priv">🔒 Only Shan sees your name. Nobody gets in trouble for speaking up.</p></div>'+
+  '<div class="bar"><div class="prog"><i></i></div><div class="pt"><span id="cCount"></span><span>Closes '+e(C.closes)+'</span></div><button class="go" type="button">Send my say</button><p class="cerr" hidden></p></div>'+
+  '<div class="cdone" hidden></div>';
  el.hidden=false;
- const nm=el.querySelector('#cName'),tx=el.querySelector('#cTxt'),er=el.querySelector('.cerr'),fm=el.querySelector('.cform'),dn=el.querySelector('.cdone');
+ const nm=el.querySelector('#cName'),tx=el.querySelector('#cTxt'),er=el.querySelector('.cerr'),dn=el.querySelector('.cdone'),G=[...el.querySelectorAll('.cc')],goB=el.querySelector('.go');
  if(me.name)nm.value=me.name;
- el.querySelectorAll('.cans').forEach(g=>g.querySelectorAll('.chs button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';
-  g.querySelectorAll('.chs button').forEach(z=>z.setAttribute('aria-pressed','false'));if(!on)b.setAttribute('aria-pressed','true');g.classList.remove('bad');cnt()}));
- const G=[...el.querySelectorAll('.cans')],goB=el.querySelector('.go'),cnt=()=>{const n=G.filter(g=>g.querySelector('[aria-pressed=true]')).length,all=n===G.length;
-  goB.textContent=all?'Send my say':'Send my say ('+n+' of '+G.length+' answered)';goB.classList.toggle('off',!all)};cnt();
- const done=n=>{fm.hidden=true;dn.hidden=false;dn.innerHTML='<b>✓</b><span>Thanks '+e(n.split(' ')[0])+', we\'ve got your say. Shan reads every reply, and changes made from feedback go up under "You raised it".'+(prev?'<br><small style="font-weight:400">Preview only: nothing was sent.</small>':'')+'</span>'};
+ const cnt=()=>{const n=G.filter(g=>g.querySelector('[aria-pressed=true]')).length,all=n===G.length;
+  el.querySelector('#cCount').textContent=n+' of '+G.length+' answered';el.querySelector('.prog i').style.width=(n/G.length*100)+'%';goB.classList.toggle('off',!all);goB.textContent=all?'Send my say':'Send'};
+ const okc=g=>{const j=g.dataset.j;g.classList.toggle('ok',j==='0'||(!!j&&!!g.querySelector('.ctx').value.trim()))};
+ G.forEach(g=>{const t=g.querySelector('.ctx');g.querySelectorAll('.opts button').forEach((b,j)=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';
+  g.querySelectorAll('.opts button').forEach(z=>z.setAttribute('aria-pressed','false'));if(!on)b.setAttribute('aria-pressed','true');
+  const sel=!on;g.dataset.j=sel?j:'';g.classList.remove('bad');t.hidden=!sel;t.placeholder=j?'Tell us why (needed)':'Add a comment (optional)';okc(g);cnt()});t.oninput=()=>okc(g)});
+ cnt();
+ const done=n=>{[...el.children].forEach(c=>{if(c!==dn&&!c.classList.contains('chd'))c.hidden=true});dn.hidden=false;
+  dn.innerHTML='<div class="tk">✓</div><h4>Thanks '+e(n.split(' ')[0])+', we\'ve got your say.</h4><p>Shan reads every reply. Changes made from your feedback go up under "You raised it".</p>'+(prev?'<p style="margin-top:10px;font-size:13px;color:var(--mute)">Preview only: nothing was sent.</p>':'')};
  if(!prev){try{const d=localStorage.getItem(key);if(d)done(d)}catch(x){}}
- el.querySelector('.go').onclick=()=>{const n=nm.value.trim(),lines=[];let bad=null,miss=null;
-  el.querySelectorAll('.cans').forEach(g=>{const c=g.querySelector('[aria-pressed=true]'),t=g.querySelector('.ctx').value.trim();g.classList.remove('bad');
-   if(!c){g.classList.add('bad');miss=miss||g;return}const a=c.textContent;if(a!==pick[0]&&!t){g.classList.add('bad');bad=bad||g}lines.push(g.dataset.k+': '+a+(t?' - '+t:''))});
-  if(miss){er.textContent='Please answer every change. The first one still to do is marked in red.';er.hidden=false;miss.scrollIntoView({block:'center'});return}
-  if(tx.value.trim())lines.push('Anything else: '+tx.value.trim());
-  if(bad){er.textContent='Tell us a bit more where you said it won\'t work, so we can fix it.';er.hidden=false;bad.scrollIntoView({block:'center'});return}
+ goB.onclick=()=>{const n=nm.value.trim(),lines=[];let bad=null;
+  G.forEach(g=>{const c=g.querySelector('[aria-pressed=true]'),t=g.querySelector('.ctx').value.trim();g.classList.remove('bad');
+   if(!c||(c.textContent!==pick[0]&&!t)){g.classList.add('bad');bad=bad||g;return}lines.push(g.dataset.k+': '+c.textContent+(t?' - '+t:''))});
+  if(bad){er.textContent=bad.querySelector('[aria-pressed=true]')?'Tell us why on the change marked in red, so we can fix it.':'Answer every change. The next one to do is marked in red.';er.hidden=false;bad.scrollIntoView({behavior:'smooth',block:'center'});return}
   if(!n){er.textContent='Type your name first.';er.hidden=false;nm.focus();return}er.hidden=true;
+  if(tx.value.trim())lines.push('Anything else: '+tx.value.trim());
   try{localStorage.setItem('hubMe',JSON.stringify(Object.assign(me,{name:n})))}catch(x){}
   if(!prev){HUB.signOn({name:n,item:'Consultation: '+C.title,raise:lines.join('\n')});try{localStorage.setItem(key,n)}catch(x){}}
-  done(n)};
+  done(n);el.scrollIntoView({block:'start'})};
  if(prev)setTimeout(()=>el.scrollIntoView({block:'start'}),300);
-}catch(err){}})();
+}catch(err){console.log(err)}})();
 </script>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
