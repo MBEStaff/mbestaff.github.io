@@ -8,6 +8,8 @@ const HUB={
  // sign-on flow here once built (writes to the sign-on spreadsheet). Empty = nothing is recorded yet (fine before launch).
  // Sends JSON {name,item,raise,sent,page}. Used by signon.html (toolbox, training, modules, Shorts, alerts) and the Home safety alert banner.
  SIGNON_FLOW:'',
+ // Practice mode (hub tour, Shan 21/12): ?practice=1 on sick.html / report.html shows an orange banner and sends nothing.
+ PRACTICE:/[?&]practice=1/.test(location.search),
  SMS:'+61480322801', // TEST 13/12: Shan's mobile for her test runs. Switch to '+61458551116' (3CX line) once she confirms.
  IOS:/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
  esc:s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
@@ -101,3 +103,8 @@ function Flow(root,qs){
   onChange(f){cb=f},refresh
  };
 }
+
+// Practice banner (hub tour): orange strip at the top, nothing is sent.
+if(HUB.PRACTICE)document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.setAttribute('role','status');
+ b.style.cssText='position:sticky;top:0;z-index:50;background:#F7901E;color:#141A47;font:900 15px/1.3 Lato,sans-serif;text-align:center;padding:10px 14px calc(10px);padding-top:calc(env(safe-area-inset-top) + 10px)';
+ b.innerHTML='PRACTICE: nothing is sent. Have a go. <a href="index.html?tour=preview" style="color:#141A47;text-decoration:underline">Back to the tour</a>';document.body.prepend(b)});

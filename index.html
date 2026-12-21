@@ -304,6 +304,20 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes snow{to{transform:translate(var(--dx,8px),110px);opacity:.2}}
 @media (prefers-reduced-motion:reduce){.alert.xmas .sleigh{animation:none;transform:translate(30px,20px)}.alert.xmas .sleigh svg,.alert.xmas .leg,.alert.xmas .snow,.alert.xmas .st,.alert.xmas .nose{animation:none}}
+
+/* Hub tour (Shan 21/12/2026) */
+#tour{position:fixed;inset:0;z-index:9000}#tour .tsh{position:fixed;inset:0}
+#tour .spot{position:fixed;border-radius:16px;box-shadow:0 0 0 3px var(--or),0 0 0 9999px rgba(10,14,40,.74);transition:all .25s ease;pointer-events:none}
+#tour .tc{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:top .25s ease}
+#tour .tc .tn{display:flex;justify-content:space-between;align-items:center;font:900 12px Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+#tour .tc .tn button{all:unset;white-space:nowrap;margin-left:8px;cursor:pointer;color:var(--mute);font:800 14px Lato,sans-serif;letter-spacing:0;text-transform:none;padding:4px 2px}
+#tour .tc h4{font:700 21px/1.2 Lora,serif;color:var(--navy);margin:6px 0 4px}#tour .tc p{margin:0;font-size:16px;line-height:1.45;color:var(--ink)}
+#tour .tdots{display:flex;gap:4px;margin:12px 0 0}#tour .tdots i{flex:1;height:4px;border-radius:2px;background:var(--line)}#tour .tdots i.on{background:var(--or)}
+#tour .tb{display:flex;gap:8px;margin-top:12px}#tour .tb button,#tour .tb a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font:900 16px Lato,sans-serif;cursor:pointer;text-decoration:none;border:0}
+#tour .tb .nx{background:var(--navy);color:#fff}#tour .tb .bk{background:var(--bg);color:var(--navy);flex:0 0 76px}#tour .tb .pr{background:var(--or);color:var(--navy2)}
+#tour .tm{all:unset;cursor:pointer;display:inline-block;margin-top:8px;color:var(--navy);font:900 15px Lato,sans-serif;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:3px;padding:4px 0}#tour .tmore{background:var(--orp);border-radius:12px;padding:10px 12px!important;margin-top:6px!important;font-size:15px!important}
+#tour .tc.mid{top:50%!important;transform:translateY(-50%)}#tour .tc .big{font-size:44px;line-height:1;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){#tour .spot,#tour .tc{transition:none}}
 </style>
 </head>
 <body>
@@ -342,6 +356,7 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <div class="card span2"><h3 class="i-book">Staff Library</h3><p class="note">Our WHS management system, in the same folders as the master.</p>
       <div class="links"><a href="#safety" data-go="guides">Quick guides</a><a href="#library" data-go="w1">Handbook</a><a href="#library" data-go="pols-card">Policies</a><a href="#library" data-go="forms-card">Forms</a><a href="#mytraining">My training</a></div></div>
   </div>
+  <button class="btn ghost" id="tourBtn" type="button" hidden style="margin-top:14px;width:100%">🧭 Show me around</button>
 </section>
 
 <section class="view" id="v-safety">
@@ -649,7 +664,7 @@ const SAMPLE_ALERT={on:true,date:'4 Jan 2027',title:'Extreme heat today: water, 
  points:['Water: drink a cup every 15 to 20 minutes, even if you\'re not thirsty.','Shade and rest: take cool-down breaks in the shade or the ute with the air on.','Heavy work early: do the hardest jobs first thing, while it\'s cooler.','Watch your mates: dizzy, headache, cramps, confused or stopped sweating? Stop work, cool them down and tell your supervisor.','Confused or collapsed: call 000 straight away.'],
  note:'Feeling crook in the heat? Stop and tell your supervisor. Questions? Call Shan.'};
 (function(){try{
- const prev=/[?&]alert=preview/.test(location.search), A=prev?SAMPLE_ALERT:SAFETY_ALERT; if(!A.on)return;
+ const TOURP=/[?&]tour=preview/.test(location.search), prev=TOURP||/[?&]alert=preview/.test(location.search), A=prev?SAMPLE_ALERT:SAFETY_ALERT; if(!A.on)return;
  const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const el=document.getElementById('safetyAlert'), sh=document.getElementById('shortsTile');
  el.innerHTML='<span class="sk">⚠ Safety alert'+(prev?' · PREVIEW':'')+'</span><h3>'+e(A.title)+'</h3><p>'+e(A.summary)+'</p>'+
@@ -657,8 +672,8 @@ const SAMPLE_ALERT={on:true,date:'4 Jan 2027',title:'Extreme heat today: water, 
   (A.points.length?'<ul>'+A.points.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>':'')+(A.note?'<p>'+e(A.note)+'</p>':'')+(A.date?'<small>Issued '+e(A.date)+'</small>':'')+
   '<div class="ssign"><label for="saName">Your name</label><input id="saName" autocomplete="name" placeholder="First and last name">'+
   '<p class="serr" hidden>Type your name first.</p><button class="sok" type="button">I\'ve read and understood</button></div><div class="sdone" hidden></div></div>';
- el.hidden=false; if(sh)sh.style.display='none';
- if(prev){ /* Preview step 1: what staff see on the lock screen when the OneSignal alert arrives. Tap it = open the hub. */
+ el.hidden=false; if(sh&&!TOURP)sh.style.display='none';
+ if(prev&&!TOURP){ /* Preview step 1: what staff see on the lock screen when the OneSignal alert arrives. Tap it = open the hub. */
   const lk=document.createElement('div');lk.id='lockMock';lk.setAttribute('role','dialog');lk.setAttribute('aria-label','Preview: phone alert on the lock screen');
   lk.style.cssText='position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#141A47,#1E2761 55%,#2c3a8a);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 18px) 16px 24px;font-family:Lato,sans-serif;overflow:auto';
   lk.innerHTML='<div style="background:#F7901E;color:#141A47;font:900 12px/1 Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px">Preview · step 1 of 4</div>'+
@@ -758,6 +773,56 @@ const SAMPLE_CONSULT={on:true,title:'SWMS review: proposed changes',closes:'Frid
   done(n);el.scrollIntoView({block:'start'})};
  if(prev)setTimeout(()=>el.scrollIntoView({block:'start'}),300);
 }catch(err){console.log(err)}})();
+
+/* HUB TOUR (Shan 21/12/2026): guided look around, pointing at the real buttons. PREVIEW ONLY for now: https://mbestaff.github.io/?tour=preview
+   Practice buttons open sick/report with ?practice=1 (nothing sent) and come back here. TOUR_LIVE=true later = runs once on first open + "Show me around" button on Home. */
+const TOUR_LIVE=false;
+(function(){
+ const Q=location.search,prev=/[?&]tour=preview/.test(Q);if(!prev&&!TOUR_LIVE)return;
+ const btn=document.getElementById('tourBtn');btn.hidden=false;
+ // Three parts, from a worker's point of view (Shan 21/12): 1 set it up, 2 what's changing from January, 3 how it works. Any part can be skipped.
+ const P=['','Set it up','What\'s changing','How it works'];
+ const S=[
+  {t:"G'day. Here's your new hub",big:'👋',x:'Three quick parts, about two minutes all up:<br><b>1.</b> Set it up on your phone<br><b>2.</b> What\'s changing from January<br><b>3.</b> How it works<br>Skip any part you like.'},
+  {p:1,t:'Put it on your phone',big:'📲',x:'Keep the hub on your Home Screen and it opens like an app.',m:'iPhone: open it in Safari, tap Share, then Add to Home Screen.<br>Android: tap the ⋮ menu, then Add to Home screen.<br>Then always open it from the icon.'},
+  {p:1,s:'#alertsCard',t:'Turn on alerts',x:"Tap Turn on alerts. You'll get a pop-up for safety alerts and important news. No personal details, ever.",m:'iPhone: add it to your Home Screen first. To keep alerts on screen until you clear them: Settings, Notifications, MBE Hub, Banner Style Persistent.'},
+  {p:1,t:'Your name, once',big:'✍️',x:"The first time you send something, type your name. Your phone remembers it, so after that it's one tap.",m:"Borrowed phone? Tap Not you? and put your own name in."},
+  {p:1,t:'Pull down to refresh',big:'⬇️',x:'Pull down on any page to get the latest. Tap the MBE logo to get back Home.'},
+  {p:2,s:'a.tile[href="sick.html"]',t:'Crook? No more texting',x:"Tell us here, before your start time. The managers get it straight away. No ringing round.",pr:'sick.html?practice=1',m:"Carer's leave works the same way. Got a medical certificate? Add a photo and it goes straight to HR."},
+  {p:2,s:'a.tile[data-go="leave"]',t:'Leave: no more paper forms',x:'Request leave here. Your manager approves it and you get the answer by email.',m:'The HR tab has what leave you get, your pay (weekly, payslip from MYOB), super and bank details, and your Award.'},
+  {p:2,s:'a.tile[data-go="report"]',t:'Report it from your phone',x:'Hazard, near miss or incident? Report it here, same day. A couple of minutes.',pr:'report.html?practice=1',m:'Someone hurt or in danger? Call 000 first. The Safety tab has the Emergency and Someone hurt steps.'},
+  {p:2,s:'#shortsTile',t:'Toolbox talks are changing',x:'A monthly face-to-face toolbox with everyone, site talks with your supervisor, and one Safety Short a week: under a minute, on your phone.',m:"Pause, sound, back 10 seconds or start again any time. No skipping ahead: sign off unlocks once you've watched it. Leaderboard and a monthly catch-up."},
+  {p:2,s:'#safetyAlert',t:'Safety alerts: read it, one tap',x:"Alerts pop up on your phone and show here in red. Read it, then tap I've read and understood. Done.",m:"When we're changing how we work, like a SWMS, a Have your say card shows up here. Tell us what works and what won't. Only Shan sees your name."},
+  {p:2,t:'3CX stays',big:'📞',x:"Keep using 3CX for calls and chat. The hub is for everything else: one place, nothing else to learn."},
+  {p:3,s:'nav.tabs a[data-v="mytraining"]',t:'My training',x:"Everything you need to do or sign lives here. The number shows what's left.",m:'Your weekly Safety Short and 2-minute module, alerts to sign, and toolbox or training sign-ins.'},
+  {p:3,s:'a.tile[href="signin.html"]',t:'Sign in, no paper',x:'At a toolbox talk or training? Tap Sign in, pick the talk, one tap. Done.'},
+  {p:3,s:'nav.tabs',t:'Everything else is down here',x:'Safety, HR, Library and Contacts. Tap any time.',m:"Library: handbook, policies, forms and SWMS on your phone. Contacts: everyone's number, tap to call. Need to talk? Free, confidential support is on the HR tab, or call Shan."},
+  {p:3,t:"That's it. Easy.",big:'👍',x:'Want another look? Tap Show me around at the bottom of Home any time.'}];
+ let i=0,box,spot,card;
+ const end=()=>{if(box)box.remove();box=null;document.documentElement.style.overflow='';try{sessionStorage.removeItem('tourStep');localStorage.setItem('tourDone','1')}catch(e){}};
+ const place=()=>{const st=S[i],el=st.s&&document.querySelector(st.s);
+  if(!el||el.offsetParent===null&&getComputedStyle(el).position!=='fixed'){spot.style.cssText='left:50%;top:50%;width:0;height:0';card.classList.add('mid');card.style.top='';return}
+  card.classList.remove('mid');const r=el.getBoundingClientRect(),pad=6;
+  spot.style.cssText='left:'+(r.left-pad)+'px;top:'+(r.top-pad)+'px;width:'+(r.width+pad*2)+'px;height:'+(r.height+pad*2)+'px';
+  const ch=card.offsetHeight,vh=innerHeight;let top=r.bottom+16;if(top+ch>vh-8)top=r.top-ch-16;if(top<8)top=8;card.style.top=top+'px'};
+ const go=n=>{i=n;const st=S[i];
+  if(st.s&&st.s.indexOf('nav.tabs')<0){if(location.hash&&location.hash!=='#home')location.hash='home';const el=document.querySelector(st.s);if(el)el.scrollIntoView({block:st.s==='#safetyAlert'?'start':'center'})}
+  card.innerHTML='<div class="tn"><span>'+(st.p?'Part '+st.p+' of 3 · '+P[st.p]:'Welcome')+(prev?' · Preview':'')+'</span>'+(i<S.length-1?'<button type="button" data-k="skip">Skip tour</button>':'')+'</div>'+
+   (st.big?'<div class="big">'+st.big+'</div>':'')+'<h4>'+st.t+'</h4><p>'+st.x+'</p>'+(st.m?'<button type="button" class="tm" data-k="more">Show me more ▾</button><p class="tmore" hidden>'+st.m+'</p>':'')+
+   '<div class="tdots">'+S.map((_,j)=>'<i class="'+(j<=i?'on':'')+'"></i>').join('')+'</div>'+
+   (st.p&&S[i+1]&&S[i+1].p===st.p?'<button type="button" class="tm" data-k="part" style="color:var(--mute)">Skip this part ›</button>':'')+'<div class="tb">'+(i?'<button type="button" class="bk" data-k="back">Back</button>':'')+(st.pr?'<a class="pr" href="'+st.pr+'" data-k="prac">Have a practice</a>':'')+
+   '<button type="button" class="nx" data-k="next">'+(i===S.length-1?'Done':'Next')+'</button></div>';
+  requestAnimationFrame(()=>{place();setTimeout(place,350)})};
+ const start=n=>{if(box)return;document.documentElement.style.overflow='hidden';box=document.createElement('div');box.id='tour';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Hub tour');
+  box.innerHTML='<div class="tsh"></div><div class="spot"></div><div class="tc"></div>';document.body.appendChild(box);spot=box.querySelector('.spot');card=box.querySelector('.tc');
+  card.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const a=k.dataset.k;
+   if(a==='more'){const m=card.querySelector('.tmore');m.hidden=!m.hidden;k.textContent=m.hidden?'Show me more ▾':'Show less ▴';place()}else if(a==='skip')end();else if(a==='part'){let j=i;while(S[j+1]&&S[j+1].p===S[i].p)j++;go(Math.min(j+1,S.length-1))}else if(a==='back')go(i-1);else if(a==='next'){if(i===S.length-1)end();else go(i+1)}else if(a==='prac'){try{sessionStorage.setItem('tourStep',i+1)}catch(x){}}});
+  go(n||0)};
+ addEventListener('resize',()=>{if(box)place()});
+ btn.onclick=()=>{location.hash='home';window.scrollTo(0,0);start(0)};
+ let n=0;try{n=+sessionStorage.getItem('tourStep')||0}catch(e){}
+ if(prev||!localStorage.getItem('tourDone'))setTimeout(()=>start(n),500);
+})();
 </script>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>

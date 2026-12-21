@@ -64,6 +64,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--navy)}
   <a class="btn ghost" href="index.html#safety">Back to the Staff Hub</a>
 </div>
 </main>
+<script src="flow.js"></script>
 <script>
 const TO='hr@mbelectrical.net.au';
 const SMS='+61480322801'; // TEST 13/12: Shan's mobile for her test runs. Switch back to '+61458551116' (Sick and safety line, 3CX) once she confirms.
@@ -162,7 +163,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const via=(e.submitter&&e.sub
  document.getElementById('dPhoto').innerHTML=sms?'<b>Add photos</b> if you have them (tap the + or camera).':'<b>Add photos</b> if you have them (tap the paperclip).';
  document.getElementById('dReply').hidden=!sms;document.getElementById('photos').hidden=!sms;
  document.getElementById('again').textContent=sms?'Text didn\'t open? Try again':'Email didn\'t open? Try again';
- setTimeout(()=>{location.href=link},900);f.hidden=true;document.querySelectorAll('main>.tip,main>.hot').forEach(x=>x.hidden=true);
+ if(HUB.PRACTICE){document.getElementById('dLead').textContent='Practice done. For real, your report opens in a text to Shan and the managers, ready to send.';document.getElementById('again').hidden=true;document.getElementById('photos').hidden=true}else setTimeout(()=>{location.href=link},900);f.hidden=true;document.querySelectorAll('main>.tip,main>.hot').forEach(x=>x.hidden=true);
  document.getElementById('doneNote').textContent=F.after||'Shan will follow it up. Thanks for speaking up: it keeps everyone safe.';
  const d=document.getElementById('done');d.style.display='block';window.scrollTo(0,0)});
 document.getElementById('again').addEventListener('click',e=>{e.preventDefault();if(link)location.href=link});

@@ -150,8 +150,9 @@ const show=x=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('
 if(FLOW||FORM.url){document.querySelector('.top p').textContent='Tell us before your start time, or as soon as you can.';$('send').textContent='Send';if(FLOW)$('certTip').hidden=true;$('sendHint').textContent=FLOW?'Goes straight to the managers.':'Next you\'ll see your answers filled in. Just press Submit.'}
 $('send').onclick=()=>{$('err').textContent='Please answer the questions marked in red.';$('alt').hidden=true;let ok=S.validate('sms');if(ok&&FLOW&&wantCert()&&!CERT){ok=false;$('certBox').classList.add('bad');$('err').textContent='Add a photo of your certificate, or choose Not yet.';$('certBox').scrollIntoView({behavior:'smooth',block:'center'})}
  $('err').style.display=ok?'none':'block';if(!ok)return;
- const d=S.dump();HUB.saveMe({name:d.name.trim()});
+ const d=S.dump();if(!HUB.PRACTICE)HUB.saveMe({name:d.name.trim()});
  const mc=HUB.mail('Medical certificate - '+d.name,'Medical certificate attached.\n\nName: '+d.name+'\n\n[Attach your certificate here]');
+ if(HUB.PRACTICE){const att=wantCert()&&CERT;$('mc3').href='#';$('okCert').hidden=!att;$('okNoCert').hidden=!!att;show('sOk');window.scrollTo(0,0);return}
  if(FLOW){const b=$('send');b.disabled=true;b.textContent='Sending…';
   const att=wantCert()&&CERT;
   const body={name:d.name.trim(),type:one(d.type),days:one(d.days),note:(d.note||'').trim(),cert:att?'Sent to HR':'Not yet',certName:att?certFile(d.name):'',certData:att?CERT.data:'',sent:new Date().toISOString(),page:'sick'};
