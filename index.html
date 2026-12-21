@@ -276,6 +276,12 @@ body:not([data-v=home]) .hero .wrap{padding-top:18px;padding-bottom:20px}
     <a class="tile wide" href="signin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><div><b>Sign in</b><span>Toolbox talk or training</span></div></a>
   </div>
   <div class="a2hs" id="a2hs" hidden><button class="x" aria-label="Hide this tip" data-a2hs>&times;</button><strong>Keep this on your phone</strong><p id="a2hsHow"></p></div>
+  <div class="card" id="alertsCard" style="margin-top:14px"><h3 class="i-news">Safety alerts on your phone</h3>
+    <p class="note" id="alertsNote">Get a pop-up when there's a safety alert or important news. No personal details are ever sent.</p>
+    <button class="btn" id="alertsBtn" disabled>Turn on alerts</button>
+    <p id="alertsSt" style="margin:10px 0 0;font-weight:700"></p>
+    <p class="note" id="alertsIos" hidden>iPhone: add the hub to your Home Screen first (see the tip above), then open it from there to turn on alerts.</p>
+    <p class="note" id="alertsTip" hidden>iPhone tip: to keep alerts on screen until you clear them, go to Settings &gt; Notifications &gt; MBE Hub, turn on Lock Screen and Notification Centre, and set Banner Style to Persistent.</p></div>
   <div class="grid2">
     <div class="card news span2"><h3 class="i-news">What's new</h3><div id="news"></div></div>
     <div class="card span2"><h3 class="i-book">Staff Library</h3><p class="note">Our WHS management system, in the same folders as the master.</p>
@@ -577,6 +583,32 @@ const cur=L.filter(x=>{const d=pd(x.drop);return n>=d&&(n-d)<7*864e5})[0];if(!cu
 const done=JSON.parse(localStorage.getItem('hubDone')||'{}')['s-'+cur.id];const t=document.getElementById('shortsTile');
 document.getElementById('shortsSub').textContent='This week: '+cur.title+(done?' · signed off ✓':' · '+cur.sec+' sec · sign off by '+new Date(cur.due+'T12:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}));
 if(!done){const b=document.createElement('i');b.className='new';b.textContent='NEW';t.appendChild(b)}}catch(e){}})();
+</script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+// Staff alerts (Shan 21/12/2026): OneSignal web push, same app as the managers' alerts on the supervisors' page.
+// Tag staff=yes (separate key from role=manager, so a manager's tag is never overwritten). Shan sends staff alerts from the OneSignal dashboard (filter: tag staff = yes).
+// Worker lives in push/onesignal/ with its own scope; the hub's root sw.js is untouched. No names, medical or pay details in any alert.
+(function(){
+ const $=id=>document.getElementById(id), st=t=>{$('alertsSt').textContent=t};
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent), home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ if(ios&&!home){$('alertsIos').hidden=false}
+ window.OneSignalDeferred=window.OneSignalDeferred||[];
+ OneSignalDeferred.push(async OneSignal=>{
+  try{
+   await OneSignal.init({appId:'5e20e642-92f8-4701-99ba-7e3b6213fbbc',serviceWorkerPath:'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/push/onesignal/'}});
+   const show=()=>{const on=OneSignal.User.PushSubscription.optedIn;
+    if(on){OneSignal.User.addTag('staff','yes');st('Alerts are on for this phone ✓');$('alertsBtn').hidden=true;$('alertsTip').hidden=!ios}
+    else if(ios&&!home){$('alertsBtn').disabled=true}
+    else{st('');$('alertsBtn').hidden=false;$('alertsBtn').disabled=false}};
+   OneSignal.User.PushSubscription.addEventListener('change',show);
+   $('alertsBtn').onclick=async()=>{$('alertsBtn').disabled=true;st('Asking your phone…');
+    try{await OneSignal.Notifications.requestPermission();await OneSignal.User.PushSubscription.optIn();OneSignal.User.addTag('staff','yes')}catch(e){}
+    setTimeout(show,1500)};
+   show();
+  }catch(e){st('Alerts could not start on this phone.')}
+ });
+})();
 </script>
 </body>
 </html>
