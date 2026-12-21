@@ -65,10 +65,12 @@ iframe{display:block;width:100%;height:760px;border:0;background:#fff;border-rad
 <main class="slim">
 <div class="head"><p class="item" id="item"></p></div>
 <section class="scr on" id="sMe"><div class="card">
+ <p class="who" id="who" hidden style="font-size:17px;margin:0 0 14px">Signing off as <b id="whoN"></b> · <a href="#" id="notme">Not you?</a></p>
  <div id="fMe"></div>
- <div class="q"><label for="raise">Anything to raise? <span class="hint">Optional. A safety worry, a question or an idea. Goes to Shan.</span></label><textarea id="raise"></textarea></div>
- <button class="btn or" id="go"></button><p class="err" id="err">Type your name first.</p>
- <p class="saved">Your name is remembered on this phone, so next time it's already filled in.</p></div></section>
+ <button class="btn or" id="go" style="margin-top:14px"></button>
+ <p class="saved" style="margin-top:12px"><a href="#" id="rOpen" style="color:var(--navy);font-weight:700">Something to raise? Tap here</a></p>
+ <div class="q" id="rBox" hidden><label for="raise">Anything to raise? <span class="hint">A safety worry, a question or an idea. Goes to Shan.</span></label><textarea id="raise"></textarea></div><p class="err" id="err">Type your name first.</p>
+ <p class="saved">Your name is remembered on this phone, so next time it's one tap.</p></div></section>
 <section class="scr" id="sDone"><div class="card done" style="display:block">
  <div class="big" style="display:grid;place-items:center;width:72px;height:72px;margin:0 auto;border-radius:50%;background:#1E8E3E;color:#fff;font-size:40px">✓</div>
  <h2 id="dT"></h2><p id="dS"></p><p class="saved" id="dN" hidden></p>
@@ -88,7 +90,10 @@ $('item').textContent=FITEM;$('h').textContent=H;document.title='Staff Hub: '+H;
 $('go').textContent=IN?'Sign me in':ACK==='done'?"Done, I've watched it":"I've read and understood";
 const show=s=>document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));
 const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'}]);
-ME.load({name:HUB.me().name||''});
+const ME0=HUB.me().name||'';ME.load({name:ME0});
+if(ME0){$('fMe').hidden=true;$('whoN').textContent=ME0;$('who').hidden=false}
+$('notme').onclick=e=>{e.preventDefault();$('who').hidden=true;ME.load({name:''});$('fMe').hidden=false};
+$('rOpen').onclick=e=>{e.preventDefault();$('rBox').hidden=false;$('rOpen').parentNode.hidden=true;$('raise').focus()};
 $('go').onclick=async()=>{const ok=ME.validate('x');$('err').style.display=ok?'none':'block';if(!ok)return;
  const n=ME.dump().name.trim();HUB.saveMe({name:n});$('go').disabled=true;
  const sent=await HUB.signOn({name:n,item:FITEM,raise:$('raise').value.trim()});
