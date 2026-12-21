@@ -435,8 +435,8 @@ const NEWS=[
 const BANNER={countdown:'2026-12-18',text:'until the Christmas shutdown. Last day Fri 18 December, back Mon 4 January.',today:'Last day before the Christmas shutdown. Back Mon 4 January.'};
 // Next all-staff toolbox talk: [date, topic]. Leave empty to show "dates to come".
 const TALKS=HUB.TALKS; // set in flow.js (shared with signin.html)
-// Old Microsoft Forms leave link (not used since 18/12/2026: leave.html is the hub form that sends to the approval flow).
-const LEAVE={mbe:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQzhERlQ5Mlo1VVY3RkNLWUQzQVhRTkkwMy4u'};
+// Not used since 18/12/2026: leave.html is the hub form that sends to the approval flow. Staff never see a Microsoft form.
+const LEAVE={mbe:''};
 // Need to talk
 const WELL=[['Shan, HR Manager','0480 322 801','+61480322801','Call or text, in confidence. Work or personal, nothing goes further without your OK'],['TIACS','0488 846 988','0488846988','Free counselling for tradies. Call or text, Mon to Fri 8am to 10pm (Sydney time)'],['MATES in Construction','1300 642 111','1300642111','24/7 support for construction workers'],['Lifeline','13 11 14','131114','24/7 crisis support'],['Beyond Blue','1300 22 4636','1300224636','24/7 support and advice']];
 // Library: [name, note, [[button label, file in docs/]]]
@@ -630,16 +630,16 @@ const SAMPLE_ALERT={on:true,date:'4 Jan 2027',title:'Extreme heat today: water, 
  }
  const b=el.querySelector('.sab'), f=el.querySelector('.sfull');
  b.onclick=()=>{const o=f.hidden;f.hidden=!o;b.textContent=o?'Show less':'Read more';b.setAttribute('aria-expanded',o)};
- /* Sign-off (Shan 21/12): staff only ever see these hub buttons. SIGNOFF_FLOW = Power Automate HTTP URL (sign-on spreadsheet), '' = not built yet.
+ /* Sign-off (Shan 21/12): staff only ever see these hub buttons. Sends via HUB.signOn (flow.js SIGNON_FLOW, the one sign-on flow).
     Preview never sends. Name is remembered on the phone (same hubMe store as sick/leave). */
- const SIGNOFF_FLOW='', key='saSigned-'+(A.date+A.title), me=(()=>{try{return JSON.parse(localStorage.getItem('hubMe')||'{}')}catch(x){return{}}})();
+ const key='saSigned-'+(A.date+A.title), me=(()=>{try{return JSON.parse(localStorage.getItem('hubMe')||'{}')}catch(x){return{}}})();
  const nm=el.querySelector('#saName'), sg=el.querySelector('.ssign'), dn=el.querySelector('.sdone'), er=el.querySelector('.serr');
  if(me.name)nm.value=me.name;
  const tick=n=>{sg.hidden=true;dn.hidden=false;dn.innerHTML='<b>✓</b><span>Thanks '+e(n.split(' ')[0])+', you\'re signed off.'+(prev?'<br><small style="font-weight:400">Preview only: nothing was sent.</small>':'')+'</span>'};
  if(!prev){try{const d=localStorage.getItem(key);if(d)tick(d)}catch(x){}}
  el.querySelector('.sok').onclick=async()=>{const n=nm.value.trim();if(!n){er.hidden=false;nm.focus();return}er.hidden=true;
   try{localStorage.setItem('hubMe',JSON.stringify(Object.assign(me,{name:n})))}catch(x){}
-  if(!prev&&SIGNOFF_FLOW){try{await fetch(SIGNOFF_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:n,item:'Safety alert: '+A.title,issued:A.date,sent:new Date().toISOString(),page:'hub'})})}catch(x){}}
+  if(!prev)HUB.signOn({name:n,item:'Safety alert: '+A.title+(A.date?' ('+A.date+')':'')});
   if(!prev){try{localStorage.setItem(key,n)}catch(x){}}
   tick(n)};
 }catch(err){}})();

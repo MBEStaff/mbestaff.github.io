@@ -80,16 +80,16 @@ iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-rad
  </div>
 </section>
 <section class="scr" id="sOld">
- <div class="card"><p>Online leave requests are being set up. For now, use the current form.</p><a class="btn" id="oldLink" href="#">Open the leave form</a><p class="hint" style="margin-top:10px">Security &amp; Fire: ask your manager or the office for a leave form.</p></div>
+ <div class="card"><p>Online leave requests are being set up. For now, ask your supervisor or the office.</p><a class="btn" id="oldLink" href="index.html">Back to the hub</a></div>
 </section>
 </main>
 <script src="flow.js"></script>
 <script>
 // Leave request (Shan 18/12/2026): hub-styled form, sent straight to the Power Automate flow "STAFF HUB LEAVE REQUEST" (Premium HTTP trigger).
 // The flow sends Approve/Reject to the right managers (first to respond), emails the outcome, adds approved leave to the Approved Leave group calendar, tells Teagan, accounts, security and Mat, logs it and copies Shan.
-// Paste the flow's HTTP POST URL in FLOW. While FLOW is empty the page offers the old Microsoft form (OLD).
+// Paste the flow's HTTP POST URL in FLOW. While FLOW is empty the page says to ask the supervisor (no Microsoft form, Shan 21/12).
 const FLOW='https://default8c73010a1a5746ea9dc4e6f21511f4.64.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/08/workflows/29a51e64559542a29bccd33c2b930e71/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5imtZtKsMeRd09xTQdNoKbJJMJp8dlx81t9WdbrzdKc';
-const OLD='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQzhERlQ5Mlo1VVY3RkNLWUQzQVhRTkkwMy4u';
+const OLD='';
 const TYPES=['Annual leave','Long service leave','Unpaid leave','Sick / personal leave (planned)','Carer\'s leave (planned)','Compassionate leave','Community service / jury duty','Other (say below)'];
 const Q=[
  {id:'name',t:'Your name',type:'text',req:1,ac:'name',k:'Name'},
@@ -108,7 +108,7 @@ const S=Flow(document.getElementById('fL'),Q),$=i=>document.getElementById(i),on
 $('fL-email').inputMode='email';$('fL-email').autocapitalize='off';
 const me=HUB.me();S.load({name:me.name||'',email:me.email||'',biz:me.biz?[me.biz]:[]});
 const show=x=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===x));window.scrollTo(0,0)};
-if(!FLOW){$('oldLink').href=OLD;show('sOld')}
+if(!FLOW){show('sOld')}
 // Work days between last day at work and back at work (Mon-Fri, not counting public holidays).
 let auto={days:'',hours:''};
 S.onChange(()=>{const l=$('fL-last').value,b=$('fL-back').value;if(!l||!b)return;

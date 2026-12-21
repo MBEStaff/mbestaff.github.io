@@ -4,6 +4,10 @@ const HUB={
  // Planned sessions: [date 'YYYY-MM-DD', topic, 'talk' or 'training']. On that date the Toolbox talk page pre-fills the topic.
  // Used by index.html and signin.html. Example: ['2027-01-05','SWMS changes','talk'], ['2027-01-12','Asbestos awareness','training'].
  TALKS:[],
+ // Sign-offs (Shan 21/12/2026): every sign-off is hub buttons only, never a Microsoft form. Paste the Power Automate HTTP URL of the
+ // sign-on flow here once built (writes to the sign-on spreadsheet). Empty = nothing is recorded yet (fine before launch).
+ // Sends JSON {name,item,raise,sent,page}. Used by signon.html (toolbox, training, modules, Shorts, alerts) and the Home safety alert banner.
+ SIGNON_FLOW:'',
  SMS:'+61480322801', // TEST 13/12: Shan's mobile for her test runs. Switch to '+61458551116' (3CX line) once she confirms.
  IOS:/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
  esc:s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
@@ -34,6 +38,7 @@ const HUB={
    <p class="bsel">Nothing marked yet. Tap the body where it hurts.</p></div>`},
  bodyPaint(g,list){g.querySelectorAll('[data-p]').forEach(e=>{const on=list.includes(e.dataset.p);e.classList.toggle('on',on);if(e.tagName==='BUTTON')e.setAttribute('aria-pressed',on)});
   g.querySelector('.bsel').innerHTML=list.length?'<b>Marked:</b> '+HUB.esc(list.join(', '))+'<br><span>Tap a part again to take it off.</span>':'Nothing marked yet. Tap the body where it hurts.'},
+ signOn(o){if(!HUB.SIGNON_FLOW)return Promise.resolve(false);return fetch(HUB.SIGNON_FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({raise:'',sent:new Date().toISOString(),page:location.pathname},o))}).then(r=>r.ok).catch(()=>false)},
  saveMe(o){try{localStorage.setItem('hubMe',JSON.stringify(Object.assign(HUB.me(),o)))}catch(e){}}
 };
 function Flow(root,qs){

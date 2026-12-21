@@ -63,36 +63,40 @@ iframe{display:block;width:100%;height:760px;border:0;background:#fff;border-rad
 <body>
 <header class="top slim"><a href="index.html#mytraining">‹ Back</a><h1 id="h">Sign in</h1></header>
 <main class="slim">
-<div class="head"><p class="item" id="item"></p><p class="who" id="who" hidden>Signing in as <b id="whoN"></b> · <a href="#" id="notme">Not you?</a></p></div>
-<section class="scr" id="sMe"><div class="card"><div id="fMe"></div><button class="btn or" id="next" style="margin-top:14px">Next</button><p class="err" id="err">Please answer the questions marked in red.</p><p class="saved">Your name is remembered on this phone, so next time you just tap Submit.</p></div></section>
-<section class="scr" id="sForm"><iframe id="fr" title="Sign-in form"></iframe>
- <p class="saved"><a href="#" id="full">Form not showing? Open it full screen</a></p></section>
-<section class="scr" id="sSoon"><div class="card"><p><b>This is being set up and opens soon.</b> Nothing to do for now. Thanks for checking in.</p><a class="btn ghost" href="index.html#mytraining">Back to My training</a></div></section>
+<div class="head"><p class="item" id="item"></p></div>
+<section class="scr on" id="sMe"><div class="card">
+ <div id="fMe"></div>
+ <div class="q"><label for="raise">Anything to raise? <span class="hint">Optional. A safety worry, a question or an idea. Goes to Shan.</span></label><textarea id="raise"></textarea></div>
+ <button class="btn or" id="go"></button><p class="err" id="err">Type your name first.</p>
+ <p class="saved">Your name is remembered on this phone, so next time it's already filled in.</p></div></section>
+<section class="scr" id="sDone"><div class="card done" style="display:block">
+ <div class="big" style="display:grid;place-items:center;width:72px;height:72px;margin:0 auto;border-radius:50%;background:#1E8E3E;color:#fff;font-size:40px">✓</div>
+ <h2 id="dT"></h2><p id="dS"></p><p class="saved" id="dN" hidden></p>
+ <a class="btn ghost" id="back" href="index.html#mytraining">Back to the hub</a></div></section>
 </main>
 <script src="flow.js"></script>
 <script>
-// Microsoft Form "Staff Hub sign-on" (Shan builds it: see Staff hub/2026-12-13_MBE_MS Forms build guide - Sign-on.md).
-// Paste the pre-filled link's parts here: url = the link up to and including id=...; q = the r... parameter names for each question.
-const FORM={url:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=CgFzjFca6kadxObyFRH0ZFKsW-ejrahArtdNQzpDaZ5UQlFURVZIR0VXNlRZWks2TUhKWFY1RDJMWC4u',
- // 14/12 Shan trimmed the form to 3 questions: Item, Your name, Anything to raise? (business comes from the register's Staff tab)
- q:{item:'r6ae60ac0b4cb49ea9044564db2e5df54',name:'r5e5e593cb55e4c319aa9e64e2b7be372'}};
+// Sign-off page (Shan 21/12/2026): hub buttons only, never a Microsoft form. Toolbox talks, training, 2-minute modules, Safety Shorts
+// and safety alerts all land here. It sends name + item (+ anything to raise) to the one sign-on flow (HUB.SIGNON_FLOW in flow.js).
 const P=new URLSearchParams(location.search),ITEM=P.get('item')||'Toolbox talk',ACK=P.get('ack')||'talk';
-// The item says what it is, so staff never pick a type.
-const FITEM=ACK==='done'&&!/^(2-minute|Weekly)/i.test(ITEM)?'2-minute safety: '+ITEM:ITEM;
+const FITEM=ACK==='done'&&!/^(2-minute|Weekly|Safety Short)/i.test(ITEM)?'2-minute safety: '+ITEM:ITEM;
 const $=i=>document.getElementById(i);
-if(ACK==='talk'||ACK==='training')document.querySelector('.top a').href='signin.html';
-$('item').textContent=FITEM;$('h').textContent=(ACK==='talk'||ACK==='training')?'Sign in':ACK==='done'?'Mark complete':"I've read this";document.title='Staff Hub: '+$('h').textContent;
+const IN=ACK==='talk'||ACK==='training';
+if(IN){document.querySelector('.top a').href='signin.html';$('back').href='index.html'}
+const H=IN?'Sign in':ACK==='done'?'Mark complete':"I've read this";
+$('item').textContent=FITEM;$('h').textContent=H;document.title='Staff Hub: '+H;
+$('go').textContent=IN?'Sign me in':ACK==='done'?"Done, I've watched it":"I've read and understood";
 const show=s=>document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));
 const ME=Flow($('fMe'),[{id:'name',t:'Your name',hint:'First and last name',type:'text',req:1,ac:'name'}]);
-function link(me){let u=FORM.url;const add=(k,v)=>{if(FORM.q[k])u+='&'+FORM.q[k]+'='+encodeURIComponent(v)};
- add('item',FITEM);add('name',me.name);return u}
-function go(){const me=HUB.me();if(!FORM.url){show('sSoon');return}if(!me.name){$('who').hidden=true;ME.load({name:''});show('sMe');return}
- $('whoN').textContent=me.name;$('who').hidden=false;
- const u=link(me);$('fr').src=u+'&embed=true';$('full').href=u;show('sForm')}
-$('next').onclick=()=>{const ok=ME.validate('x');$('err').style.display=ok?'none':'block';if(!ok)return;const d=ME.dump();HUB.saveMe({name:d.name.trim()});go()};
-$('full').onclick=e=>{e.preventDefault();location.href=$('full').href};
-$('notme').onclick=e=>{e.preventDefault();const me=HUB.me();$('who').hidden=true;ME.load({name:me.name||''});show('sMe')};
-go();
+ME.load({name:HUB.me().name||''});
+$('go').onclick=async()=>{const ok=ME.validate('x');$('err').style.display=ok?'none':'block';if(!ok)return;
+ const n=ME.dump().name.trim();HUB.saveMe({name:n});$('go').disabled=true;
+ const sent=await HUB.signOn({name:n,item:FITEM,raise:$('raise').value.trim()});
+ $('dT').textContent='Thanks '+n.split(' ')[0]+(IN?", you're signed in.":", you're signed off.");
+ $('dS').textContent=FITEM;
+ if(!HUB.SIGNON_FLOW){$('dN').textContent='Test only: sign-ons are not recorded yet.';$('dN').hidden=false}
+ else if(!sent){$('dN').textContent="Couldn't send just now. Check your signal and try again, or tell your supervisor.";$('dN').hidden=false;$('go').disabled=false;return}
+ show('sDone')};
 </script>
 <script src="ptr.js"></script>
 </body>
