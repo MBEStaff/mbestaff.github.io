@@ -30,6 +30,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font:17px/1.45 Lato,sy
 .meta .new{background:var(--red);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px;font-weight:900}
 .meta .pv{background:#FFE8CC;color:#7A3E00;border-radius:6px;padding:1px 7px;margin-right:6px;font-weight:900}
 .info h2{margin:0 0 8px;font:900 26px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.ctl{display:flex;gap:8px;margin:0 0 10px}.ctl button{flex:1;min-height:48px;border:0;border-radius:12px;background:#ffffff1f;color:#fff;font:800 14px Lato,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}.ctl button b{font-size:20px;line-height:1}.ctl button:active{background:#ffffff40}
 .bar{height:5px;background:#ffffff33;border-radius:3px;margin-bottom:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--or)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:900 19px Lato;padding:15px;border-radius:14px;border:0;background:var(--or);color:var(--navy2);text-decoration:none;cursor:pointer;min-height:56px}
 .btn[disabled]{background:#ffffff22;color:#ffffffaa;cursor:default}
@@ -95,7 +96,7 @@ else feed.innerHTML=list.map((s,i)=>{const x=st(s.id),isNew=live(s)&&!x.signed&&
  <div class="tapsnd">🔇 Tap for sound</div><div class="pp"><i>▶</i></div>
  ${i===0&&list.length>1?'<div class="hint">▲<br>Swipe up<br>for more</div>':''}</div>
  <div class="info"><div class="meta">${PREVIEW&&!live(s)?'<span class="pv">PREVIEW</span>':''}${isNew?'<span class="new">NEW</span>':''}#${s.n} · ${s.sec} sec · Sign off by ${fmt(s.due)}</div>
- <h2>${esc(s.title)}</h2><div class="bar"><i></i></div><div class="acts"><button class="btn" data-sign></button><button class="btn ghost ask" data-ask aria-label="Ask a question">💬</button></div></div></section>`}).join('');
+ <h2>${esc(s.title)}</h2><div class="ctl"><button type="button" data-c="restart" aria-label="Start again"><b>⏮</b>Start again</button><button type="button" data-c="back" aria-label="Back 10 seconds"><b>↺</b>Back 10s</button><button type="button" data-c="play" aria-label="Play or pause"><b>⏸</b>Pause</button><button type="button" data-c="snd" aria-label="Sound on or off"><b>🔇</b>Sound</button></div><div class="bar"><i></i></div><div class="acts"><button class="btn" data-sign></button><button class="btn ghost ask" data-ask aria-label="Ask a question">💬</button></div></div></section>`}).join('');
 
 function paintBtn(sec){const s=SHORTS.find(x=>x.id===sec.dataset.id),x=st(s.id),b=sec.querySelector('[data-sign]');
  b.className='btn';b.disabled=false;
@@ -110,7 +111,15 @@ document.querySelectorAll('.short').forEach(sec=>{const v=sec.querySelector('vid
   sec.querySelector('.bar i').style.width=(v.duration?t/v.duration*100:0)+'%';
   // Counts real watching (not skipping): 90% of the run time actually played.
   if(!x.watched&&v.duration&&seen>=v.duration*0.9){x.watched=1;save();paintBtn(sec)}});
- v.addEventListener('seeking',()=>{last=v.currentTime});
+ // Shan 21/12: stop/start, sound, go back or start again, but NEVER skip forward. Any jump past the furthest point watched snaps back.
+ let maxT=0;v.addEventListener('timeupdate',()=>{if(!v.seeking&&v.currentTime>maxT&&v.currentTime-maxT<1.5)maxT=v.currentTime});
+ v.addEventListener('seeking',()=>{if(v.currentTime>maxT+1)v.currentTime=maxT;last=v.currentTime});
+ const C=k=>sec.querySelector('[data-c="'+k+'"]'),paintC=()=>{C('play').innerHTML=v.paused?'<b>▶</b>Play':'<b>⏸</b>Pause';C('snd').innerHTML=v.muted?'<b>🔇</b>Sound on':'<b>🔊</b>Sound off'};
+ ['play','pause','volumechange'].forEach(ev=>v.addEventListener(ev,paintC));paintC();
+ C('play').onclick=()=>{if(v.ended){v.currentTime=0;last=0}v.paused?v.play():v.pause()};
+ C('back').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-10);last=v.currentTime;if(v.paused)v.play()};
+ C('restart').onclick=()=>{v.currentTime=0;last=0;v.play()};
+ C('snd').onclick=()=>{const m=!v.muted;soundOn=!m;document.querySelectorAll('video').forEach(z=>z.muted=m);document.querySelectorAll('.tapsnd').forEach(z=>z.remove());if(v.paused&&!m)v.play()};
  v.addEventListener('ended',()=>{x.seen=seen;save();sec.classList.add('paused');if(!x.watched){/* skipped bits: play again */}});
  v.addEventListener('pause',()=>sec.classList.add('paused'));v.addEventListener('play',()=>sec.classList.remove('paused'));
  sec.querySelector('.vw').addEventListener('click',e=>{
