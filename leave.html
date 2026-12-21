@@ -128,5 +128,6 @@ $('send').onclick=()=>{let ok=S.validate('x');const l=$('fL-last').value,b=$('fL
  fetch(FLOW,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;show('sOk')})
   .catch(()=>{btn.disabled=false;btn.textContent='Send for approval';$('err').textContent="It didn't send. Check your signal and try again. Still not working? Tell your supervisor.";$('err').style.display='block'})};
 </script>
+<script src="ptr.js"></script>
 </body>
 </html>

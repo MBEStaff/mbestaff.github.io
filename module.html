@@ -116,5 +116,6 @@ if(M.alert){document.body.classList.add('alert');$('prog').parentNode.hidden=tru
 else render();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-done]');if(!a)return;try{const D=JSON.parse(localStorage.getItem('hubDone')||'{}');D[a.dataset.done]=new Date().toISOString().slice(0,10);localStorage.setItem('hubDone',JSON.stringify(D))}catch(err){}});
 </script>
+<script src="ptr.js"></script>
 </body>
 </html>

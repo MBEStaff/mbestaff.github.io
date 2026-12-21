@@ -157,5 +157,6 @@ document.addEventListener('click',e=>{if(e.target.closest('#card')){coachDone('t
 render();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-done]');if(!a||!a.dataset.done)return;try{const D=JSON.parse(localStorage.getItem('hubDone')||'{}');D[a.dataset.done]=new Date().toISOString().slice(0,10);localStorage.setItem('hubDone',JSON.stringify(D))}catch(err){}});
 </script>
+<script src="ptr.js"></script>
 </body>
 </html>
