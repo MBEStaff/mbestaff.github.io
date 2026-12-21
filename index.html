@@ -76,8 +76,9 @@ main{padding:20px 0 24px}
 .consult{grid-column:1/-1;background:#fff;border-radius:16px;border-top:6px solid var(--or);padding:16px;box-shadow:0 6px 18px rgba(30,39,97,.10)}
 .consult .ck{display:inline-block;background:var(--navy);color:#fff;font:800 12px/1 Lato,sans-serif;letter-spacing:.08em;padding:6px 10px;border-radius:999px;text-transform:uppercase}
 .consult h3{font:700 22px/1.2 Lora,serif;color:var(--navy);margin:10px 0 6px}.consult p{margin:0 0 10px;color:var(--ink)}.consult .cl{color:var(--mute);font-size:15px}
-.consult ul{list-style:none;margin:0 0 12px;padding:0}.consult li{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px}.consult li b{flex:none;background:var(--orp);color:var(--navy);border-radius:8px;padding:2px 8px;font:900 14px/1.6 Lato,sans-serif;height:fit-content}
-.consult li .sw{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:800 14px Lato,sans-serif;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px;padding:8px 14px;min-height:40px;text-decoration:none}.consult li .sw.soon{border-color:var(--line);color:var(--mute)}
+.consult .cblk{border-top:1px solid var(--line);padding:12px 0}.consult .cblk h4{font:700 18px/1.25 Lora,serif;color:var(--navy);margin:0 0 6px}.consult .cblk p{margin:0 0 6px}.consult .cblk ul{margin:0 0 8px;padding-left:20px}.consult .cblk li{margin:0 0 4px}.consult .cblk li::marker{color:var(--or)}
+.consult .sws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.consult .sws .cl{width:100%;font-size:14px}
+.consult .sw{display:inline-flex;align-items:center;gap:6px;font:800 13px Lato,sans-serif;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px;padding:6px 12px;min-height:36px;text-decoration:none}.consult .sw.soon{border-color:var(--line);color:var(--mute)}
 .consult .cq{font:800 16px Lato,sans-serif;color:var(--navy);margin:14px 0 8px}.consult .chs{display:flex;flex-wrap:wrap;gap:8px}
 .consult .chs button{font:700 15px Lato,sans-serif;padding:10px 14px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}.consult .chs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .consult textarea,.consult input{width:100%;box-sizing:border-box;font:16px Lato,sans-serif;padding:12px 14px;min-height:48px;border:2px solid var(--line);border-radius:12px;margin-top:4px}.consult textarea{min-height:110px}.consult textarea:focus,.consult input:focus{outline:none;border-color:var(--or)}
@@ -660,23 +661,30 @@ const SAMPLE_ALERT={on:true,date:'4 Jan 2027',title:'Extreme heat today: water, 
 /* WHS CONSULTATION card (Shan 21/12/2026; WHS Act s47-49): a genuine "have your say" before a change is final. Hub buttons only, never a Microsoft form.
    To run one: fill CONSULT and set on:true. Preview only: https://mbestaff.github.io/?consult=preview (SAMPLE_CONSULT, sends nothing).
    Replies go through HUB.signOn (the one sign-on flow) as item 'Consultation: <title>'. Only Shan sees names. Shan answers back via "You raised it". */
-// items: [label, plain-English change, PDF link]. PDF = SWMS draft with changes highlighted, watermarked "Draft for consultation - not yet in use" (only when Shan says go).
-const CONSULT={on:false,title:'',intro:'',closes:'',items:[]};
+// items (one block per CHANGE, Shan 21/12): {t:title, act:'the activity it covers', ctl:['control',...], swms:['002','004'], note:'optional line'}.
+// pdf: {'002':'link',...} = SWMS draft with changes highlighted, watermarked "Draft for consultation - not yet in use" (only when Shan says go). No link = "PDF to come".
+const CONSULT={on:false,title:'',intro:'',closes:'',items:[],pdf:{}};
 const SAMPLE_CONSULT={on:true,title:'SWMS review: proposed changes',closes:'Friday 15 January',
- intro:"We've reviewed all our SWMS. Before they're final, tell us if anything won't work on the job. You do the work, so you know what's practical.",
- items:[['SWMS 001','Roof cavity access steps added. Updated to the 2025 NSW WHS Regulation.'],
-  ['SWMS 002','Cable strike controls back in: dial before you dig, locate, then hand dig.'],
-  ['SWMS 005','Live work needs a written reason and sign-off first. Testing live is not live work.'],
-  ['SWMS 007','Trenches 1.5 m or deeper are shored, benched or battered. Cable strike and dust controls added.'],
-  ['SWMS 008','Solar panels stay live in daylight, so they are treated as live even when isolated.'],
-  ['002, 004, 007, 008','Silica dust controls: wet cutting, extraction and a P2 mask.']]};
+ intro:"We've reviewed all our SWMS. Before they're final, tell us if anything won't work on the job. You do the work, so you know what's practical. (Sample wording: the real text comes from the final drafts.)",
+ items:[
+  {t:'Silica dust',act:'Cutting, drilling, chasing or grinding concrete, brick, block, tile or stone.',ctl:['Wet cutting, or a tool with dust extraction (H-class vac).','P2 mask at minimum, fit checked, clean shaven where it seals.','No dry sweeping. Vacuum or wet clean-up.','Keep others out of the dust area.'],swms:['002','004','007','008'],note:'The same silica controls now appear in all four, so they all match.'},
+  {t:'Cable strike',act:'Digging, trenching, drilling or driving pegs into the ground.',ctl:['Before You Dig Australia request before work starts.','Locate and mark services on site.','Hand dig (pothole) to expose services near the marks.','Stop and call your supervisor if you hit anything unexpected.'],swms:['002','007']},
+  {t:'Trenches 1.5 m and deeper',act:'Any trench or excavation 1.5 m deep or more.',ctl:['Shored, benched or battered before anyone goes in.','Spoil and plant kept back from the edge.','Safe way in and out (ladder or ramp).','Barricaded when left open.'],swms:['007']},
+  {t:'Live work authorisation',act:'Any work on or near exposed live electrical parts.',ctl:['Live work only with a written reason and sign-off before starting.','Testing live is not live work: test, then isolate and lock out.','Safety observer and correct PPE for live work.'],swms:['005']},
+  {t:'Solar DC stays live in daylight',act:'Installing, maintaining or fault-finding solar panels, strings and inverters.',ctl:['Treat panels and DC cabling as live in daylight, even when isolated.','Isolate at the inverter and DC isolators, then test before touching.','Cover panels or work in low light where you can.','Insulated tools and gloves on DC connectors.'],swms:['008']},
+  {t:'Roof cavity access',act:'Getting into and working in roof spaces and ceiling cavities.',ctl:['Isolate power to the area first, then test before you touch.','Walk on joists or crawl boards only, never the ceiling.','Heat plan: early starts, short stints, water, a mate outside.','Good lighting and a clear way out.'],swms:['001']},
+  {t:'2025 WHS Regulation update',act:'All SWMS now refer to the NSW WHS Regulation 2025. No change to how you work.',ctl:[],swms:['001','002','003','004','005','006','007','008']}],
+ pdf:{}};
 (function(){try{
  const prev=/[?&]consult=preview/.test(location.search),C=prev?SAMPLE_CONSULT:CONSULT;if(!C.on)return;
  const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const el=document.getElementById('consult'),key='consult-'+C.title,me=(()=>{try{return JSON.parse(localStorage.getItem('hubMe')||'{}')}catch(x){return{}}})();
  const pick=['All good, works for me','One thing won\'t work','I\'ve got a better way','I have a question'];
  el.innerHTML='<span class="ck">💬 Have your say'+(prev?' · PREVIEW':'')+'</span><h3>'+e(C.title)+'</h3><p>'+e(C.intro)+'</p><p class="cl">Replies close '+e(C.closes)+'.</p>'+
-  '<p class="cl">Read the full SWMS before you answer. Changes are highlighted.</p><ul>'+C.items.map(i=>'<li><b>'+e(i[0])+'</b><span>'+e(i[1])+(/,/.test(i[0])?'':'<br>'+(i[2]?'<a class="sw" href="'+e(i[2])+'" target="_blank" rel="noopener">📄 See the full SWMS</a>':'<span class="sw soon">📄 Full SWMS: PDF to come</span>'))+'</span></li>').join('')+'</ul>'+
+  '<p class="cl">Read the full SWMS before you answer. Changes are highlighted.</p>'+C.items.map(i=>'<div class="cblk"><h4>'+e(i.t)+'</h4>'+
+   '<p><b>Activity:</b> '+e(i.act)+'</p>'+(i.ctl.length?'<p><b>Controls:</b></p><ul>'+i.ctl.map(c=>'<li>'+e(c)+'</li>').join('')+'</ul>':'')+
+   '<p><b>Added to:</b> SWMS '+e(i.swms.join(', ').replace(/, ([^,]*)$/,' and $1'))+(i.note?'. '+e(i.note):'')+'</p>'+
+   (i.ctl.length?'<div class="sws"><span class="cl">See the full SWMS'+(i.swms.some(n=>!(C.pdf||{})[n])?' (PDFs to come)':'')+':</span>'+i.swms.map(n=>(C.pdf||{})[n]?'<a class="sw" href="'+e(C.pdf[n])+'" target="_blank" rel="noopener">📄 '+e(n)+'</a>':'<span class="sw soon">📄 '+e(n)+'</span>').join('')+'</div>':'')+'</div>').join('')+
   '<div class="cform"><p class="cq">What do you reckon?</p><div class="chs">'+pick.map(x=>'<button type="button" aria-pressed="false">'+e(x)+'</button>').join('')+'</div>'+
   '<p class="cq">Tell us more <span style="font-weight:400;color:var(--mute)">(which SWMS, what job, what would work better)</span></p><textarea id="cTxt" placeholder="e.g. 007: we can\'t always get a shoring box out to remote jobs..."></textarea>'+
   '<p class="cq">Your name</p><input id="cName" autocomplete="name" placeholder="First and last name"><p class="cl" style="margin:6px 0 0">Only Shan sees your name. Nobody gets in trouble for speaking up.</p>'+
