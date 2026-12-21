@@ -1,6 +1,6 @@
 /* Pull to refresh for the Staff Hub (Shan 21/12/2026). iPhone Home Screen web apps have no pull-to-refresh of their own.
    Only runs when the hub is opened as an app (Home Screen icon). Pull down from the very top of the page, let go past the line,
-   and the page reloads fresh from the internet (the hub's service worker never caches pages). Normal scrolling is untouched. */
+   and the page reloads fresh from the internet (the hub's service worker never caches pages). Normal scrolling is untouched. Skipped while a dialog/modal is open, inside anything marked class="no-ptr", or inside a scrolled box. */
 (function(){
  const app=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
  if(!app||!('ontouchstart' in window))return;
@@ -15,7 +15,9 @@
  let y0=null, x0=0, d=0, busy=false, lock=null;
  const top=()=>(window.scrollY||document.documentElement.scrollTop||0)<=0;
  const set=v=>{const p=Math.min(v,MAX);el.style.transform='translateY('+(p-50)+'px)';el.style.opacity=Math.min(1,p/NEED);el.firstChild.style.transform='rotate('+(p*4)+'deg)'};
- window.addEventListener('touchstart',e=>{if(busy||e.touches.length!==1||!top()){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;d=0;lock=null},{passive:true});
+ const blocked=e=>{if(document.querySelector('dialog[open],[aria-modal="true"]'))return true;
+  for(let n=e.target;n&&n!==document.body;n=n.parentElement){if(n.classList&&n.classList.contains('no-ptr'))return true;if(n.scrollTop>0)return true}return false};
+ window.addEventListener('touchstart',e=>{if(busy||e.touches.length!==1||!top()||blocked(e)){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;d=0;lock=null},{passive:true});
  window.addEventListener('touchmove',e=>{if(y0===null)return;const dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
   if(lock===null&&(Math.abs(dx)>8||Math.abs(dy)>8))lock=Math.abs(dy)>Math.abs(dx)?'v':'h';if(lock!=='v'){return}d=dy*0.5;if(d<=0||!top()){d=0;el.style.opacity=0;return}
   if(e.cancelable)e.preventDefault();el.style.transition='none';set(d)},{passive:false});
