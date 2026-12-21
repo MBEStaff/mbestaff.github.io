@@ -793,19 +793,19 @@ const TOUR_LIVE=false;
  const P=['','Set it up','What\'s changing','How it works'];
  const S=[
   {t:"G'day. Here's your new hub",big:'👋',x:'Three quick parts, about two minutes all up:<br><b>1.</b> Set it up on your phone<br><b>2.</b> What\'s changing from January<br><b>3.</b> How it works<br>Skip any part you like.'},
-  {p:1,t:'Put it on your phone',big:'📲',x:'Keep the hub on your Home Screen and it opens like an app.',m:'iPhone: open it in Safari, tap Share, then Add to Home Screen.<br>Android: tap the ⋮ menu, then Add to Home screen.<br>Then always open it from the icon.'},
-  {p:1,s:'#alertsCard',t:'Turn on alerts',x:"Tap Turn on alerts. You'll get a pop-up for safety alerts and important news. No personal details, ever.",m:'iPhone: add it to your Home Screen first. To keep alerts on screen until you clear them: Settings, Notifications, MBE Hub, Banner Style Persistent.'},
-  {p:1,t:'Your name, once',big:'✍️',x:"The first time you send something, type your name. Your phone remembers it, so after that it's one tap.",m:"Borrowed phone? Tap Not you? and put your own name in."},
+  {p:1,t:'Put it on your phone',big:'📲',x:'iPhone: open it in Safari, tap Share, then <b>Add to Home Screen</b>.<br>Android: tap the ⋮ menu, then <b>Add to Home screen</b>.<br>Then always open it from the icon.'},
+  {p:1,s:'#alertsCard',t:'Turn on alerts',x:"Tap <b>Turn on alerts</b> on Home. You'll get a pop-up for safety alerts and important news. No personal details, ever."},
+  {p:1,t:'Your name, once',big:'✍️',x:"The first time you send something, type your name. Your phone remembers it, so after that it's one tap."},
   {p:1,t:'Pull down to refresh',big:'⬇️',x:'Pull down on any page to get the latest. Tap the MBE logo to get back Home.'},
-  {p:2,s:'a.tile[href="sick.html"]',t:'Crook? No more texting',x:"Tell us here, before your start time. The managers get it straight away. No ringing round.",pr:'sick.html?practice=1',m:"Carer's leave works the same way. Got a medical certificate? Add a photo and it goes straight to HR."},
-  {p:2,s:'a.tile[data-go="leave"]',t:'Leave: no more paper forms',x:'Request leave here. Your manager approves it and you get the answer by email.',m:'The HR tab has what leave you get, your pay (weekly, payslip from MYOB), super and bank details, and your Award.'},
-  {p:2,s:'a.tile[data-go="report"]',t:'Report it from your phone',x:'Hazard, near miss or incident? Report it here, same day. A couple of minutes.',pr:'report.html?practice=1',m:'Someone hurt or in danger? Call 000 first. The Safety tab has the Emergency and Someone hurt steps.'},
-  {p:2,s:'#shortsTile',t:'Toolbox talks are changing',x:'A monthly face-to-face toolbox with everyone, site talks with your supervisor, and one Safety Short a week: under a minute, on your phone.',m:"Pause, sound, back 10 seconds or start again any time. No skipping ahead: sign off unlocks once you've watched it. Leaderboard and a monthly catch-up."},
-  {p:2,s:'#safetyAlert',t:'Safety alerts: read it, one tap',x:"Alerts pop up on your phone and show here in red. Read it, then tap I've read and understood. Done.",m:"When we're changing how we work, like a SWMS, a Have your say card shows up here. Tell us what works and what won't. Only Shan sees your name."},
+  {p:2,s:'a.tile[href="sick.html"]',t:'Crook? No more texting',x:"Sick or carer's leave: tell us here before your start time. The managers get it straight away. Got a medical certificate? Add a photo.",pr:'sick.html?practice=1'},
+  {p:2,s:'a.tile[data-go="leave"]',t:'Leave: no more paper forms',x:'Request leave here. Your manager approves it and you get the answer by email.'},
+  {p:2,s:'a.tile[data-go="report"]',t:'Report it from your phone',x:'Hazard, near miss or incident? Report it here, same day. Someone hurt or in danger? Call 000 first.',pr:'report.html?practice=1'},
+  {p:2,s:'#shortsTile',t:'Toolbox talks are changing',x:"A monthly face-to-face toolbox with everyone, site talks with your supervisor, and one Safety Short a week. Watch it through (no skipping ahead), then sign off."},
+  {p:2,s:'#safetyAlert',t:'Safety alerts: read it, one tap',x:"Alerts pop up on your phone and show on Home in red. Read it, then tap <b>I've read and understood</b>. When we change how we work, a Have your say card shows up here too."},
   {p:2,t:'3CX stays',big:'📞',x:"Keep using 3CX for calls and chat. The hub is for everything else: one place, nothing else to learn."},
-  {p:3,s:'nav.tabs a[data-v="mytraining"]',t:'My training',x:"Everything you need to do or sign lives here. The number shows what's left.",m:'Your weekly Safety Short and 2-minute module, alerts to sign, and toolbox or training sign-ins.'},
+  {p:3,s:'nav.tabs a[data-v="mytraining"]',t:'My training',x:"Everything you need to do or sign lives here: your weekly Short, alerts and sign-ins. The number shows what's left."},
   {p:3,s:'a.tile[href="signin.html"]',t:'Sign in, no paper',x:'At a toolbox talk or training? Tap Sign in, pick the talk, one tap. Done.'},
-  {p:3,s:'nav.tabs',t:'Everything else is down here',x:'Safety, HR, Library and Contacts. Tap any time.',m:"Library: handbook, policies, forms and SWMS on your phone. Contacts: everyone's number, tap to call. Need to talk? Free, confidential support is on the HR tab, or call Shan."},
+  {p:3,s:'nav.tabs',t:'Everything else is down here',x:"Safety, HR (pay, leave, super), Library (handbook, policies, forms, SWMS) and Contacts. Need to talk? Free, confidential support is on the HR tab."},
   {p:3,t:"That's it. Easy.",big:'👍',x:'Want another look? Tap Show me around at the bottom of Home any time.'}];
  let i=0,box;
  const end=()=>{if(box)box.remove();box=null;document.documentElement.style.overflow='';try{sessionStorage.removeItem('tourStep');localStorage.setItem('tourDone','1')}catch(e){}};
