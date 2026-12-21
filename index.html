@@ -84,6 +84,7 @@ main{padding:20px 0 24px}
 .consult textarea,.consult input{width:100%;box-sizing:border-box;font:16px Lato,sans-serif;padding:12px 14px;min-height:48px;border:2px solid var(--line);border-radius:12px;margin-top:4px}.consult textarea{min-height:110px}.consult textarea:focus,.consult input:focus{outline:none;border-color:var(--or)}
 .consult .go{display:block;width:100%;margin-top:14px;background:var(--or);color:var(--navy2);border:0;border-radius:999px;font:900 17px Lato,sans-serif;padding:14px;min-height:52px;cursor:pointer}
 .consult .cans{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0 4px}.consult .cans .cq{margin:0 0 8px;font-size:15px}.consult .cans .chs button{font-size:14px;padding:8px 12px;min-height:40px}.consult .ctx{min-height:64px!important;margin-top:8px}.consult .cans.bad{outline:2px solid var(--red)}
+.consult .go.off{background:#E3E7EF;color:#4F5968}
 .consult .cerr{color:var(--red);font:700 14px Lato,sans-serif;margin:8px 0 0}
 .consult .cdone{display:flex;gap:12px;align-items:center;background:#E7F6EC;border:1px solid #9AD3AE;border-radius:12px;padding:14px;color:#14532D;font:800 16px/1.35 Lato,sans-serif}.consult .cdone>b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1E8E3E;color:#fff;font-size:20px}
 .salert .sdone{display:flex;gap:12px;align-items:center;background:#E7F6EC;border:1px solid #9AD3AE;border-radius:12px;padding:14px;margin-top:14px;color:#14532D;font:800 16px/1.3 Lato,sans-serif}.salert .sdone b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1E8E3E;color:#fff;font-size:20px}
@@ -685,7 +686,7 @@ const SAMPLE_CONSULT={on:true,title:'SWMS review: proposed changes',closes:'Frid
   '<p class="cl">Read the full SWMS before you answer. Changes are highlighted.</p>'+C.items.map(i=>'<div class="cblk"><h4>'+e(i.t)+'</h4>'+
    '<p><b>Activity:</b> '+e(i.act)+'</p>'+(i.ctl.length?'<p><b>Controls:</b></p><ul>'+i.ctl.map(c=>'<li>'+e(c)+'</li>').join('')+'</ul>':'')+
    '<p><b>Added to:</b> SWMS '+e(i.swms.join(', ').replace(/, ([^,]*)$/,' and $1'))+(i.note?'. '+e(i.note):'')+'</p>'+
-   (i.ctl.length?'<div class="cans" data-k="'+e(i.t)+'"><p class="cq">What do you reckon? <span style="font-weight:400;color:var(--mute)">(skip if it doesn\'t affect your work)</span></p><div class="chs">'+pick.map(x=>'<button type="button" aria-pressed="false">'+e(x)+'</button>').join('')+'</div><textarea class="ctx" placeholder="Tell us more (optional if all good)"></textarea></div>':'')+(i.ctl.length?'<div class="sws"><span class="cl">See the full SWMS'+(i.swms.some(n=>!(C.pdf||{})[n])?' (PDFs to come)':'')+':</span>'+i.swms.map(n=>(C.pdf||{})[n]?'<a class="sw" href="'+e(C.pdf[n])+'" target="_blank" rel="noopener">📄 '+e(n)+'</a>':'<span class="sw soon">📄 '+e(n)+'</span>').join('')+'</div>':'')+'</div>').join('')+
+   (i.ctl.length?'<div class="cans" data-k="'+e(i.t)+'"><p class="cq">What do you reckon? <span style="font-weight:400;color:var(--mute)">(answer every one)</span></p><div class="chs">'+pick.map(x=>'<button type="button" aria-pressed="false">'+e(x)+'</button>').join('')+'</div><textarea class="ctx" placeholder="Tell us why (not needed if all good)"></textarea></div>':'')+(i.ctl.length?'<div class="sws"><span class="cl">See the full SWMS'+(i.swms.some(n=>!(C.pdf||{})[n])?' (PDFs to come)':'')+':</span>'+i.swms.map(n=>(C.pdf||{})[n]?'<a class="sw" href="'+e(C.pdf[n])+'" target="_blank" rel="noopener">📄 '+e(n)+'</a>':'<span class="sw soon">📄 '+e(n)+'</span>').join('')+'</div>':'')+'</div>').join('')+
   '<div class="cform"><p class="cq">Anything else? <span style="font-weight:400;color:var(--mute)">(optional)</span></p><textarea id="cTxt" placeholder="Anything we missed, or a better way to do it"></textarea>'+
   '<p class="cq">Your name</p><input id="cName" autocomplete="name" placeholder="First and last name"><p class="cl" style="margin:6px 0 0">Only Shan sees your name. Nobody gets in trouble for speaking up.</p>'+
   '<p class="cerr" hidden></p><button class="go" type="button">Send my say</button></div><div class="cdone" hidden></div>';
@@ -693,15 +694,17 @@ const SAMPLE_CONSULT={on:true,title:'SWMS review: proposed changes',closes:'Frid
  const nm=el.querySelector('#cName'),tx=el.querySelector('#cTxt'),er=el.querySelector('.cerr'),fm=el.querySelector('.cform'),dn=el.querySelector('.cdone');
  if(me.name)nm.value=me.name;
  el.querySelectorAll('.cans').forEach(g=>g.querySelectorAll('.chs button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';
-  g.querySelectorAll('.chs button').forEach(z=>z.setAttribute('aria-pressed','false'));if(!on)b.setAttribute('aria-pressed','true');g.classList.remove('bad')}));
+  g.querySelectorAll('.chs button').forEach(z=>z.setAttribute('aria-pressed','false'));if(!on)b.setAttribute('aria-pressed','true');g.classList.remove('bad');cnt()}));
+ const G=[...el.querySelectorAll('.cans')],goB=el.querySelector('.go'),cnt=()=>{const n=G.filter(g=>g.querySelector('[aria-pressed=true]')).length,all=n===G.length;
+  goB.textContent=all?'Send my say':'Send my say ('+n+' of '+G.length+' answered)';goB.classList.toggle('off',!all)};cnt();
  const done=n=>{fm.hidden=true;dn.hidden=false;dn.innerHTML='<b>✓</b><span>Thanks '+e(n.split(' ')[0])+', we\'ve got your say. Shan reads every reply, and changes made from feedback go up under "You raised it".'+(prev?'<br><small style="font-weight:400">Preview only: nothing was sent.</small>':'')+'</span>'};
  if(!prev){try{const d=localStorage.getItem(key);if(d)done(d)}catch(x){}}
- el.querySelector('.go').onclick=()=>{const n=nm.value.trim(),lines=[];let bad=null;
+ el.querySelector('.go').onclick=()=>{const n=nm.value.trim(),lines=[];let bad=null,miss=null;
   el.querySelectorAll('.cans').forEach(g=>{const c=g.querySelector('[aria-pressed=true]'),t=g.querySelector('.ctx').value.trim();g.classList.remove('bad');
-   if(!c&&!t)return;const a=c?c.textContent:'Comment';if(a!==pick[0]&&!t){g.classList.add('bad');bad=bad||g}lines.push(g.dataset.k+': '+a+(t?' - '+t:''))});
+   if(!c){g.classList.add('bad');miss=miss||g;return}const a=c.textContent;if(a!==pick[0]&&!t){g.classList.add('bad');bad=bad||g}lines.push(g.dataset.k+': '+a+(t?' - '+t:''))});
+  if(miss){er.textContent='Please answer every change. The first one still to do is marked in red.';er.hidden=false;miss.scrollIntoView({block:'center'});return}
   if(tx.value.trim())lines.push('Anything else: '+tx.value.trim());
   if(bad){er.textContent='Tell us a bit more where you said it won\'t work, so we can fix it.';er.hidden=false;bad.scrollIntoView({block:'center'});return}
-  if(!lines.length){er.textContent='Answer at least one change first.';er.hidden=false;return}
   if(!n){er.textContent='Type your name first.';er.hidden=false;nm.focus();return}er.hidden=true;
   try{localStorage.setItem('hubMe',JSON.stringify(Object.assign(me,{name:n})))}catch(x){}
   if(!prev){HUB.signOn({name:n,item:'Consultation: '+C.title,raise:lines.join('\n')});try{localStorage.setItem(key,n)}catch(x){}}
